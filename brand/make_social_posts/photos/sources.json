@@ -391,6 +391,13 @@
     "width": 1200,
     "height": 1800
   },
+  "jonathan-aranda": {
+    "file": "jonathan-aranda.jpg",
+    "url": "https://img.mlbstatic.com/mlb-photos/image/upload/w_1200,q_auto:good,f_jpg/v1/people/666018/action/vertical/current",
+    "resolver": "mlb-cdn-action-vertical",
+    "width": 1200,
+    "height": 1800
+  },
   "jorbit-vivas": {
     "file": "jorbit-vivas.jpg",
     "url": null,
@@ -565,6 +572,13 @@
     "resolver": "manual-url",
     "width": 2400,
     "height": 1600
+  },
+  "malik-washington": {
+    "file": "malik-washington.jpg",
+    "url": "https://static.clubs.nfl.com/image/upload/f_jpg,q_auto,w_2400/dolphins/s3l0vgma9whvuepgoncp",
+    "resolver": "manual-url",
+    "width": 2400,
+    "height": 1350
   },
   "maya-caldwell": {
     "file": "maya-caldwell.jpg",
