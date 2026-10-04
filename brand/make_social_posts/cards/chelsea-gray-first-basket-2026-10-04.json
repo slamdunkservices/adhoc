@@ -1,0 +1,45 @@
+{
+  "slug": "chelsea-gray-first-basket-2026-10-04",
+  "template": "ticket",
+  "accent": "pink",
+  "photo": "photos/chelsea-gray-reacts.jpg",
+  "photo_preset": "auto",
+  "name": "CHELSEA GRAY",
+  "team": "LAS VEGAS",
+  "jersey": "12",
+  "league": "WNBA",
+  "tag_sub": "FIRST BASKET PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — TO SCORE FIRST",
+  "chip": "1ST",
+  "pick_text": "FIRST BASKET",
+  "proj": "+1053",
+  "note": "@ GSV · Model: +1053 points · +994 FG · best of 5 books",
+  "books": [
+    {
+      "book": "BETRIVERS",
+      "odds": "+1200",
+      "stake": "0.7u"
+    },
+    {
+      "book": "FANATICS",
+      "odds": "+1200",
+      "stake": "0.7u"
+    },
+    {
+      "book": "HARD ROCK BET",
+      "odds": "+1200",
+      "stake": "0.7u"
+    },
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+1180",
+      "stake": "0.4u"
+    },
+    {
+      "book": "FANDUEL",
+      "odds": "+1100",
+      "stake": "0.2u"
+    }
+  ]
+}

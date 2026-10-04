@@ -1,0 +1,55 @@
+{
+  "slug": "ronald-acuna-jr-hr-2026-10-04",
+  "template": "fullbleed",
+  "accent": "cyan",
+  "photo": "photos/ronald-acuna-jr.jpg",
+  "photo_preset": "auto",
+  "name": "RONALD ACUÑA JR.",
+  "team": "ATLANTA",
+  "jersey": "13",
+  "league": "MLB",
+  "tag_sub": "HOME RUN PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — TO GO YARD",
+  "chip": "1+",
+  "pick_text": "HOME RUN",
+  "proj": "+384",
+  "note": "@ LAD · Model: +384 · best of 7 books",
+  "books": [
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+504",
+      "stake": "1.3u"
+    },
+    {
+      "book": "FANDUEL",
+      "odds": "+490",
+      "stake": "1.2u"
+    },
+    {
+      "book": "BETRIVERS",
+      "odds": "+480",
+      "stake": "1.1u"
+    },
+    {
+      "book": "THESCORE BET",
+      "odds": "+475",
+      "stake": "1u"
+    },
+    {
+      "book": "CAESARS",
+      "odds": "+475",
+      "stake": "1u"
+    },
+    {
+      "book": "FANATICS",
+      "odds": "+460",
+      "stake": "0.9u"
+    },
+    {
+      "book": "HARD ROCK BET",
+      "odds": "+450",
+      "stake": "0.8u"
+    }
+  ]
+}

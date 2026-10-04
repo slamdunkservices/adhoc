@@ -125,6 +125,13 @@
     "width": 2400,
     "height": 1800
   },
+  "chelsea-gray-reacts": {
+    "file": "chelsea-gray-reacts.jpg",
+    "url": "https://news3lv.com/resources/media2/16x9/full/2400/center/90/4a31950a-bfc8-4a16-8d1d-1c983b52edfd-GettyImages2285825534.jpg",
+    "resolver": "manual-url",
+    "width": 2400,
+    "height": 1350
+  },
   "christian-moore": {
     "file": "christian-moore.jpg",
     "url": "https://img.mlbstatic.com/mlb-photos/image/upload/w_1200,q_auto:good,f_jpg/v1/people/695681/action/vertical/current",
@@ -633,6 +640,13 @@
     "file": "mickey-moniak.jpg",
     "url": null,
     "resolver": "unknown (manifest lost 2026-09-30)",
+    "width": 2400,
+    "height": 1602
+  },
+  "mike-evans": {
+    "file": "mike-evans.jpg",
+    "url": "https://bloximages.chicago2.vip.townnews.com/lufkindailynews.com/content/tncms/assets/v3/editorial/2/50/250c06b1-8d9b-5f80-8dc5-8b2f5603b1b2/6ab3fc184d637.image.jpg?resize=2400%2C",
+    "resolver": "manual-url",
     "width": 2400,
     "height": 1602
   },
