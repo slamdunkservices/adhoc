@@ -1,6 +1,6 @@
 ---
 name: pick-post
-description: Turn a Slam Dunk Bets pick alert into a finished social post — the branded 1080×1350 card PNG plus Instagram caption, hashtag comment, and tweet. Use whenever the user pastes an alert line like `Jhostynxon Garcia 1+ (proj +873): +1200 br (0.7u)` or asks for a social card, pick card, branded Instagram post, caption, tweet, or hashtag comment for a home run, stolen base, total bases, RBI, run scored, first basket, first-basket-exact, first-three, NFL anytime touchdown (1+ / 2+), or NFL first touchdown scorer play.
+description: Turn a Slam Dunk Bets pick alert into a finished social post — the branded 1080×1350 card PNG plus Instagram caption, hashtag comment, and tweet. Use whenever the user pastes an alert line like `Jhostynxon Garcia 1+ (proj +873): +1200 br (0.7u)` or asks for a social card, pick card, branded Instagram post, caption, tweet, or hashtag comment for a home run, stolen base, total bases, RBI, run scored, first basket, first-basket-exact, first-three, NFL anytime touchdown (1+ / 2+), NFL first touchdown scorer, or NHL anytime goalscorer play.
 ---
 
 # Pick post
@@ -91,6 +91,12 @@ its own `projection`. `player_brief.py` carries them as `model_price_td` /
 `model_price_td2` / `model_price_ftd`. A first-TD card quoting the anytime
 price (+319 vs +1824 for the same player, same night) is off by a factor of six.
 
+The NHL version: anytime goal prices off the `any_goal` prediction; the same
+edge table also prices first goalscorer for every player, off `first_goal`.
+`player_brief.py` carries them as `model_price_goal` /
+`model_price_first_goal` — Couturier on 2026-10-05 was +641 anytime and +3643
+first goal. An anytime card quotes `model_price_goal` only.
+
 **4. The stake is the unit size the Discord alert recommends — always.**
 Corrected on Bonner: *"use the recommended stake from our outputs, which for
 bonner is 0.9 for the +800 odds at dk."* That number is **standardized**, and
@@ -102,6 +108,7 @@ the raw half-Kelly sitting in the tables is not it:
 | MLB `stolen_bases_edges_current.csv` (+ archive) | `units_std` | Same column, different sizing — see below |
 | MLB `total_bases_edges` / `rbi_edges` / `runs_edges` `_current.csv` (+ archive) | `units_std` | Same column; each market has its own norm |
 | NFL `td_edges_current.csv` (+ archive) | `units_std` | Half-Kelly ÷ 5.0 since 2026-09-11 (`jobs/odds/src/py/nfl_units.py`); one column for 1+, 2+ and FTD |
+| NHL `goals_edges_current.csv` (+ archive) | `units_std` | Half-Kelly ÷ 5.0 since launch, 2026-09-24 (`jobs/odds/src/py/nhl_units.py`) |
 | WNBA `plays_*.csv` (today) | `<code>_units` **÷ the per-market norm** | This column is RAW half-Kelly — posting it overstates the stake |
 | WNBA `tracking/<market>/<date>/` (past) | `units_standardized` | What was actually alerted that day |
 
@@ -123,7 +130,9 @@ off the row either way — the stored value already carries the sizing in force
 that day — and nothing in a caption or card should describe one market's stake
 as big or small relative to another's.
 
-Never round or eyeball a unit size.
+Never round or eyeball a unit size. The feed rounds to the tenth **half-up**
+(`round_units_tenth`), so a stored 0.45 posts as 0.5u — `find_plays.py` does the
+same. Python's `round()` gives 0.4; don't hand-format a stake with it.
 
 **5. Don't repeat the last card's look.** Check the newest few configs in
 `cards/` and pick a different `template`+`accent` than the recent ones — five
@@ -184,11 +193,13 @@ python3 .claude/skills/pick-post/find_plays.py --league wnba --date 2026-08-01
 python3 .claude/skills/pick-post/find_plays.py --json
 python3 .claude/skills/pick-post/find_plays.py --market steal
 python3 .claude/skills/pick-post/find_plays.py --market tb      # also: rbi, runs
+python3 .claude/skills/pick-post/find_plays.py --league nhl     # or --market goal
 ```
 
 It covers MLB home runs, stolen bases, total bases 2+, RBI 1+ and run scored
-1+, the WNBA first-event markets, and NFL touchdown scorers (`--league nfl`,
-or `--market td` for anytime 1+/2+, `--market ftd` for first touchdown). It applies the same alert floors (SB
+1+, the WNBA first-event markets, NFL touchdown scorers (`--league nfl`,
+or `--market td` for anytime 1+/2+, `--market ftd` for first touchdown), and
+NHL anytime goalscorer (`--league nhl` / `--market goal`). It applies the same alert floors (SB
 rides an unbroken 2% from 2026-08-30; 3% on 08-29, when DraftKings was the only
 book posting the prop; the three batter props 3% from 2026-09-10, 2% at their
 09-08 launch), drops the exchange books the feed never posts, and picks the
@@ -208,6 +219,18 @@ no player, so a D/ST play is a card question to ask the user, not a default.
 The alert feeds are `NFL TD UPDATES` (1+/2+) and `NFL FIRST TD UPDATES`
 (`FTD`), each in its own channel. `opp N.N` on each line is that usage number. **MLB has no jersey number anywhere in the
 curated data** — look that one up.
+
+**NHL** reads `goals_edges_current.csv` for one ET game date (archive for past
+ones) and applies the `NHL ANYTIME GOALSCORER UPDATES` feed's rules: a flat
+2.5% floor and a **usage gate** — five-game TOI (`toi_roll5_min`) ≥ 8 minutes,
+blank counting as 0. Every roster candidate is priced, healthy scratches
+included, so a depth skater with no recent ice time reads as a longshot edge
+the feed never posts; the note line says how many rows the gate dropped.
+`toi5 N.N` on each line is that number. Lines carry the position and team the
+way the feed prints them, `Kiefer Sherwood (LW, SJS) anytime goal 1+`. The
+same table prices first goalscorer (`NHL FIRST GOALSCORER UPDATES`, its own
+channel); `find_plays.py` doesn't list it yet, and this skill has no copy rules
+for it — ask before building one.
 
 It is strictly read-only. Do not instead run the alert scripts in
 `../jobs/odds/src/py/` to get this: their `main()` writes the day-peak state
@@ -234,6 +257,10 @@ TEX (Eovaldi, proj) @ HOU (Brown, proj) · 8:15 pm ET · 73°F, roof closed
   UPDATES` header → NFL. There `1+` / `2+` are anytime-TD rungs and `FTD` is
   first touchdown; an `opp 7.6` tail is the usage number. Confirm with
   `find_plays.py --league nfl --player`.
+- An `NHL ANYTIME GOALSCORER UPDATES` header, or a `Name (C, PHI) 1+` line
+  — a position and team in parentheses before the rung — → NHL anytime goal.
+  MLB lines never carry that parenthetical. Confirm with
+  `find_plays.py --league nhl --player`.
 - `1+` → **home run, stolen base, RBI or run scored**. All four MLB feeds call
   their rung `1+`, each in its own Discord channel, so a pasted `1+` line is
   ambiguous on its own. `2+` is ambiguous too: **home run 2+ or total bases
@@ -259,9 +286,10 @@ Book codes (canonical map: `jobs/odds/src/py/mlb_home_runs_alerts.py`
 | `mgm` | `BETMGM` | `hrb` | `HARD ROCK BET` |
 | `br` | `BETRIVERS` | `nvg` | `NOVIG` |
 | `tsb` | `THESCORE BET` | `ksh` | `KALSHI` |
-| `b365` | `BET365` | | |
+| `b365` | `BET365` | `poly` | `POLYMARKET` |
 
-`nvg` and `ksh` are prediction-market exchanges. The alert feed never posts
+`nvg`, `ksh` and `poly` are prediction-market exchanges (Polymarket US joined
+every scrape on 2026-10-03). The alert feed never posts
 them and `find_plays.py` drops them, so they shouldn't headline a card — the
 price isn't broadly available. If one is the only board, that's a reason not to
 post, not a card.
@@ -356,6 +384,32 @@ caveats:
 | `below_usage_gate` | Under the feed's 3.5-opportunity gate — never alerted; don't post it |
 | `not_priced` | No edge row — nothing to quote |
 
+**For an NHL anytime goal card, `player_brief.py --league nhl`.** It returns
+this season's and last season's regular-season lines (GP, G, A, SOG, SH%,
+SOG/GP, games with a goal, TOI and PP TOI per game, goals by strength), last
+season's playoffs as their own line, the last ten regular-season games with
+line slot and PP unit per game, a deployment summary (line / pair / PP unit
+counts), tonight's model numbers, and the opponent's goals against plus
+tonight's RotoWire goalie with his save percentage. Jersey, team and position
+come off `core/rosters/current.parquet` — no lookup needed.
+
+What an anytime-goal caption leans on is **shot volume and ice time that
+creates chances**: shots per game, PP1 time, a top-six slot and who he plays
+with, goals last season. Goals themselves are rare enough that a short window
+of them is noise — a "3 goals in 4 games" line is only true, not predictive,
+and needs the volume underneath it. NHL caveats:
+
+| Caveat | What it means for the copy |
+|---|---|
+| `thin_sample` | Five or fewer games this season — quote counts, never per-game rates; any rate comes from last season and says so |
+| `team_change` | Last season was with another club — those numbers weren't in this uniform (and rule 2 for the photo) |
+| `split_season` | Last season's line totals two clubs |
+| `no_power_play` | No PP unit this season — don't write him as a power-play threat |
+| `defenseman` | A D-man: the case is shot volume and PP time, and his goal total is small by construction |
+| `goalie_unconfirmed` | Tonight's opposing goalie is only `expected` — don't name him as the starter |
+| `below_usage_gate` | Under the feed's 8-minute TOI gate — never alerted; don't post it |
+| `not_priced` | No edge row for that date — nothing to quote |
+
 The `team.ranks` block is volume-guarded on purpose: rate-stat leaders are
 computed over a minimum-attempts floor, and anyone who beats the number below
 that floor is named. A 2-for-2 bench player leads the roster in free-throw
@@ -372,7 +426,7 @@ wrong jersey goes straight onto a card.
 for a market they don't cover, or to check their work.
 
 ```bash
-set -a; source ~/.wnba_jobs.env; source ~/.mlb_jobs.env; source ~/.nfl_jobs.env; set +a
+set -a; source ~/.wnba_jobs.env; source ~/.mlb_jobs.env; source ~/.nfl_jobs.env; source ~/.nhl_jobs.env; set +a
 ```
 
 **Never recompute a stake from a projection and a price.** See rule 4 for which
@@ -411,6 +465,15 @@ actually alerted, alongside the `unit_norm` that produced it. Use the column.
 | NFL depth charts / injuries | `$NFL_DATA_ROOT/02_curated/depth_charts/{consensus,injury_status}_current.parquet` — one depth row per scope (RB, KR, PR…); use the position's |
 | NFL rosters (team, jersey) | `$NFL_DATA_ROOT/01_raw/rosters/<season>.csv` — latest `week` row |
 | NFL schedule (kickoff, spread) | `$NFL_DATA_ROOT/01_raw/schedules/<season>.csv` |
+| NHL goal edges + **units** | `$NHL_DATA_ROOT/02_curated/edges/goals_edges_current.csv` — `market` (`anytime`/`first`), `projection`, `units_std`, `toi_roll5_min`, `expected_goals` |
+| NHL per-game skater logs | `$NHL_DATA_ROOT/02_curated/player_goals/player_game_logs/<season>.parquet` — `game_type` 2 = regular season, 3 = playoffs; `is_upcoming` 1 rows are unplayed |
+| NHL line / PP unit per game | `$NHL_DATA_ROOT/02_curated/deployment/player_game_roles/<season>.parquet` |
+| NHL goal events (strength) | `$NHL_DATA_ROOT/02_curated/core/goals/<season>.parquet` |
+| NHL rosters (team, jersey) | `$NHL_DATA_ROOT/02_curated/core/rosters/current.parquet` |
+| NHL team / goalie games | `$NHL_DATA_ROOT/02_curated/team_goals/team_game_logs/`, `core/goalie_game_stats/<season>.parquet` |
+| NHL starting goalies | `$NHL_DATA_ROOT/01_raw/rotowire_starting_goalies/<date>.parquet` — `status` `expected` / `confirmed` |
+
+NHL seasons are keyed `20262027`.
 
 Market slugs: `first_basket`, `first_basket_by_team`,
 `first_basket_by_team_exact`, `first_basket_exact`, `first_three_by_team`,
@@ -468,6 +531,16 @@ replace the transform segment with `f_jpg,q_auto,w_2400` and pass it as
 goal line, diving for the pylon. A highlight page for his last TD usually has
 exactly that as its thumbnail.
 
+**NHL is automatic, like MLB** — `get_photo.py --player` takes the
+assets.nhle.com action "hero" shot for the player id, the same image nhl.com
+uses on the player page. It is 1296×729, so it lands as a landscape source
+and suits `base` and `ticket`; on the portrait frames it upscales and goes
+soft, so find a bigger photo via `--page`/`--url` if the rotation wants one of
+those. The CDN redirects an unknown id to a generic silhouette instead of
+404ing — the resolver checks for that, so a hit is the real player. A goal
+celebration frame beats a faceoff stance if one turns up, but the hero shot is
+a fine default. Still check the uniform.
+
 `--list` ranks the candidates without downloading; then re-run with
 `--url "<the one you want>"`. Images on the Sinclair station CMS (news3lv and
 siblings) are **auto-upscaled** — hand it an 800px thumbnail and it fetches the
@@ -496,7 +569,8 @@ Config at `cards/<player-slug>-<market>-<YYYY-MM-DD>.json`, matching the
 existing slug style (`kiah-stokes-first-basket-exact-2026-08-04`,
 `jhostynxon-garcia-hr-2026-08-04` — `hr` for home runs, `sb` for steals, `tb` /
 `rbi` / `runs` for the batter props, spelled-out market for basketball, `td` /
-`td2` / `ftd` for the NFL anytime 1+, 2+ and first-touchdown markets). `slug` matches the filename minus `.json`.
+`td2` / `ftd` for the NFL anytime 1+, 2+ and first-touchdown markets, `goal`
+for NHL anytime goalscorer). `slug` matches the filename minus `.json`.
 
 Set `"photo_preset": "auto"` on a new config and the crop starts from a sane
 place for that frame and that photo's shape, instead of from the default. It
@@ -574,6 +648,8 @@ the post goes out, not just when the work starts.
 - [ ] TB / RBI / runs caption built from `## Production` game counts and tonight's slot?
 - [ ] NFL TD caption built from goal-line role and TDs, respecting `backup_role` / `thin_sample`?
 - [ ] NFL play passed the 3.5-opportunity usage gate (it's on the `find_plays` line)?
+- [ ] NHL goal caption built from shot volume, PP time and role, not a short goal streak; `thin_sample` respected?
+- [ ] NHL play passed the 8-minute TOI gate, and the opposing goalie named only if confirmed?
 - [ ] No stake compared across markets — each market's unit is its own (rule 4)?
 - [ ] Right model quoted for this market (rule 3)?
 - [ ] Stake straight from `*_units` / `units_std`, never recomputed (rule 4)?

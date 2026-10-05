@@ -12,6 +12,7 @@ a block that is already checkable.
     python3 player_brief.py --player "Chelsea Gray" --json
     python3 player_brief.py --player "Kiah Stokes" --date 2026-08-04
     python3 player_brief.py --player "Tank Bigsby" --league nfl
+    python3 player_brief.py --player "Sean Couturier" --league nhl
 
 READ-ONLY. Opens data files and writes nothing, anywhere.
 
@@ -1015,6 +1016,287 @@ def _nfl_caveats(o, season):
     return out
 
 
+# ---------------------------------------------------------------- NHL
+
+# Below this many games into a season, a per-game rate is noise. Quote counts,
+# and lean on last season for the rate stats.
+NHL_THIN_GAMES = 5
+# Same usage gate the goalscorer feed applies (jobs/nhl/intraday.sh).
+NHL_MIN_TOI_ROLL5 = 8.0
+NHL_GOAL_MARKETS = {"anytime": "model_price_goal", "first": "model_price_first_goal"}
+NHL_POSITIONS = {"L": "LW", "R": "RW"}
+
+
+def nhl_brief(root, name, date):
+    """Anytime goalscorer brief. Season and last-season lines are regular season
+    (game_type 2); last season's playoffs get their own line, never mixed in."""
+    import pandas as pd
+
+    cur = os.path.join(root, "02_curated")
+    ros = pd.read_parquet(os.path.join(cur, "core", "rosters", "current.parquet"))
+    ros = ros[ros["roster_group"] != "goalies"]
+    ros["full_name"] = ros["first_name"] + " " + ros["last_name"]
+    hit = ros[ros["full_name"].map(fold).str.contains(fold(name), regex=False)]
+    if hit.empty:
+        return None
+    if hit["player_id"].nunique() > 1:
+        exact = hit[hit["full_name"].map(fold) == fold(name)]
+        if exact["player_id"].nunique() != 1:
+            die("'%s' matches %d NHL skaters: %s — be more specific"
+                % (name, hit["player_id"].nunique(), ", ".join(sorted(hit["full_name"]))))
+        hit = exact
+    me = hit.iloc[0]
+    pid, team, season = int(me["player_id"]), me["team"], int(me["season"])
+
+    logs = {}
+    for ssn in (season, season - 10001):
+        path = os.path.join(cur, "player_goals", "player_game_logs", "%d.parquet" % ssn)
+        if os.path.exists(path):
+            g = pd.read_parquet(path)
+            g = g[(g["player_id"] == pid) & (g["is_upcoming"] == 0)
+                  & (g["game_date"].astype(str) < date)]
+            logs[ssn] = g.sort_values("game_date")
+    last = logs.get(season - 10001, pd.DataFrame())
+    prev_team = (last[last["game_type"] == 2]["team"].iloc[-1]
+                 if len(last) and (last["game_type"] == 2).any() else None)
+
+    ident = {"team": team, "jersey": (None if pd.isna(me["sweater_number"])
+                                      else str(int(me["sweater_number"]))),
+             "position": NHL_POSITIONS.get(me["position"], me["position"]),
+             "shoots": me.get("shoots_catches"), "birth_date": me.get("birth_date"),
+             "last_season_team": prev_team, "player_id": pid,
+             "source": "02_curated/core/rosters/current.parquet (as of %s)" % me["as_of_date"]}
+
+    out = {"league": "NHL", "player": me["full_name"], "date": date, "identity": ident}
+    this = logs.get(season, pd.DataFrame())
+    out["season"] = _nhl_line(this[this["game_type"] == 2] if len(this) else this,
+                              season, cur, pid)
+    out["last_season"] = _nhl_line(last[last["game_type"] == 2] if len(last) else last,
+                                   season - 10001, cur, pid)
+    out["last_postseason"] = _nhl_line(last[last["game_type"] == 3] if len(last) else last,
+                                       season - 10001, cur, pid, playoffs=True)
+    games = pd.concat([x[x["game_type"] == 2] for x in (last, this) if len(x)]) \
+        if (len(last) or len(this)) else pd.DataFrame()
+    out["recent"] = {"games": _nhl_games(games, cur, pid)}
+    out["deployment"] = _nhl_deployment(cur, pid, season)
+    out["tonight"] = _nhl_tonight(root, pid, date)
+    opp = (out["tonight"] or {}).get("opponent")
+    if opp:
+        out["opponent"] = _nhl_opponent(root, opp, season, date, out["tonight"])
+    out["caveats"] = _nhl_caveats(out, season)
+    return out
+
+
+def _nhl_line(g, season, cur, pid, playoffs=False):
+    """Goals, shots and ice time over a set of game-log rows; plus how the
+    goals were scored (strength, from core/goals) when there are any."""
+    import pandas as pd
+    if g is None or not len(g):
+        return None
+    gp = len(g)
+    goals, sog = int(g["goals"].sum()), int(g["sog"].sum())
+    out = {"season": season, "scope": "playoffs" if playoffs else "REG",
+           "GP": gp, "G": goals, "A": int(g["assists"].sum()), "PTS": int(g["points"].sum()),
+           "PPG": int(g["powerPlayGoals"].sum()), "SOG": sog,
+           "SH%": r3(goals / sog) if sog else None,
+           "SOG/GP": r3(sog / gp), "games_with_goal": int((g["goals"] > 0).sum()),
+           "TOI/GP": "%d:%02d" % divmod(int(g["toi_seconds"].mean()), 60),
+           "PP_TOI/GP": ("%d:%02d" % divmod(int(g["pp_toi_seconds"].mean()), 60)
+                         if g["pp_toi_seconds"].notna().any() else None),
+           "teams": "/".join(dict.fromkeys(g["team"])),
+           "source": "02_curated/player_goals/player_game_logs/%d.parquet (%s)"
+                     % (season, "game_type 3" if playoffs else "game_type 2")}
+    gpath = os.path.join(cur, "core", "goals", "%d.parquet" % season)
+    if goals and os.path.exists(gpath):
+        ev = pd.read_parquet(gpath, columns=["game_id", "scoring_player_id", "strength",
+                                             "is_shootout"])
+        ev = ev[(ev["scoring_player_id"] == pid) & (ev["is_shootout"] == 0)
+                & ev["game_id"].isin(set(g["game_id"]))]
+        out["goals_by_strength"] = ", ".join(
+            "%s %d" % kv for kv in ev["strength"].value_counts().items())
+    return out
+
+
+def _nhl_games(g, cur, pid, n=10):
+    import pandas as pd
+    if not len(g):
+        return []
+    g = g.tail(n)
+    roles = {}
+    for ssn in g["season"].unique():
+        path = os.path.join(cur, "deployment", "player_game_roles", "%d.parquet" % ssn)
+        if os.path.exists(path):
+            r = pd.read_parquet(path, columns=["game_id", "player_id", "line_number",
+                                               "defense_pair", "pp_unit"])
+            r = r[r["player_id"] == pid]
+            roles.update({x["game_id"]: x for _, x in r.iterrows()})
+    out = []
+    for _, x in g.iterrows():
+        role = roles.get(x["game_id"])
+        slot = None
+        if role is not None:
+            slot = ("L%d" % role["line_number"] if pd.notna(role["line_number"]) else
+                    "D%d" % role["defense_pair"] if pd.notna(role["defense_pair"]) else None)
+            if pd.notna(role["pp_unit"]):
+                slot = "%s PP%d" % (slot or "", role["pp_unit"])
+        out.append({"season": int(x["season"]), "date": str(x["game_date"]), "team": x["team"],
+                    "opp": ("vs " if x["is_home"] else "@ ") + x["opponent"],
+                    "TOI": x["toi"], "PP": "%d:%02d" % divmod(int(x["pp_toi_seconds"] or 0), 60),
+                    "role": slot, "SOG": int(x["sog"]), "G": int(x["goals"]),
+                    "A": int(x["assists"])})
+    return out
+
+
+def _nhl_deployment(cur, pid, season):
+    """Line and power-play unit over this season's games (or last season's
+    when none yet). The model features read the same file."""
+    import pandas as pd
+    for ssn in (season, season - 10001):
+        path = os.path.join(cur, "deployment", "player_game_roles", "%d.parquet" % ssn)
+        if not os.path.exists(path):
+            continue
+        r = pd.read_parquet(path)
+        r = r[(r["player_id"] == pid) & (r["deployment_missing"] == 0)]
+        if r.empty:
+            continue
+        r = r.sort_values("game_date")
+        lines = r["line_number"].dropna().astype(int).value_counts()
+        pairs = r["defense_pair"].dropna().astype(int).value_counts()
+        pp = r["pp_unit"].dropna().astype(int).value_counts()
+        latest = r.iloc[-1]
+        return {"season": int(ssn), "games": int(len(r)),
+                "lines": ", ".join("L%d x%d" % kv for kv in sorted(lines.items())) or None,
+                "pairs": ", ".join("D%d x%d" % kv for kv in sorted(pairs.items())) or None,
+                "pp_units": ", ".join("PP%d x%d" % kv for kv in sorted(pp.items())) or "none",
+                "latest": "%s %s%s" % (latest["game_date"],
+                                       ("L%d" % latest["line_number"]) if pd.notna(latest["line_number"])
+                                       else ("D%d" % latest["defense_pair"]) if pd.notna(latest["defense_pair"])
+                                       else "?",
+                                       (" PP%d" % latest["pp_unit"]) if pd.notna(latest["pp_unit"]) else ""),
+                "source": "02_curated/deployment/player_game_roles/%d.parquet" % ssn}
+    return None
+
+
+def _nhl_tonight(root, pid, date):
+    import pandas as pd
+    path = os.path.join(root, "02_curated", "edges", "goals_edges_current.csv")
+    if not os.path.exists(path):
+        return None
+    e = pd.read_csv(path)
+    e = e[(e["player_id"] == pid) & (e["date"].astype(str) == date)]
+    if e.empty:
+        return None
+    r = e.iloc[0]
+    start = pd.to_datetime(r["start_utc"], utc=True, errors="coerce")
+    out = {"game": r["event"], "game_id": str(r["game_id"]), "date": r["date"],
+           "puck_drop_ET": (start.tz_convert("America/New_York").strftime("%a %-I:%M%p")
+                            if pd.notna(start) else None),
+           "opponent": r["opponent"], "home": r["event"].endswith(r["team"]),
+           "exp_goals": r3(r["expected_goals"]), "exp_team_goals": r3(r["expected_team_goals"]),
+           "toi_roll5_min": r3(r["toi_roll5_min"])}
+    for mkt, key in NHL_GOAL_MARKETS.items():
+        m = e[e["market"] == mkt]
+        if len(m):
+            out["p_" + mkt] = r3(m["projection"].iloc[0])
+            out[key] = prob_to_american(m["projection"].iloc[0])
+    out["source"] = "02_curated/edges/goals_edges_current.csv"
+    return out
+
+
+def _nhl_opponent(root, opp, season, date, tonight):
+    """Goals the opponent allows, and tonight's goalie in front of them."""
+    import pandas as pd
+    cur = os.path.join(root, "02_curated")
+    out = {"team": opp}
+    for ssn, label in ((season, "this_season"), (season - 10001, "last_season")):
+        path = os.path.join(cur, "team_goals", "team_game_logs", "%d.parquet" % ssn)
+        if not os.path.exists(path):
+            continue
+        t = pd.read_parquet(path)
+        t = t[(t["team"] == opp) & (t["game_type"] == 2) & (t["is_upcoming"] == 0)
+              & (t["game_date"].astype(str) < date)]
+        if len(t):
+            out["GA/GP_%s" % label] = r3(t["goals_against"].mean())
+            out["GP_%s" % label] = int(len(t))
+    gl = os.path.join(root, "01_raw", "rotowire_starting_goalies", "%s.parquet" % date)
+    if os.path.exists(gl):
+        rw = pd.read_parquet(gl)
+        rw = rw[rw["team"] == opp]
+        if len(rw):
+            out["goalie"] = rw["goalie_name"].iloc[0]
+            out["goalie_status"] = rw["status"].iloc[0]
+            out.update(_nhl_goalie_line(cur, out["goalie"], season))
+    out["source"] = ("02_curated/team_goals/team_game_logs + "
+                     "01_raw/rotowire_starting_goalies/%s.parquet" % date)
+    return out
+
+
+def _nhl_goalie_line(cur, goalie, season):
+    import pandas as pd
+    ros = pd.read_parquet(os.path.join(cur, "core", "rosters", "current.parquet"))
+    ros = ros[ros["roster_group"] == "goalies"]
+    # RotoWire writes either "Andrei Vasilevskiy" or "A. Vasilevskiy".
+    full = (ros["first_name"] + " " + ros["last_name"]).map(fold)
+    short = (ros["first_name"].str[0] + ". " + ros["last_name"]).map(fold)
+    hit = ros[(full == fold(goalie)) | (short == fold(goalie))]
+    if hit["player_id"].nunique() != 1:
+        return {}
+    gid = int(hit["player_id"].iloc[0])
+    out = {}
+    for ssn, label in ((season, "this_season"), (season - 10001, "last_season")):
+        path = os.path.join(cur, "core", "goalie_game_stats", "%d.parquet" % ssn)
+        if not os.path.exists(path):
+            continue
+        g = pd.read_parquet(path)
+        g = g[(g["player_id"] == gid) & (g["game_id"].str[4:6] == "02") & (g["toi_seconds"] > 0)]
+        if len(g) and g["shotsAgainst"].sum():
+            out["goalie_SV%%_%s" % label] = r3(g["saves"].sum() / g["shotsAgainst"].sum())
+            out["goalie_GP_%s" % label] = int(len(g))
+    return out
+
+
+def _nhl_caveats(o, season):
+    out = []
+    i, s, tn = o["identity"], o.get("season") or {}, o.get("tonight") or {}
+    gp = s.get("GP", 0)
+    if gp <= NHL_THIN_GAMES:
+        out.append({"code": "thin_sample", "severity": "high", "detail":
+                    "%d game(s) this season — quote counts ('a goal in his first three'), "
+                    "never per-game rates; rate stats come from last season, labelled as "
+                    "such." % gp})
+    if i.get("last_season_team") and i["last_season_team"] != i["team"]:
+        out.append({"code": "team_change", "severity": "medium", "detail":
+                    "Finished last season with %s — last-season numbers were not in this "
+                    "uniform. Photo must be %s (rule 2)." % (i["last_season_team"], i["team"])})
+    ls = o.get("last_season") or {}
+    if "/" in str(ls.get("teams", "")):
+        out.append({"code": "split_season", "severity": "medium", "detail":
+                    "Last season spans %s; the line totals both." % ls["teams"]})
+    toi = tn.get("toi_roll5_min")
+    if tn and (toi is None or toi < NHL_MIN_TOI_ROLL5):
+        out.append({"code": "below_usage_gate", "severity": "high", "detail":
+                    "Five-game TOI %s min — under the feed's %g-minute gate, so this was "
+                    "never alerted. Don't post it." % (toi, NHL_MIN_TOI_ROLL5)})
+    dep = o.get("deployment") or {}
+    if dep.get("season") == season and dep.get("pp_units") == "none":
+        out.append({"code": "no_power_play", "severity": "low", "detail":
+                    "No power-play unit this season — don't write him as a PP threat; "
+                    "his goals have to come at even strength."})
+    opp = o.get("opponent") or {}
+    if opp.get("goalie_status") and opp["goalie_status"] != "confirmed":
+        out.append({"code": "goalie_unconfirmed", "severity": "medium", "detail":
+                    "Opposing starter %s is '%s', not confirmed — don't name him in the "
+                    "copy as tonight's goalie." % (opp.get("goalie"), opp["goalie_status"])})
+    if i.get("position") == "D":
+        out.append({"code": "defenseman", "severity": "low", "detail":
+                    "A defenseman — shot volume and PP1 time are the case, not a goal "
+                    "rate; a D-man's goal total is small by construction."})
+    if not tn:
+        out.append({"code": "not_priced", "severity": "high", "detail":
+                    "No row in goals_edges_current.csv for this date — no model price."})
+    return out
+
+
 # ---------------------------------------------------------------- output
 
 def emit_text(o):
@@ -1082,7 +1364,8 @@ def emit_text(o):
             if vals:
                 print("  %-8s %s" % (label, " · ".join("%s %s" % kv for kv in vals.items())))
 
-    for key, title in (("last_season", "Last season"), ("first_tds", "First TDs"),
+    for key, title in (("last_season", "Last season"), ("last_postseason", "Last postseason"),
+                       ("first_tds", "First TDs"), ("deployment", "Deployment"),
                        ("depth", "Depth chart + injuries"), ("opponent", "Opponent defense")):
         v = o.get(key)
         if v:
@@ -1103,6 +1386,8 @@ def emit_text(o):
             print("  " + " · ".join("%s %s" % (k, v) for k, v in g.items()))
     if rec.get("games"):
         print("\n## Last %d games (REG)" % len(rec["games"]))
+        if o["league"] == "NHL" and len({g["season"] for g in rec["games"]}) > 1:
+            print("  (spans last season — label which games are which)")
         for g in rec["games"]:
             print("  " + " · ".join("%s %s" % (k, v) for k, v in g.items()))
     if rec.get("layoff"):
@@ -1136,19 +1421,19 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--player", required=True, help="name; accents optional")
-    ap.add_argument("--league", choices=("mlb", "wnba", "nfl"), help="default: try all")
+    ap.add_argument("--league", choices=("mlb", "wnba", "nfl", "nhl"), help="default: try all")
     ap.add_argument("--date", default=None, help="YYYY-MM-DD (default: today ET)")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     args = ap.parse_args()
 
     date = args.date or datetime.now(ET).strftime("%Y-%m-%d")
-    leagues = [args.league] if args.league else ["mlb", "wnba", "nfl"]
+    leagues = [args.league] if args.league else ["mlb", "wnba", "nfl", "nhl"]
 
     for lg in leagues:
         root = data_root(lg)
         if not root or not os.path.isdir(root):
             continue
-        brief = {"mlb": mlb_brief, "wnba": wnba_brief, "nfl": nfl_brief}[lg](
+        brief = {"mlb": mlb_brief, "wnba": wnba_brief, "nfl": nfl_brief, "nhl": nhl_brief}[lg](
             root, args.player, date)
         if brief:
             print(json.dumps(brief, indent=2, default=str)) if args.json else emit_text(brief)

@@ -69,8 +69,9 @@ Fetch them with the skill's helper rather than by hand:
 python3 ../../.claude/skills/pick-post/get_photo.py --player "Riley Greene"
 ```
 
-MLB action shots resolve automatically from the player id. WNBA and NFL need a
-page or image URL, because their official CDNs only carry headshots. See
+MLB and NHL action shots resolve automatically from the player id (NHL's is
+1296×729, so it suits `base` and `ticket` best). WNBA and NFL need a page or
+image URL, because their official CDNs only carry headshots. See
 `.claude/skills/pick-post/SKILL.md` step 3.
 
 ## Making a new card
@@ -199,6 +200,16 @@ The anytime chip is `ATD`, not `1+`, for the same reason the steal chip is
 one line and wraps cleanly to two on `split`. Set `league` to `NFL`, and write
 the matchup in the note as `@ CHI` / `vs CHI` like the other leagues.
 
+And NHL anytime goalscorer:
+
+| Market | `tag_sub` | `pick_label` | `chip` | `pick_text` |
+|---|---|---|---|---|
+| Anytime goal (1+) | `ANYTIME GOAL PROP` | `THE PICK — TO LIGHT THE LAMP` | `AGS` | `GOAL` |
+
+`AGS` (anytime goalscorer) rather than `1+`, for the same reason as `ATD`. Set
+`league` to `NHL`; `team` is the city (`SAN JOSE`, `TAMPA BAY`) and `jersey`
+comes straight off the NHL roster.
+
 The exact-method markets are the reason `chip` exists as a separate field —
 the method belongs in the chip, not welded into `pick_text`, so the headline
 stays the same size card to card while the method reads as the qualifier it is.
@@ -222,6 +233,11 @@ settles on**, which is not the same one every time:
   touchdown off `first_td_full` (a competing-processes model over every player
   and D/ST in the game). `player_brief.py` names them `model_price_td` /
   `model_price_td2` / `model_price_ftd`.
+- **NHL** carries one number: anytime goal prices off the `any_goal`
+  prediction (conditional on dressing). The edge row sits beside a first-goal
+  price for the same player, which is a different market — `player_brief.py`
+  names them `model_price_goal` / `model_price_first_goal`, and an anytime card
+  quotes `model_price_goal` only.
 
 `stake` is not something to derive here — take the recommended units straight
 from the model outputs for that play and market, and quote the model that
