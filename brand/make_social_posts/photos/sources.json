@@ -461,6 +461,13 @@
     "width": 1200,
     "height": 1800
   },
+  "juwan-johnson": {
+    "file": "juwan-johnson.jpg",
+    "url": "https://static.clubs.nfl.com/image/upload/f_jpg,q_auto,w_2400/saints/bfbdqodpld3nidebzeew",
+    "resolver": "manual-url",
+    "width": 2400,
+    "height": 2210
+  },
   "kayla-thornton": {
     "file": "kayla-thornton.jpg",
     "url": null,
