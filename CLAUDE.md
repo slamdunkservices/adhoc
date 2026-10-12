@@ -17,6 +17,7 @@ Three subprojects, each with its own README:
 | Skill | What it does |
 |---|---|
 | `pick-post` | Turns a pick alert into a finished post — card PNG, Instagram caption, hashtag comment, tweet. Wraps `brand/make_social_posts/` plus the copy rules that live nowhere else |
+| `recap-post` | Turns graded alert results into a summary post — overall, by sport, by market, or by player, for any window. Reads the jobs repo's settled ledgers under each `*_DATA_ROOT`; renders the `recap` card frame |
 
 Project-scoped, in `.claude/skills/`. They travel with the repo; nothing here
 is installed globally.

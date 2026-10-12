@@ -22,6 +22,8 @@ doesn't read as one template on repeat.
 | `ticket` | Circular photo medallion over a bet-slip receipt with a torn perforation | Junk backgrounds — the circle throws the background away |
 | `poster` | Photo *contained* in a 530×930 portrait panel, name over its lower edge, model price left and available price right | Tall full-body shots the other frames would crop the head off — the panel matches the photo's own aspect instead of forcing 4:5 |
 
+A sixth frame, `recap`, isn't a pick card at all — see [Recap cards](#recap-cards).
+
 ### Retired: `bigprice`
 
 `card_bigprice.html` still builds, but **don't post cards with it.** It stages
@@ -194,9 +196,14 @@ And the NFL touchdown scorer markets:
 | Anytime TD (1+) | `ANYTIME TD PROP` | `THE PICK — TO FIND THE END ZONE` | `ATD` | `TOUCHDOWN` |
 | Anytime TD 2+ | `ANYTIME TD PROP` | `THE PICK — TO SCORE TWICE` | `2+` | `TOUCHDOWNS` |
 | First touchdown (game) | `FIRST TD PROP` | `THE PICK — FIRST TO SCORE SIX` | `1ST` | `FIRST TOUCHDOWN` |
+| First touchdown by team | `TEAM FIRST TD PROP` | `THE PICK — <NICKNAME>' FIRST SIX` | `1ST` | `FIRST TOUCHDOWN` |
 
 The anytime chip is `ATD`, not `1+`, for the same reason the steal chip is
-`SB`: a bare `1+` reads as the home-run prop. `FIRST TOUCHDOWN` fits `base` on
+`SB`: a bare `1+` reads as the home-run prop. The by-team label names the club
+by nickname (`RAMS' FIRST SIX`, `BEARS' FIRST SIX`), not the city the WNBA
+rows use — Los Angeles and New York each field two NFL teams — and `tag_sub`
+says `TEAM` because the game-first and team-first prices sit about 2× apart
+for the same player. `FIRST TOUCHDOWN` fits `base` on
 one line and wraps cleanly to two on `split`. Set `league` to `NFL`, and write
 the matchup in the note as `@ CHI` / `vs CHI` like the other leagues.
 
@@ -231,8 +238,9 @@ settles on**, which is not the same one every time:
 - **NFL** carries one number too, and each TD market has its own model:
   anytime 1+ prices off `any_td_full`, 2+ off `two_plus_td_full`, and first
   touchdown off `first_td_full` (a competing-processes model over every player
-  and D/ST in the game). `player_brief.py` names them `model_price_td` /
-  `model_price_td2` / `model_price_ftd`.
+  and D/ST in the game), and first touchdown by team off
+  `team_first_td_scorer_full`. `player_brief.py` names them `model_price_td` /
+  `model_price_td2` / `model_price_ftd` / `model_price_tftd`.
 - **NHL** carries one number: anytime goal prices off the `any_goal`
   prediction (conditional on dressing). The edge row sits beside a first-goal
   price for the same player, which is a different market — `player_brief.py`
@@ -315,6 +323,30 @@ General guidance, still true:
 If a percentage `photo_size` looks like it's repeating, it isn't — every frame
 sets `background-repeat:no-repeat`. It's cropping.
 
+## Recap cards
+
+`template: "recap"` renders a results card: no photo, no pick. Scope and
+window up top, net units as the hero number, three tiles (record, ROI, units
+staked), and up to eight breakdown rows. Built from the graded ledgers by the
+`recap-post` skill — don't write one by hand:
+
+```bash
+python3 ../../.claude/skills/recap-post/recap_card.py --days 7 --rows market --render
+```
+
+| Field | Example | Notes |
+|---|---|---|
+| `title` | `NFL RESULTS` | Headline |
+| `period` | `OCT 5 – 11, 2026` | Window line under it |
+| `net` | `+129.3u` | Hero. A leading `-` turns it, and the frame's tone, pink |
+| `record` / `roi` / `staked` | `312-2360` / `+4.8%` / `2686.9u` | The three tiles |
+| `rows` | `[{"label": "FIRST TD", "sub": "NFL", "mid": "1-10", "net": "+1.6u"}]` | 1–8 rows. `sub` and `mid` optional; `net` colors itself by sign. Five or fewer rows render larger |
+| `table_label` | `BY MARKET` | Line above the rows — says when a table is a subset |
+| `league` / `tag_sub` / `kicker` | `ALL SPORTS` / `RESULTS` / `THE RECEIPTS` | Same slots as the pick frames |
+
+`accent` takes `green` or `cyan`. Pink works but don't use it here: on this
+frame pink means a losing number.
+
 ## Brand
 
 Pulled from the [site repo](../../slamdunkservices.github.io): neon green
@@ -335,6 +367,7 @@ Every card carries `slamdunk.bet` and `21+ · Gamble responsibly ·
 | `card_ticket.html` | Circular medallion over a bet-slip receipt |
 | `card_bigprice.html` | Price-as-hero over a graded backdrop — **retired**, see Frames |
 | `card_poster.html` | Contained portrait panel, prices flanking it left and right |
+| `card_recap.html` | Results recap — no photo; hero net units, tiles, breakdown rows |
 | `fonts.css` | Barlow Condensed 500/600/700/800, base64-embedded |
 | `fetch_fonts.sh` | Regenerates `fonts.css` (only needed to add weights) |
 | `cards/*.json` | One config per card |

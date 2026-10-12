@@ -13,6 +13,7 @@ Usage:
 Output lands in out/<slug>.png. See README.md for the config field reference.
 """
 import base64
+import html
 import json
 import os
 import re
@@ -141,6 +142,18 @@ TEMPLATES = {
         "defaults": {"accent": "green"},
         "fields": COMMON_FIELDS,
     },
+    # Results recap — no photo, no pick. A hero net-units number, three tiles,
+    # and up to RECAP_MAX_ROWS breakdown rows. Built by the recap-post skill
+    # (.claude/skills/recap-post/recap_card.py); see README §Recap cards.
+    "recap": {
+        "file": "card_recap.html",
+        "photo": False,
+        "required": ("slug", "title", "period", "net", "record", "roi", "staked", "rows"),
+        "defaults": {"accent": "green", "league": "ALL SPORTS", "tag_sub": "RESULTS",
+                     "kicker": "THE RECEIPTS", "table_label": "THE BREAKDOWN"},
+        "fields": ("accent", "league", "tag_sub", "kicker", "title", "period", "net",
+                   "record", "roi", "staked", "table_label", "rows_html", "tone"),
+    },
     # RETIRED 2026-08-10 — the price-as-hero look buries the player behind a
     # graded photo. Kept so old configs still render; don't pick it for new
     # cards. See README §Frames.
@@ -155,6 +168,30 @@ TEMPLATES = {
 # Photos are JPEG unless the extension says otherwise.
 MIME = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
         ".webp": "image/webp"}
+
+
+RECAP_MAX_ROWS = 8  # what fits between the tiles and the footer at 1350px
+
+
+def recap_rows_html(rows, cfg_path):
+    """rows: [{"label", "sub"?, "mid"?, "net"}] -> the breakdown table's markup.
+    `net` colors itself by sign: +x green, -x pink, 0.0u grey."""
+    if not isinstance(rows, list) or not rows:
+        die("%s: rows must be a non-empty list" % cfg_path)
+    if len(rows) > RECAP_MAX_ROWS:
+        die("%s: %d rows — the recap frame fits %d" % (cfg_path, len(rows), RECAP_MAX_ROWS))
+    out = []
+    for r in rows:
+        if not r.get("label") or not r.get("net"):
+            die("%s: every row needs label and net — %r" % (cfg_path, r))
+        net = str(r["net"])
+        tone = "neg" if net.startswith(("-", "−")) else ("flat" if net.lstrip("+") in ("0.0u", "0u") else "")
+        sub = "<small>%s</small>" % html.escape(r["sub"]) if r.get("sub") else ""
+        out.append('<div class="r"><span class="l">%s%s</span><span class="m">%s</span>'
+                   '<span class="n %s">%s</span></div>'
+                   % (html.escape(r["label"]), sub, html.escape(r.get("mid", "")), tone,
+                      html.escape(net)))
+    return "\n      ".join(out)
 
 
 def die(msg):
@@ -258,16 +295,19 @@ def build(cfg_path):
     if missing:
         die("%s is missing required field(s): %s" % (cfg_path, ", ".join(missing)))
 
-    photo = os.path.join(ROOT, cfg["photo"])
-    if not os.path.exists(photo):
-        die("photo not found: %s (referenced by %s)" % (photo, cfg_path))
+    has_photo = tpl.get("photo", True)
+    if has_photo:
+        photo = os.path.join(ROOT, cfg["photo"])
+        if not os.path.exists(photo):
+            die("photo not found: %s (referenced by %s)" % (photo, cfg_path))
 
     c = dict(PHOTO_DEFAULTS)
     c.update(COMMON_DEFAULTS)
     c.update(tpl["defaults"])
     # Between the template's defaults and the config's own values: a preset can
     # only fill in what the config left unset.
-    c.update(resolve_preset(cfg, kind, photo, cfg_path))
+    if has_photo:
+        c.update(resolve_preset(cfg, kind, photo, cfg_path))
     c.update(cfg)
 
     if c["accent"] not in ACCENTS:
@@ -277,18 +317,23 @@ def build(cfg_path):
     c["chip_html"] = wrap("chip", c["chip"])
     c["note_html"] = wrap("note", c["note"], "div")
 
-    ext = os.path.splitext(photo)[1].lower()
-    if ext not in MIME:
-        die("unsupported photo type %r — use jpg, png, or webp" % ext)
-
     html_src = open(os.path.join(ROOT, tpl["file"])).read()
     html_src = html_src.replace("__FONTS__", open(FONTS).read())
-    html_src = html_src.replace(
-        "__IMG__",
-        "data:%s;base64,%s" % (MIME[ext],
-                               base64.b64encode(open(photo, "rb").read()).decode()),
-    )
-    for key in tpl["fields"] + PHOTO_FIELDS:
+    if has_photo:
+        ext = os.path.splitext(photo)[1].lower()
+        if ext not in MIME:
+            die("unsupported photo type %r — use jpg, png, or webp" % ext)
+        html_src = html_src.replace(
+            "__IMG__",
+            "data:%s;base64,%s" % (MIME[ext],
+                                   base64.b64encode(open(photo, "rb").read()).decode()),
+        )
+    else:
+        c["rows_html"] = recap_rows_html(c["rows"], cfg_path)
+        c["tone"] = "down" if str(c["net"]).startswith(("-", "−")) else "up"
+        if len(c["rows"]) <= 5:
+            c["tone"] += " few"
+    for key in tpl["fields"] + (PHOTO_FIELDS if has_photo else ()):
         html_src = html_src.replace("{{%s}}" % key.upper(), str(c[key]))
 
     if "{{" in html_src:
