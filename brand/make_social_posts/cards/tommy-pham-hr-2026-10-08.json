@@ -1,0 +1,22 @@
+{
+  "slug": "tommy-pham-hr-2026-10-08",
+  "template": "poster",
+  "accent": "green",
+  "photo": "photos/tommy-pham.jpg",
+  "photo_preset": "auto",
+  "name": "TOMMY PHAM",
+  "team": "CHICAGO",
+  "jersey": "21",
+  "league": "MLB",
+  "tag_sub": "HOME RUN PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — TO GO YARD",
+  "chip": "1+",
+  "pick_text": "HOME RUN",
+  "proj": "+696",
+  "note": "vs CLE · Model: +696 · best of 2 books",
+  "books": [
+    {"book": "BETRIVERS", "odds": "+1050", "stake": "1.1u"},
+    {"book": "HARD ROCK BET", "odds": "+850", "stake": "0.6u"}
+  ]
+}

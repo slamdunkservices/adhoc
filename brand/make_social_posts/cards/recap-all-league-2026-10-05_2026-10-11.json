@@ -1,0 +1,41 @@
+{
+  "slug": "recap-all-league-2026-10-05_2026-10-11",
+  "template": "recap",
+  "accent": "green",
+  "league": "ALL SPORTS",
+  "tag_sub": "RESULTS",
+  "kicker": "EVERY PLAY, GRADED",
+  "title": "ALL SPORTS",
+  "period": "OCT 5 – 11, 2026",
+  "net": "-26.8u",
+  "record": "55-367",
+  "roi": "-7.1%",
+  "staked": "377.2u",
+  "table_label": "BY SPORT",
+  "rows": [
+    {
+      "label": "WNBA",
+      "sub": "",
+      "mid": "9-42",
+      "net": "+64.3u"
+    },
+    {
+      "label": "NFL",
+      "sub": "",
+      "mid": "10-78",
+      "net": "-20.1u"
+    },
+    {
+      "label": "MLB",
+      "sub": "",
+      "mid": "20-84",
+      "net": "-31.9u"
+    },
+    {
+      "label": "NHL",
+      "sub": "",
+      "mid": "16-163",
+      "net": "-39.1u"
+    }
+  ]
+}

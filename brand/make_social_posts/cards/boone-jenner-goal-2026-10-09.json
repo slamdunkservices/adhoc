@@ -1,0 +1,45 @@
+{
+  "slug": "boone-jenner-goal-2026-10-09",
+  "template": "fullbleed",
+  "accent": "pink",
+  "photo": "photos/boone-jenner.jpg",
+  "photo_preset": "auto",
+  "name": "BOONE JENNER",
+  "team": "WASHINGTON",
+  "jersey": "22",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — TO LIGHT THE LAMP",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+492",
+  "note": "vs NYR · Model: +492 · best of 5 books",
+  "books": [
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+650",
+      "stake": "1u"
+    },
+    {
+      "book": "FANDUEL",
+      "odds": "+650",
+      "stake": "1u"
+    },
+    {
+      "book": "BETMGM",
+      "odds": "+600",
+      "stake": "0.7u"
+    },
+    {
+      "book": "BETRIVERS",
+      "odds": "+600",
+      "stake": "0.7u"
+    },
+    {
+      "book": "FANATICS",
+      "odds": "+600",
+      "stake": "0.7u"
+    }
+  ]
+}

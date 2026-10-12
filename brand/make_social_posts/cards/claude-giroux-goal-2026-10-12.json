@@ -1,0 +1,21 @@
+{
+  "slug": "claude-giroux-goal-2026-10-12",
+  "template": "ticket",
+  "accent": "pink",
+  "photo": "photos/claude-giroux.jpg",
+  "photo_preset": "auto",
+  "name": "CLAUDE GIROUX",
+  "team": "OTTAWA",
+  "jersey": "28",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — TO LIGHT THE LAMP",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+401",
+  "note": "@ NJD · Model: +401 · FD is the only book over the line",
+  "books": [
+    {"book": "FANDUEL", "odds": "+500", "stake": "0.9u"}
+  ]
+}

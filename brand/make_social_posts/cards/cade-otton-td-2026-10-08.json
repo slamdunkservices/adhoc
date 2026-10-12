@@ -1,0 +1,29 @@
+{
+  "slug": "cade-otton-td-2026-10-08",
+  "template": "ticket",
+  "accent": "pink",
+  "photo": "photos/cade-otton.jpg",
+  "photo_preset": "auto",
+  "photo_pos": "64% 30%",
+  "name": "CADE OTTON",
+  "team": "TAMPA BAY",
+  "jersey": "88",
+  "league": "NFL",
+  "tag_sub": "ANYTIME TD PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — TO FIND THE END ZONE",
+  "chip": "ATD",
+  "pick_text": "TOUCHDOWN",
+  "proj": "+318",
+  "note": "@ DAL · Model: +318 · best of 8 books",
+  "books": [
+    {"book": "BETRIVERS", "odds": "+500", "stake": "0.9u"},
+    {"book": "FANDUEL", "odds": "+490", "stake": "0.8u"},
+    {"book": "DRAFTKINGS", "odds": "+475", "stake": "0.8u"},
+    {"book": "THESCORE BET", "odds": "+450", "stake": "0.7u"},
+    {"book": "CAESARS", "odds": "+450", "stake": "0.7u"},
+    {"book": "HARD ROCK BET", "odds": "+450", "stake": "0.7u"},
+    {"book": "FANATICS", "odds": "+430", "stake": "0.6u"},
+    {"book": "BETMGM", "odds": "+390", "stake": "0.4u"}
+  ]
+}

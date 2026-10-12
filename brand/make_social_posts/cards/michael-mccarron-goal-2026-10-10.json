@@ -1,0 +1,55 @@
+{
+  "slug": "michael-mccarron-goal-2026-10-10",
+  "template": "ticket",
+  "accent": "green",
+  "photo": "photos/michael-mccarron.jpg",
+  "photo_preset": "auto",
+  "name": "MICHAEL McCARRON",
+  "team": "MINNESOTA",
+  "jersey": "47",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — TO LIGHT THE LAMP",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+606",
+  "note": "@ FLA · Model: +606 · best of 7 books",
+  "books": [
+    {
+      "book": "FANDUEL",
+      "odds": "+1000",
+      "stake": "1.3u"
+    },
+    {
+      "book": "BETRIVERS",
+      "odds": "+850",
+      "stake": "0.9u"
+    },
+    {
+      "book": "FANATICS",
+      "odds": "+850",
+      "stake": "0.9u"
+    },
+    {
+      "book": "HARD ROCK BET",
+      "odds": "+850",
+      "stake": "0.9u"
+    },
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+800",
+      "stake": "0.8u"
+    },
+    {
+      "book": "BETMGM",
+      "odds": "+800",
+      "stake": "0.8u"
+    },
+    {
+      "book": "THESCORE BET",
+      "odds": "+800",
+      "stake": "0.8u"
+    }
+  ]
+}
