@@ -771,7 +771,7 @@ NFL_MIN_EXPECTED_OPPS = 3.5
 # Injury designations that make a player a game-time question.
 NFL_DOUBT = ("QUESTIONABLE", "DOUBTFUL", "OUT", "IR", "PUP", "SUSPENDED")
 NFL_TD_MARKETS = {"1+": "model_price_td", "2+": "model_price_td2",
-                  "FTD": "model_price_ftd"}
+                  "FTD": "model_price_ftd", "TFTD": "model_price_tftd"}
 
 
 def nfl_brief(root, name, date):
@@ -893,9 +893,14 @@ def _nfl_first_tds(root, pid):
     f = f[f["season_type"] == "REG"]
     game = f[f["game_first_td_player_id"] == pid].drop_duplicates("game_id")
     team = f[f["team_first_td_player_id"] == pid].drop_duplicates("game_id")
+    # Per-season team-first counts: a first-TD-by-team caption wants "his team's
+    # first TD in N games this season", and the career total doesn't say that.
+    by_season = team.groupby("season")["game_id"].nunique()
     return {"game_first_TD_career": int(len(game)),
             "team_first_TD_career": int(len(team)),
+            "team_first_TD_by_season": {int(k): int(v) for k, v in by_season.tail(3).items()},
             "game_first_TD_games": [g for g in game["game_id"].tail(5)],
+            "team_first_TD_games": [g for g in team["game_id"].tail(5)],
             "source": "02_curated/touchdowns/first_touchdowns/first_touchdowns.parquet (REG)"}
 
 

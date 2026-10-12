@@ -16,6 +16,7 @@ Usage:
     python3 find_plays.py --market tb         # MLB total bases 2+ (also rbi, runs)
     python3 find_plays.py --league nfl        # NFL anytime TD 1+/2+ and first TD
     python3 find_plays.py --market ftd        # NFL first touchdown scorer only
+    python3 find_plays.py --market tftd       # NFL first touchdown by team only
     python3 find_plays.py --league nhl        # NHL anytime goalscorer
     python3 find_plays.py --player "Kiah Stokes"
     python3 find_plays.py --date 2026-08-03
@@ -118,8 +119,10 @@ MLB_PRODUCTS = {
 # NFL touchdown scorer — one edge table, td_edges_current.csv, three markets
 # in its `market` column: "1+" / "2+" (anytime TD, the NFL_DISCORD_WEBHOOK_TD
 # feed) and "FTD" (the game's first touchdown, its own feed and floor from
-# 2026-09-24). Floors mirror jobs/nfl/intraday.sh: anytime 2% until the
-# 2026-09-11 raise to 2.5%; FTD 2% since it launched. Both feeds also apply a
+# 2026-09-24), and "TFTD" (each team's first touchdown scorer, its own feed —
+# NFL FIRST TD BY TEAM UPDATES — from 2026-10-03). Floors mirror
+# jobs/nfl/intraday.sh: anytime 2% until the 2026-09-11 raise to 2.5%; FTD 2%
+# since it launched; TFTD 2.5% since it launched. All three feeds also apply a
 # usage gate — expected_total_opportunities (carries + targets + 0.25 x
 # returns) >= 3.5 — that D/ST rows are exempt from. units_std on every row is
 # the alerted stake (half-Kelly / 5.0 since 2026-09-11; nfl_units.py). Read it.
@@ -127,6 +130,7 @@ NFL_MIN_EDGE_TD_LEGACY = 0.02
 NFL_MIN_EDGE_TD = 0.025
 NFL_TD_CUTOVER = "2026-09-11"
 NFL_MIN_EDGE_FTD = 0.02
+NFL_MIN_EDGE_TFTD = 0.025
 NFL_MIN_EXPECTED_OPPS = 3.5
 NFL_DST = "D/ST"
 
@@ -136,8 +140,10 @@ NFL_DST = "D/ST"
 NFL_PRODUCTS = {
     "td":  {"markets": ("1+", "2+"), "market": "anytime touchdown"},
     "ftd": {"markets": ("FTD",),     "market": "first touchdown"},
+    "tftd": {"markets": ("TFTD",),   "market": "first touchdown by team"},
 }
-NFL_LABELS = {"1+": "anytime TD 1+", "2+": "anytime TD 2+", "FTD": "first TD"}
+NFL_LABELS = {"1+": "anytime TD 1+", "2+": "anytime TD 2+", "FTD": "first TD",
+              "TFTD": "first TD by team"}
 
 # NHL goalscorer — goals_edges_current.csv, `market` "anytime" / "first", one
 # Discord channel each (NHL ANYTIME GOALSCORER UPDATES / NHL FIRST GOALSCORER
@@ -431,11 +437,13 @@ def mlb_plays(root, date, player, product="hr"):
 def nfl_floor(market, date):
     if market == "FTD":
         return NFL_MIN_EDGE_FTD
+    if market == "TFTD":
+        return NFL_MIN_EDGE_TFTD
     return NFL_MIN_EDGE_TD_LEGACY if date < NFL_TD_CUTOVER else NFL_MIN_EDGE_TD
 
 
 def nfl_plays(root, date, player, product="td"):
-    """Anytime TD / first TD plays. `date` None = the whole priced slate."""
+    """Anytime TD / first TD / first TD by team plays. `date` None = the whole priced slate."""
     import pandas as pd
     alerts = load_alert_helpers()
     spec = NFL_PRODUCTS[product]
@@ -793,7 +801,7 @@ def main():
                     default=None,
                     help="restrict to one product — MLB: hr, steal, tb (total "
                          "bases 2+), rbi, runs; NFL: td (anytime 1+/2+), ftd "
-                         "(first touchdown); NHL: goal (anytime goalscorer). "
+                         "(first touchdown), tftd (first touchdown by team); NHL: goal (anytime goalscorer). "
                          "Implies the league")
     ap.add_argument("--date", default=None,
                     help="YYYY-MM-DD (default: today ET; NFL: the whole priced slate)")

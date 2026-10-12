@@ -1,6 +1,6 @@
 ---
 name: pick-post
-description: Turn a Slam Dunk Bets pick alert into a finished social post — the branded 1080×1350 card PNG plus Instagram caption, hashtag comment, and tweet. Use whenever the user pastes an alert line like `Jhostynxon Garcia 1+ (proj +873): +1200 br (0.7u)` or asks for a social card, pick card, branded Instagram post, caption, tweet, or hashtag comment for a home run, stolen base, total bases, RBI, run scored, first basket, first-basket-exact, first-three, NFL anytime touchdown (1+ / 2+), NFL first touchdown scorer, or NHL anytime goalscorer play.
+description: Turn a Slam Dunk Bets pick alert into a finished social post — the branded 1080×1350 card PNG plus Instagram caption, hashtag comment, and tweet. Use whenever the user pastes an alert line like `Jhostynxon Garcia 1+ (proj +873): +1200 br (0.7u)` or asks for a social card, pick card, branded Instagram post, caption, tweet, or hashtag comment for a home run, stolen base, total bases, RBI, run scored, first basket, first-basket-exact, first-three, NFL anytime touchdown (1+ / 2+), NFL first touchdown scorer, NFL first touchdown by team, or NHL anytime goalscorer play.
 ---
 
 # Pick post
@@ -85,11 +85,14 @@ The batter props follow suit, each off its own uncalibrated column: total bases
 `model_price` (the HR one) on one of these cards.
 
 The NFL version: anytime TD 1+ prices off `any_td_full`, 2+ off
-`two_plus_td_full`, first touchdown off `first_td_full` — three rows per player
-in `td_edges_current.csv`, keyed by `market` (`1+` / `2+` / `FTD`), each with
-its own `projection`. `player_brief.py` carries them as `model_price_td` /
-`model_price_td2` / `model_price_ftd`. A first-TD card quoting the anytime
-price (+319 vs +1824 for the same player, same night) is off by a factor of six.
+`two_plus_td_full`, first touchdown off `first_td_full`, first touchdown by
+team off `team_first_td_scorer_full` — a row per player per market in
+`td_edges_current.csv`, keyed by `market` (`1+` / `2+` / `FTD` / `TFTD`), each
+with its own `projection`. `player_brief.py` carries them as `model_price_td` /
+`model_price_td2` / `model_price_ftd` / `model_price_tftd`. A first-TD card
+quoting the anytime price (+319 vs +1824 for the same player, same night) is
+off by a factor of six — and game-first vs team-first is off by about two
+(Kyren Williams 2026-10-12: +514 game, +222 team).
 
 The NHL version: anytime goal prices off the `any_goal` prediction; the same
 edge table also prices first goalscorer for every player, off `first_goal`.
@@ -107,7 +110,7 @@ the raw half-Kelly sitting in the tables is not it:
 | MLB `home_runs_edges_current.csv` (+ archive) | `units_std` | Already standardized; the feed posts this |
 | MLB `stolen_bases_edges_current.csv` (+ archive) | `units_std` | Same column, different sizing — see below |
 | MLB `total_bases_edges` / `rbi_edges` / `runs_edges` `_current.csv` (+ archive) | `units_std` | Same column; each market has its own norm |
-| NFL `td_edges_current.csv` (+ archive) | `units_std` | Half-Kelly ÷ 5.0 since 2026-09-11 (`jobs/odds/src/py/nfl_units.py`); one column for 1+, 2+ and FTD |
+| NFL `td_edges_current.csv` (+ archive) | `units_std` | Half-Kelly ÷ 5.0 since 2026-09-11 (`jobs/odds/src/py/nfl_units.py`); one column for 1+, 2+, FTD and TFTD |
 | NHL `goals_edges_current.csv` (+ archive) | `units_std` | Half-Kelly ÷ 5.0 since launch, 2026-09-24 (`jobs/odds/src/py/nhl_units.py`) |
 | WNBA `plays_*.csv` (today) | `<code>_units` **÷ the per-market norm** | This column is RAW half-Kelly — posting it overstates the stake |
 | WNBA `tracking/<market>/<date>/` (past) | `units_standardized` | What was actually alerted that day |
@@ -198,7 +201,8 @@ python3 .claude/skills/pick-post/find_plays.py --league nhl     # or --market go
 
 It covers MLB home runs, stolen bases, total bases 2+, RBI 1+ and run scored
 1+, the WNBA first-event markets, NFL touchdown scorers (`--league nfl`,
-or `--market td` for anytime 1+/2+, `--market ftd` for first touchdown), and
+or `--market td` for anytime 1+/2+, `--market ftd` for first touchdown, `--market tftd` for first touchdown
+by team), and
 NHL anytime goalscorer (`--league nhl` / `--market goal`). It applies the same alert floors (SB
 rides an unbroken 2% from 2026-08-30; 3% on 08-29, when DraftKings was the only
 book posting the prop; the three batter props 3% from 2026-09-10, 2% at their
@@ -211,13 +215,14 @@ of the card's required fields.
 **NFL** differs in three ways. With no `--date` it shows the **whole priced
 slate** (Thursday through Monday), not just today; `--date` narrows to one game
 day and reads `edges/archive/` for past ones. It applies the feed's floors
-(anytime 2% before 2026-09-11, 2.5% after; first TD 2%) **and the usage gate**:
+(anytime 2% before 2026-09-11, 2.5% after; first TD 2%; first TD by team
+2.5% since its 2026-10-03 launch) **and the usage gate**:
 a row needs `expected_total_opportunities` ≥ 3.5 (carries + targets + ¼ ×
 returns) or the feed never alerted it, whatever its edge — the note line says
 how many rows the gate dropped. D/ST rows are exempt from the gate; they have
 no player, so a D/ST play is a card question to ask the user, not a default.
-The alert feeds are `NFL TD UPDATES` (1+/2+) and `NFL FIRST TD UPDATES`
-(`FTD`), each in its own channel. `opp N.N` on each line is that usage number. **MLB has no jersey number anywhere in the
+The alert feeds are `NFL TD UPDATES` (1+/2+), `NFL FIRST TD UPDATES`
+(`FTD`) and `NFL FIRST TD BY TEAM UPDATES` (`TFTD`), each in its own channel. `opp N.N` on each line is that usage number. **MLB has no jersey number anywhere in the
 curated data** — look that one up.
 
 **NHL** reads `goals_edges_current.csv` for one ET game date (archive for past
@@ -254,8 +259,11 @@ TEX (Eovaldi, proj) @ HOU (Brown, proj) · 8:15 pm ET · 73°F, roof closed
 ```
 
 - A known football player's name, or an `NFL TD UPDATES` / `NFL FIRST TD
-  UPDATES` header → NFL. There `1+` / `2+` are anytime-TD rungs and `FTD` is
-  first touchdown; an `opp 7.6` tail is the usage number. Confirm with
+  UPDATES` / `NFL FIRST TD BY TEAM UPDATES` header → NFL. There `1+` / `2+`
+  are anytime-TD rungs, `FTD` is the game's first touchdown and `TFTD` his
+  team's first; an `opp 7.6` tail is the usage number. The single-market feeds
+  print no rung on the line, so a bare `Name (proj +222): ...` line needs its
+  header — or both `--market ftd` and `--market tftd` checked — to say which. Confirm with
   `find_plays.py --league nfl --player`.
 - An `NHL ANYTIME GOALSCORER UPDATES` header, or a `Name (C, PHI) 1+` line
   — a position and team in parentheses before the rung — → NHL anytime goal.
@@ -371,8 +379,13 @@ team and position come straight off the roster — no lookup needed.
 What an anytime-TD caption leans on is **the role near the goal line**:
 red-zone and goal-line touches, who gets the carries inside the 5, TDs scored.
 Yards per carry is a between-the-20s number and mostly beside the point. A
-first-TD caption adds the first-TD history and the opening-script role. NFL
-caveats:
+first-TD caption adds the first-TD history and the opening-script role. A
+first-TD-**by-team** caption is about his share of *his own team's* scoring,
+not the game's: `team_first_TD_by_season` in `## First TDs` gives his
+team-first count per season (pair it with the team's games, not his — "LA's
+first TD in 6 of 17 games last season"), and his share of the team's red-zone
+and goal-line work is the case for it. Don't quote `game_first_TD_career` on
+this card; it's a different, harder bet. NFL caveats:
 
 | Caveat | What it means for the copy |
 |---|---|
@@ -569,7 +582,8 @@ Config at `cards/<player-slug>-<market>-<YYYY-MM-DD>.json`, matching the
 existing slug style (`kiah-stokes-first-basket-exact-2026-08-04`,
 `jhostynxon-garcia-hr-2026-08-04` — `hr` for home runs, `sb` for steals, `tb` /
 `rbi` / `runs` for the batter props, spelled-out market for basketball, `td` /
-`td2` / `ftd` for the NFL anytime 1+, 2+ and first-touchdown markets, `goal`
+`td2` / `ftd` / `tftd` for the NFL anytime 1+, 2+, first-touchdown and
+first-touchdown-by-team markets, `goal`
 for NHL anytime goalscorer). `slug` matches the filename minus `.json`.
 
 Set `"photo_preset": "auto"` on a new config and the crop starts from a sane
