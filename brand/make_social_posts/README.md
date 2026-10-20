@@ -189,6 +189,23 @@ And the WNBA first-event markets:
 | First basket by team **exact** | `FIRST BASKET EXACT` | `THE PICK — <CITY>'S FIRST, ON A <METHOD>` | `2PT` / `3PT` / `LAYUP` / `FT` | `FIRST BASKET` |
 | First three by team | `FIRST THREE PROP` | `THE PICK — <CITY>'S FIRST THREE` | `1ST 3` | `FIRST THREE` |
 
+And the NBA first-event markets. First basket and first basket by team copy
+the WNBA rows; NBA adds a game-wide first three and first assist:
+
+| Market | `tag_sub` | `pick_label` | `chip` | `pick_text` |
+|---|---|---|---|---|
+| First basket (whole game) | `FIRST BASKET PROP` | `THE PICK — TO SCORE FIRST` | `1ST` | `FIRST BASKET` |
+| First basket by team | `FIRST BASKET PROP` | `THE PICK — <NICKNAME>' FIRST` | `1ST` | `FIRST BASKET` |
+| First three (whole game) | `FIRST THREE PROP` | `THE PICK — FIRST FROM DEEP` | `1ST 3` | `FIRST THREE` |
+| First assist (whole game) | `FIRST ASSIST PROP` | `THE PICK — FIRST DIME` | `1ST` | `FIRST ASSIST` |
+
+The NBA by-team label names the club by nickname (`THUNDER'S FIRST`,
+`KNICKS' FIRST`), not the city: Los Angeles fields two NBA teams. Set `league`
+to `NBA`. The `note` carries the model that grades the book on the card —
+`Model: +373 points · +399 FG` for first basket and first basket by team (some
+books settle on any point, others on a made field goal), the single price for
+first three and first assist.
+
 And the NFL touchdown scorer markets:
 
 | Market | `tag_sub` | `pick_label` | `chip` | `pick_text` |

@@ -13,6 +13,7 @@ a block that is already checkable.
     python3 player_brief.py --player "Kiah Stokes" --date 2026-08-04
     python3 player_brief.py --player "Tank Bigsby" --league nfl
     python3 player_brief.py --player "Sean Couturier" --league nhl
+    python3 player_brief.py --player "Josh Hart" --league nba
 
 READ-ONLY. Opens data files and writes nothing, anywhere.
 
@@ -761,6 +762,254 @@ def _wnba_caveats(o):
     return out
 
 
+# ---------------------------------------------------------------- NBA
+
+# The first-event markets settle on one moment in the opening minutes, so the
+# numbers that fit a caption are counts of those moments: how often he scored
+# his team's first basket, the game's first three, the first assist — per game
+# played and per start. They come from nba_first_events (one row per event x
+# group x game), regular season only, joined to the game logs for denominators.
+#
+# market -> (event, group) rows in nba_first_events that settle it. Points-
+# settled books can be won on a free throw, FGM books can't (rule 3), so first
+# basket carries both.
+NBA_FIRST_EVENTS = {
+    "first_basket":         (("points", "game"), ("fgm", "game")),
+    "first_basket_by_team": (("points", "team"), ("fgm", "team")),
+    "first_three":          (("fgm_three", "game"), ("fgm_three", "team")),
+    "first_assist":         (("assist", "game"), ("assist", "team")),
+}
+NBA_GAME_TYPES = {"Regular Season": "REG", "PlayIn": "PLAY-IN", "Playoffs": "PO"}
+NBA_THIN_GAMES = 5
+NBA_SETTLE_TAGS = {"First Points": "points", "First FGM": "fg"}
+
+
+def nba_season(date):
+    """'2026-27' for any date from September 2026 through August 2027."""
+    y = int(date[:4]) - (0 if int(date[5:7]) >= 9 else 1)
+    return "%d-%02d" % (y, (y + 1) % 100)
+
+
+def _gid(series):
+    return series.astype(str).str.split(".").str[0].str.zfill(10)
+
+
+def nba_brief(root, name, date):
+    """Season = regular season. On opening night the current season is empty, so
+    the caption's numbers are last season's — and must be called that."""
+    import pandas as pd
+    cur = os.path.join(root, "02_curated")
+    idx = pd.read_csv(os.path.join(cur, "nba_player_index", "current.csv"))
+    hit = idx[idx["PLAYER_NAME"].map(fold).str.contains(fold(name), regex=False)]
+    if hit.empty:
+        return None
+    if len(hit) > 1:
+        exact = hit[hit["PLAYER_NAME"].map(fold) == fold(name)]
+        if len(exact) != 1:
+            die("'%s' matches %d NBA players: %s — be more specific"
+                % (name, len(hit), ", ".join(hit["PLAYER_NAME"])))
+        hit = exact
+    p = hit.iloc[0]
+    pid, full, team = int(p["PERSON_ID"]), p["PLAYER_NAME"], p["TEAM_ABBREVIATION"]
+    nba_teams = set(idx["TEAM_ABBREVIATION"].dropna())
+
+    season = nba_season(date)
+    last = "%d-%02d" % (int(season[:4]) - 1, int(season[:4]) % 100)
+    logs = pd.read_csv(os.path.join(cur, "nba_gamelogs", "current.csv.gz"), low_memory=False)
+    # The file also carries WNBA history (bare-year seasons) and preseason
+    # exhibitions against overseas clubs; keep NBA clubs, these two seasons.
+    logs = logs[logs["SEASON_YEAR"].isin([season, last]) &
+                logs["TEAM_ABBREVIATION"].isin(nba_teams)].copy()
+    logs["GAME_DATE"] = pd.to_datetime(logs["GAME_DATE"])
+    logs["gid"] = _gid(logs["GAME_ID"])
+    logs = logs[logs["GAME_DATE"] < pd.Timestamp(date)]
+    mine = logs[logs["PLAYER_ID"] == pid].sort_values("GAME_DATE")
+
+    def reg(df, yr):
+        return df[(df["SEASON_YEAR"] == yr) & (df["SEASON_TYPE"] == "Regular Season")]
+
+    cur_reg, last_reg = reg(mine, season), reg(mine, last)
+    pre = mine[(mine["SEASON_YEAR"] == season) & (mine["SEASON_TYPE"] == "Pre Season")]
+    last_team = (last_reg["TEAM_ABBREVIATION"].iloc[-1] if not last_reg.empty else None)
+
+    starts = pd.read_csv(os.path.join(cur, "nba_starting_lineups", "current.csv.gz"),
+                         usecols=["game_id", "player_id", "starter"])
+    started = set(_gid(starts.loc[(starts["player_id"] == pid) & starts["starter"].astype(bool),
+                                  "game_id"]))
+
+    real = mine[mine["SEASON_TYPE"].isin(NBA_GAME_TYPES)]
+    last10 = [{"date": str(r["GAME_DATE"].date()),
+               "type": NBA_GAME_TYPES[r["SEASON_TYPE"]], "matchup": r["MATCHUP"],
+               "WL": r["WL"], "start": r["gid"] in started, "MIN": r3(r["MIN"]),
+               "PTS": int(r["PTS"]), "FGM": int(r["FGM"]), "FGA": int(r["FGA"]),
+               "FG3M": int(r["FG3M"]), "REB": int(r["REB"]), "AST": int(r["AST"])}
+              for _, r in real.tail(10).iterrows()]
+
+    def line(g):
+        if g.empty:
+            return None
+        out = _wnba_line(g)
+        out["GS"] = int(g["gid"].isin(started).sum())
+        return out
+
+    out = {
+        "league": "NBA", "player": full, "date": date,
+        "identity": dict(_nba_identity(cur, pid, team), player_id=pid, team_abbreviation=team,
+                         team_city=p.get("TEAM_CITY", ""), team_name=p.get("TEAM_NAME", ""),
+                         position=p.get("POSITION", ""), height=p.get("HEIGHT", "")),
+        "season_scope": "%s regular season" % season,
+        "season": line(cur_reg),
+        "last_season": dict(line(last_reg), season=last, team=last_team) if not last_reg.empty else None,
+        "preseason": dict(line(pre), season=season) if not pre.empty else None,
+        "first_events": _nba_first_events(cur, pid, mine, started, (season, last)),
+        "recent": {"last10": last10},
+        "lineup": _nba_lineup(cur, full, team),
+        "tonight": _nba_tonight(cur, pid, date),
+    }
+    out["caveats"] = _nba_caveats(out)
+    return out
+
+
+def _nba_identity(cur, pid, team):
+    """Jersey: jerseys.json (key 'nba:<id>') first, else nba_player_info — but
+    that file is a May snapshot, so its number only counts when its team is
+    still his team. A traded player's old number is the wrong number."""
+    import pandas as pd
+    j = load_jerseys().get("nba:%d" % pid)
+    if j:
+        return {"jersey": j, "jersey_note": "from jerseys.json"}
+    path = os.path.join(cur, "nba_player_info", "current.csv")
+    if os.path.exists(path):
+        pi = pd.read_csv(path, usecols=["PERSON_ID", "JERSEY", "TEAM_ABBREVIATION"])
+        h = pi[pi["PERSON_ID"] == pid]
+        if not h.empty and pd.notna(h.iloc[0]["JERSEY"]):
+            num = str(int(float(h.iloc[0]["JERSEY"])))
+            if h.iloc[0]["TEAM_ABBREVIATION"] == team:
+                return {"jersey": num, "jersey_note":
+                        "nba_player_info (May snapshot, same team) — confirm if he re-signed"}
+            return {"jersey": None, "jersey_note":
+                    "nba_player_info has #%s with %s, a stale team — look up his %s number "
+                    "and add it to jerseys.json as \"nba:%d\"" % (num, h.iloc[0]["TEAM_ABBREVIATION"],
+                                                                   team, pid)}
+    return {"jersey": None, "jersey_note": "no jersey on file — look it up, add to jerseys.json"}
+
+
+def _nba_first_events(cur, pid, mine, started, seasons):
+    """Per regular season: how often he was the first event of each kind, over
+    games played and games started, plus the shot types of his first baskets."""
+    import pandas as pd
+    fe = pd.read_csv(os.path.join(cur, "nba_first_events", "current.csv"),
+                     usecols=["game_id", "event", "group", "player_id", "team_id", "shot_type"])
+    fe = fe[fe["player_id"] == pid].copy()
+    fe["gid"] = _gid(fe["game_id"])
+    out = {}
+    for yr in seasons:
+        g = mine[(mine["SEASON_YEAR"] == yr) & (mine["SEASON_TYPE"] == "Regular Season")]
+        if g.empty:
+            continue
+        played = set(g["gid"])
+        st = played & started
+        rows = fe[fe["gid"].isin(played)]
+        block = {"G": len(played), "GS": len(st)}
+        for market, keys in NBA_FIRST_EVENTS.items():
+            for ev, grp in keys:
+                hits = set(rows.loc[(rows["event"] == ev) & (rows["group"] == grp), "gid"])
+                block["%s_%s" % (ev, grp)] = "%d (%d in starts)" % (len(hits), len(hits & st))
+        # An and-one or a shot logged twice carries an extra "overall" row.
+        fb = rows[(rows["event"] == "points") & (rows["group"] == "team")
+                  & (rows["shot_type"] != "overall")].drop_duplicates("gid")
+        if not fb.empty:
+            block["team_first_points_by_shot"] = {k: int(v) for k, v in fb["shot_type"].value_counts().items()}
+        out[yr] = block
+    return out
+
+
+def _nba_lineup(cur, full, team):
+    """RotoWire tonight: expected/confirmed, starter, availability."""
+    import pandas as pd
+    path = os.path.join(cur, "nba_lineups", "rotowire.csv")
+    if not os.path.exists(path):
+        return None
+    r = pd.read_csv(path)
+    h = r[r["PLAYER_NAME"].map(fold) == fold(full)]
+    t = r[r["TEAM_ABBREVIATION"] == team]
+    status = t["LINEUP_DESC"].dropna()
+    base = {"team_lineup": status.iloc[0] if not status.empty else None,
+            "matchup": t["MATCHUP"].iloc[0] if not t.empty else None,
+            "starters": ", ".join(t.loc[t["IS_EXPECTED_STARTER"] == True, "PLAYER_NAME"])}
+    if h.empty:
+        return dict(base, listed=False)
+    x = h.iloc[0]
+    return dict(base, listed=True, starter=bool(x["IS_EXPECTED_STARTER"]),
+                position=x.get("STARTING_POSITION"), to_play=x.get("TO_PLAY_DESC"),
+                as_of=x.get("CREATE_DTTM"))
+
+
+def _nba_tonight(cur, pid, date):
+    """Model price per market, one per settle rule: model_price_<market>."""
+    import pandas as pd
+    path = os.path.join(cur, "edges", "first_events_edges_current.csv")
+    if not os.path.exists(path):
+        return None
+    e = pd.read_csv(path, dtype={"player_id": str})
+    e = e[(e["player_id"] == str(pid)) & (e["date"].astype(str) == date)
+          & e["market"].isin(NBA_FIRST_EVENTS)]
+    if e.empty:
+        return None
+    out = {"event": e["event"].iloc[0], "start_utc": e["start_utc"].iloc[0]}
+    for m, g in e.groupby("market"):
+        prices = []
+        for rule, gg in g.groupby("settle_rule"):
+            # A zero-probability selection carries an infinite fair price.
+            v = pd.to_numeric(gg["fair_american_odds"], errors="coerce")
+            v = v[v.abs() < 1e6]
+            if not v.empty:
+                tag = NBA_SETTLE_TAGS.get(rule, "")
+                prices.append(("%s %s" % (fmt_american(v.iloc[0]), tag)).strip())
+        prices.sort(key=lambda t: (not t.endswith("points"), t))
+        out["model_price_%s" % m] = " · ".join(prices)
+    return out
+
+
+def _nba_caveats(o):
+    out = []
+    s, ls = o["season"], o.get("last_season")
+    team = o["identity"]["team_abbreviation"]
+    if not s or s["G"] < NBA_THIN_GAMES:
+        out.append({"code": "thin_sample", "severity": "high", "detail":
+                    "%d regular-season game(s) this season — quote counts, never rates; a "
+                    "season number comes from %s and must be called last season's."
+                    % (s["G"] if s else 0, ls["season"] if ls else "nowhere (no line)")})
+    if ls and ls.get("team") and ls["team"] != team:
+        out.append({"code": "team_change", "severity": "high", "detail":
+                    "Last season was with %s, now %s — those numbers weren't in this uniform "
+                    "(and rule 2 for the photo); first-event shares were on another roster."
+                    % (ls["team"], team)})
+    lu = o.get("lineup")
+    if not lu or not lu.get("listed"):
+        out.append({"code": "not_in_lineup", "severity": "high", "detail":
+                    "Not on tonight's RotoWire board — first-event markets are a starter's bet."})
+    else:
+        if lu.get("team_lineup") != "is-confirmed":
+            out.append({"code": "projected_lineup", "severity": "medium", "detail":
+                        "%s lineup is '%s', not confirmed — flag before posting."
+                        % (team, lu.get("team_lineup"))})
+        if not lu.get("starter"):
+            out.append({"code": "not_starting", "severity": "high", "detail":
+                        "Not an expected starter — a first-event card on a bench player "
+                        "is a different bet; ask before posting."})
+        if lu.get("to_play") and lu["to_play"] != "Very Likely To Play":
+            out.append({"code": "availability", "severity": "high", "detail":
+                        "RotoWire: %s." % lu["to_play"]})
+    if not o["identity"].get("jersey"):
+        out.append({"code": "jersey_unverified", "severity": "medium",
+                    "detail": o["identity"].get("jersey_note", "")})
+    if not o.get("tonight"):
+        out.append({"code": "not_priced", "severity": "high",
+                    "detail": "No first-event edge row tonight — nothing to quote."})
+    return out
+
+
 # ---------------------------------------------------------------- NFL
 
 # Below this many games into a season, a per-game rate is a couple of games,
@@ -1369,7 +1618,15 @@ def emit_text(o):
             if vals:
                 print("  %-8s %s" % (label, " · ".join("%s %s" % kv for kv in vals.items())))
 
-    for key, title in (("last_season", "Last season"), ("last_postseason", "Last postseason"),
+    fe = o.get("first_events")
+    if fe:
+        print("\n## First events (regular season; count over G, starts in parens)")
+        for yr, b in fe.items():
+            print("  %s  G %s · GS %s" % (yr, b["G"], b["GS"]))
+            print("    " + " · ".join("%s %s" % (k, v) for k, v in b.items()
+                                      if k not in ("G", "GS")))
+    for key, title in (("last_season", "Last season"), ("preseason", "Preseason"),
+                       ("last_postseason", "Last postseason"),
                        ("first_tds", "First TDs"), ("deployment", "Deployment"),
                        ("depth", "Depth chart + injuries"), ("opponent", "Opponent defense")):
         v = o.get(key)
@@ -1426,19 +1683,21 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--player", required=True, help="name; accents optional")
-    ap.add_argument("--league", choices=("mlb", "wnba", "nfl", "nhl"), help="default: try all")
+    ap.add_argument("--league", choices=("mlb", "wnba", "nba", "nfl", "nhl"),
+                    help="default: try all")
     ap.add_argument("--date", default=None, help="YYYY-MM-DD (default: today ET)")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     args = ap.parse_args()
 
     date = args.date or datetime.now(ET).strftime("%Y-%m-%d")
-    leagues = [args.league] if args.league else ["mlb", "wnba", "nfl", "nhl"]
+    leagues = [args.league] if args.league else ["mlb", "wnba", "nba", "nfl", "nhl"]
 
     for lg in leagues:
         root = data_root(lg)
         if not root or not os.path.isdir(root):
             continue
-        brief = {"mlb": mlb_brief, "wnba": wnba_brief, "nfl": nfl_brief, "nhl": nhl_brief}[lg](
+        brief = {"mlb": mlb_brief, "wnba": wnba_brief, "nba": nba_brief, "nfl": nfl_brief,
+                 "nhl": nhl_brief}[lg](
             root, args.player, date)
         if brief:
             print(json.dumps(brief, indent=2, default=str)) if args.json else emit_text(brief)

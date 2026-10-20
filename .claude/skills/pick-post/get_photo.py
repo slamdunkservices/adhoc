@@ -40,7 +40,8 @@ searching at all. NHL is automatic too: assets.nhle.com serves an action
 generic default.jpg rather than 404ing, so the resolver checks without
 following redirects. WNBA and NFL have no action equivalent; their official
 CDNs carry only headshots (WNBA transparent cutouts, NFL studio portraits), so
-their action shots need --page or --url.
+their action shots need --page or --url. NBA is the same: cdn.nba.com serves
+the WNBA-style transparent cutout, keyed off nba_player_index.
 
 Fetching shells out to `curl`: the system python3 has no CA bundle and urllib
 dies with CERTIFICATE_VERIFY_FAILED on both CDNs, and `no pip installs` is a
@@ -70,6 +71,7 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
 MLB_ACTION = ("https://img.mlbstatic.com/mlb-photos/image/upload/"
               "w_{w},q_auto:good,f_jpg/v1/people/{pid}/action/{crop}/current")
 WNBA_HEADSHOT = "https://cdn.wnba.com/headshots/wnba/latest/1040x760/{pid}.png"
+NBA_HEADSHOT = "https://cdn.nba.com/headshots/nba/latest/1040x760/{pid}.png"
 # The NHL player API's own `heroImage` / `headshot` URLs, built from the id.
 NHL_ACTION = "https://assets.nhle.com/mugs/actionshots/1296x729/{pid}.jpg"
 NHL_HEADSHOT = "https://assets.nhle.com/mugs/nhl/{season}/{team}/{pid}.png"
@@ -220,6 +222,26 @@ def wnba_candidates(name):
              "resolver": "wnba-cdn-headshot", "player": p["PLAYER_NAME"],
              "note": "transparent headshot cutout — NOT an action shot; "
                      "use --page/--url for action"}]
+
+
+def nba_candidates(name):
+    """cdn.nba.com transparent cutout — same shape and caveats as the WNBA one."""
+    import pandas as pd
+    root = data_root("nba")
+    if not root:
+        return []
+    path = os.path.join(root, "02_curated", "nba_player_index", "current.csv")
+    if not os.path.exists(path):
+        return []
+    df = pd.read_csv(path, usecols=["PERSON_ID", "PLAYER_NAME", "TEAM_ABBREVIATION"])
+    hit = df[df["PLAYER_NAME"].map(fold).str.contains(fold(name), regex=False)]
+    if hit.empty:
+        return []
+    p = hit.iloc[0]
+    return [{"url": NBA_HEADSHOT.format(pid=int(p["PERSON_ID"])),
+             "resolver": "nba-cdn-headshot", "player": p["PLAYER_NAME"],
+             "note": "%s transparent headshot cutout — NOT an action shot; "
+                     "use --page/--url for action" % p["TEAM_ABBREVIATION"]}]
 
 
 def nfl_candidates(name):
@@ -440,6 +462,7 @@ def check():
         ("mlb-cdn-action-vertical", MLB_ACTION.format(w=1200, pid=592450, crop="vertical")),
         ("mlb-cdn-action-hero", MLB_ACTION.format(w=2208, pid=592450, crop="hero")),
         ("wnba-cdn-headshot", WNBA_HEADSHOT.format(pid=203833)),
+        ("nba-cdn-headshot", NBA_HEADSHOT.format(pid=1628404)),
         ("nhl-cdn-action-hero", NHL_ACTION.format(pid=8478402)),
     ):
         status, ctype, _ = curl(url, head=True, timeout=20)
@@ -461,7 +484,7 @@ def check():
           % ("nhl-cdn redirect behaviour", "OK  " if good else "DEAD"))
     ok &= good
 
-    for lg in ("mlb", "wnba", "nhl"):
+    for lg in ("mlb", "wnba", "nba", "nhl"):
         root = data_root(lg)
         good = bool(root and os.path.isdir(root))
         ok &= good
@@ -502,9 +525,10 @@ def main():
         cands += page_candidates(args.page, args.player)
     if not cands:
         cands = (mlb_candidates(args.player) + wnba_candidates(args.player)
-                 + nfl_candidates(args.player) + nhl_candidates(args.player))
+                 + nba_candidates(args.player) + nfl_candidates(args.player)
+                 + nhl_candidates(args.player))
     if not cands:
-        die("no candidates for %r. MLB/WNBA/NFL/NHL rosters have no such player, and no "
+        die("no candidates for %r. MLB/WNBA/NBA/NFL/NHL rosters have no such player, and no "
             "--page or --url was given." % args.player)
 
     # Name the file after the player the roster resolved, not the string that
@@ -530,7 +554,8 @@ def main():
             if why:
                 print("  %s" % why)
             print(describe(path))
-            if c["resolver"] in ("wnba-cdn-headshot", "nfl-cdn-headshot", "nhl-cdn-headshot"):
+            if c["resolver"] in ("wnba-cdn-headshot", "nba-cdn-headshot", "nfl-cdn-headshot",
+                                 "nhl-cdn-headshot"):
                 print("\n  NOTE: this is a headshot cutout, not an action shot. For "
                       "action,\n  find a page and re-run with --page <url>.")
             return

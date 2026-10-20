@@ -1,6 +1,6 @@
 ---
 name: pick-post
-description: Turn a Slam Dunk Bets pick alert into a finished social post — the branded 1080×1350 card PNG plus Instagram caption, hashtag comment, and tweet. Use whenever the user pastes an alert line like `Jhostynxon Garcia 1+ (proj +873): +1200 br (0.7u)` or asks for a social card, pick card, branded Instagram post, caption, tweet, or hashtag comment for a home run, stolen base, total bases, RBI, run scored, first basket, first-basket-exact, first-three, NFL anytime touchdown (1+ / 2+), NFL first touchdown scorer, NFL first touchdown by team, or NHL anytime goalscorer play.
+description: Turn a Slam Dunk Bets pick alert into a finished social post — the branded 1080×1350 card PNG plus Instagram caption, hashtag comment, and tweet. Use whenever the user pastes an alert line like `Jhostynxon Garcia 1+ (proj +873): +1200 br (0.7u)` or asks for a social card, pick card, branded Instagram post, caption, tweet, or hashtag comment for a home run, stolen base, total bases, RBI, run scored, WNBA first basket / first-basket-exact / first-three, NBA first basket, first basket by team, first three or first assist, NFL anytime touchdown (1+ / 2+), NFL first touchdown scorer, NFL first touchdown by team, or NHL anytime goalscorer play.
 ---
 
 # Pick post
@@ -100,6 +100,17 @@ edge table also prices first goalscorer for every player, off `first_goal`.
 `model_price_first_goal` — Couturier on 2026-10-05 was +641 anytime and +3643
 first goal. An anytime card quotes `model_price_goal` only.
 
+The NBA version: one combined table, `first_events_edges_current.csv`, holds
+a model price per row in `fair_american_odds`, tagged by the book's
+`settle_rule`. First basket and first basket by team are priced twice —
+`First Points` books (FanDuel, Caesars) can be won on a free throw, `First
+FGM` books (DraftKings, Fanatics) can't — so the card carries both, points
+first (`Model: +373 points · +399 FG`), exactly as the WNBA rule above. First
+three settles on `First Three` (`fg3m`) and first assist on `First Assist`;
+each carries one price. `player_brief.py --league nba` gives them as
+`model_price_<market>`. Don't quote a first-basket price on a first-three
+card — Jordan Walsh on 2026-10-20 was +1110 first basket and +688 first three.
+
 **4. The stake is the unit size the Discord alert recommends — always.**
 Corrected on Bonner: *"use the recommended stake from our outputs, which for
 bonner is 0.9 for the +800 odds at dk."* That number is **standardized**, and
@@ -112,6 +123,7 @@ the raw half-Kelly sitting in the tables is not it:
 | MLB `total_bases_edges` / `rbi_edges` / `runs_edges` `_current.csv` (+ archive) | `units_std` | Same column; each market has its own norm |
 | NFL `td_edges_current.csv` (+ archive) | `units_std` | Half-Kelly ÷ 5.0 since 2026-09-11 (`jobs/odds/src/py/nfl_units.py`); one column for 1+, 2+, FTD and TFTD |
 | NHL `goals_edges_current.csv` (+ archive) | `units_std` | Half-Kelly ÷ 5.0 since launch, 2026-09-24 (`jobs/odds/src/py/nhl_units.py`) |
+| NBA `first_events_edges_current.csv` (+ archive) | `units_std` | Already standardized per market (`unit_norm` beside it); the feed posts this |
 | WNBA `plays_*.csv` (today) | `<code>_units` **÷ the per-market norm** | This column is RAW half-Kelly — posting it overstates the stake |
 | WNBA `tracking/<market>/<date>/` (past) | `units_standardized` | What was actually alerted that day |
 
@@ -197,6 +209,7 @@ python3 .claude/skills/pick-post/find_plays.py --json
 python3 .claude/skills/pick-post/find_plays.py --market steal
 python3 .claude/skills/pick-post/find_plays.py --market tb      # also: rbi, runs
 python3 .claude/skills/pick-post/find_plays.py --league nhl     # or --market goal
+python3 .claude/skills/pick-post/find_plays.py --league nba     # or --market first_three
 ```
 
 It covers MLB home runs, stolen bases, total bases 2+, RBI 1+ and run scored
@@ -237,6 +250,23 @@ same table prices first goalscorer (`NHL FIRST GOALSCORER UPDATES`, its own
 channel); `find_plays.py` doesn't list it yet, and this skill has no copy rules
 for it — ask before building one.
 
+**NBA** reads `first_events_edges_current.csv` (archive for past dates) and
+applies the rules of `jobs/odds/src/py/nba_first_events_alerts.py`: exchanges
+dropped, preseason games (game id `001…`) dropped, rows the tracker flagged
+`lineup_incomplete` dropped, and an edge floor of 1.5%
+(`NBA_FIRST_EVENTS_ALERT_MIN_EDGE`, with per-market overrides from
+`NBA_FIRST_EVENTS_ALERT_MIN_EDGE_BY_MARKET` — the note line prints what was
+applied). Four markets are listed: `first_basket`, `first_basket_by_team`,
+`first_three` (whole game) and `first_assist` (whole game), each its own
+`NBA <MARKET> UPDATES` channel. The table prices more (block, rebound, dunk,
+first-three-by-team…); there are no copy rules for those yet — ask before
+building one. Lines carry the team city off `nba_player_index`; jersey comes
+from `player_brief.py`, which is careful about it (see below).
+
+Same-price books merge on one segment at the **higher** book's stake, as the
+feed does: `+500 dk/fd (1.5u)` can be FD 1.5u and DK 1.1u. A card that lists
+both books gives each its own stake — check with `--json` or the brief.
+
 It is strictly read-only. Do not instead run the alert scripts in
 `../jobs/odds/src/py/` to get this: their `main()` writes the day-peak state
 behind the 🚨/🚀/⬇️ emoji in the real Discord feed, unconditionally, even with
@@ -269,6 +299,12 @@ TEX (Eovaldi, proj) @ HOU (Brown, proj) · 8:15 pm ET · 73°F, roof closed
   — a position and team in parentheses before the rung — → NHL anytime goal.
   MLB lines never carry that parenthetical. Confirm with
   `find_plays.py --league nhl --player`.
+- An `NBA FIRST BASKET UPDATES` (or `FIRST BASKET BY TEAM`, `FIRST THREE`,
+  `FIRST ASSIST`) header, or an NBA player's name → NBA. The NBA feeds print a
+  bare `Name (proj +1133 points, +1109 fg): ...` with no market on the line,
+  so without the header check every NBA market with `--player`. WNBA runs
+  May–October and NBA October–June; in October both can be live — confirm
+  with `find_plays.py --league nba --player`.
 - `1+` → **home run, stolen base, RBI or run scored**. All four MLB feeds call
   their rung `1+`, each in its own Discord channel, so a pasted `1+` line is
   ambiguous on its own. `2+` is ambiguous too: **home run 2+ or total bases
@@ -423,6 +459,43 @@ and needs the volume underneath it. NHL caveats:
 | `below_usage_gate` | Under the feed's 8-minute TOI gate — never alerted; don't post it |
 | `not_priced` | No edge row for that date — nothing to quote |
 
+**For an NBA first-event card, `player_brief.py --league nba`.** It returns
+this season's and last season's regular-season lines (with games started),
+the current preseason line, the last ten real games (playoffs tagged `PO`), a
+`## First events` block, tonight's RotoWire lineup, and the model price for
+each of the four markets. Team, position and height come off
+`nba_player_index` (the current season).
+
+`## First events` is the block a first-event caption is built from. Per
+regular season it counts the games he produced each first event — `points_team`
+(his team's first points: the first-basket-by-team bet), `points_game` (the
+game's: first basket), `fgm_three_game`, `assist_game` — over games played,
+with the in-starts count in parens, plus the shot types of his team-first
+baskets. Those counts are the caption's lead: *"OKC's first points in 7 of his
+46 starts last season, four of them dunks."* Pair a by-team count with his
+**starts**, not the team's 82 — he can't open the scoring from the bench.
+
+The markets lean on different roles:
+
+- **First basket / by team** — a starter who gets the opening touches: a big
+  who wins position at the rim, the first-action shooter, a high-usage
+  creator. Shot types say which.
+- **First three** — three-point volume and percentage (`FG3A` / `FG3_PCT`)
+  plus his `fgm_three` count; a non-shooter's first-three card is a mistake.
+- **First assist** — assists per game and who brings it up; `assist_game`.
+
+NBA caveats:
+
+| Caveat | What it means for the copy |
+|---|---|
+| `thin_sample` | Under five regular-season games this season — the numbers are last season's and the caption **must say so** ("last season"). On opening night this always fires |
+| `team_change` | Last season was with another club — those numbers and first-event counts came on another roster (and rule 2 for the photo) |
+| `projected_lineup` | RotoWire has the lineup `is-expected`, not confirmed — flag it to the user before posting |
+| `not_starting` / `not_in_lineup` | Not an expected starter — a first-event bet on a bench player is a different bet; ask |
+| `availability` | RotoWire has him below "Very Likely To Play" — flag it |
+| `jersey_unverified` | `nba_player_info` is a May snapshot; its number only counts when its team still matches. Look it up and add it to `jerseys.json` as `"nba:<player_id>"` |
+| `not_priced` | No edge row tonight — nothing to quote |
+
 The `team.ranks` block is volume-guarded on purpose: rate-stat leaders are
 computed over a minimum-attempts floor, and anyone who beats the number below
 that floor is named. A 2-for-2 bench player leads the roster in free-throw
@@ -439,7 +512,7 @@ wrong jersey goes straight onto a card.
 for a market they don't cover, or to check their work.
 
 ```bash
-set -a; source ~/.wnba_jobs.env; source ~/.mlb_jobs.env; source ~/.nfl_jobs.env; source ~/.nhl_jobs.env; set +a
+set -a; source ~/.wnba_jobs.env; source ~/.nba_jobs.env; source ~/.mlb_jobs.env; source ~/.nfl_jobs.env; source ~/.nhl_jobs.env; set +a
 ```
 
 **Never recompute a stake from a projection and a price.** See rule 4 for which
@@ -482,6 +555,12 @@ actually alerted, alongside the `unit_norm` that produced it. Use the column.
 | NHL per-game skater logs | `$NHL_DATA_ROOT/02_curated/player_goals/player_game_logs/<season>.parquet` — `game_type` 2 = regular season, 3 = playoffs; `is_upcoming` 1 rows are unplayed |
 | NHL line / PP unit per game | `$NHL_DATA_ROOT/02_curated/deployment/player_game_roles/<season>.parquet` |
 | NHL goal events (strength) | `$NHL_DATA_ROOT/02_curated/core/goals/<season>.parquet` |
+| NBA first-event edges + **units** | `$NBA_DATA_ROOT/02_curated/edges/first_events_edges_current.csv` — `market`, `settle_rule`, `fair_american_odds`, `units_std`, `lineup_incomplete` |
+| NBA game logs | `$NBA_DATA_ROOT/02_curated/nba_gamelogs/current.csv.gz` — also carries old WNBA rows and overseas exhibition clubs; filter to `YYYY-YY` seasons and NBA teams |
+| NBA first events | `$NBA_DATA_ROOT/02_curated/nba_first_events/current.csv` — `event` × `group` (`game`/`team`) per game; ids lose their leading `00` |
+| NBA starters (history) | `$NBA_DATA_ROOT/02_curated/nba_starting_lineups/current.csv.gz` |
+| NBA tonight's lineup | `$NBA_DATA_ROOT/02_curated/nba_lineups/rotowire.csv` — `LINEUP_DESC` `is-expected` / `is-confirmed` |
+| NBA rosters (team, position) | `$NBA_DATA_ROOT/02_curated/nba_player_index/current.csv` (current season); jersey in `nba_player_info/current.csv` (stale snapshot) |
 | NHL rosters (team, jersey) | `$NHL_DATA_ROOT/02_curated/core/rosters/current.parquet` |
 | NHL team / goalie games | `$NHL_DATA_ROOT/02_curated/team_goals/team_game_logs/`, `core/goalie_game_stats/<season>.parquet` |
 | NHL starting goalies | `$NHL_DATA_ROOT/01_raw/rotowire_starting_goalies/<date>.parquet` — `status` `expected` / `confirmed` |
@@ -533,6 +612,16 @@ page with a real photo (web search), then hand it over:
 ```bash
 python3 .claude/skills/pick-post/get_photo.py --player "Chelsea Gray" --page "<article url>" --list
 ```
+
+**NBA is the same as WNBA** — `get_photo.py --player` falls back to the
+cdn.nba.com transparent cutout. For action, find a page: Sinclair stations
+carry Getty/AP frames from every NBA market (okcfox.com for the Thunder,
+wjla.com for D.C.-area players, and siblings), and the `--page` scrape upscales
+their `media2` URLs. A Getty frame embedded as `/resources/media/<uuid>-name.jpg`
+returns `application/octet-stream`; ask for the same name as
+`/resources/media2/original/full/2400/center/90/<uuid>-name.jpg` and it comes
+back as a 2400px JPEG. Last season's playoff photos are fine **only** if the
+uniform is still his (rule 2) — the `team_change` caveat says when it isn't.
 
 **NFL is the same as WNBA** — `get_photo.py` falls back to the roster's
 static.nfl.com studio headshot, which is a last resort. Team sites
@@ -663,6 +752,9 @@ the post goes out, not just when the work starts.
 - [ ] NFL TD caption built from goal-line role and TDs, respecting `backup_role` / `thin_sample`?
 - [ ] NFL play passed the 3.5-opportunity usage gate (it's on the `find_plays` line)?
 - [ ] NHL goal caption built from shot volume, PP time and role, not a short goal streak; `thin_sample` respected?
+- [ ] NBA caption built from the `## First events` counts over starts, and
+      calls last season's numbers last season's (`thin_sample`)?
+- [ ] NBA card gives each book its own stake, not the merged segment's?
 - [ ] NHL play passed the 8-minute TOI gate, and the opposing goalie named only if confirmed?
 - [ ] No stake compared across markets — each market's unit is its own (rule 4)?
 - [ ] Right model quoted for this market (rule 3)?

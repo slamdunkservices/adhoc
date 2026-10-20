@@ -18,6 +18,8 @@ Usage:
     python3 find_plays.py --market ftd        # NFL first touchdown scorer only
     python3 find_plays.py --market tftd       # NFL first touchdown by team only
     python3 find_plays.py --league nhl        # NHL anytime goalscorer
+    python3 find_plays.py --league nba        # NBA first basket / by team / three / assist
+    python3 find_plays.py --market first_three
     python3 find_plays.py --player "Kiah Stokes"
     python3 find_plays.py --date 2026-08-03
     python3 find_plays.py --json             # machine-readable
@@ -34,12 +36,14 @@ Data roots come from ~/.<league>_jobs.env. Those files also hold webhooks and
 tokens — only *_DATA_ROOT is ever read out of them, and nothing is echoed.
 
 Covers MLB home runs, stolen bases, total bases 2+, rbi 1+ and run scored 1+,
-the WNBA first-event markets, the NFL touchdown scorer markets (anytime TD
-1+ / 2+ and first touchdown), and NHL anytime goalscorer. PGA and F1 also
+the WNBA first-event markets, the NBA first-event markets (first basket, first
+basket by team, first three, first assist), the NFL touchdown scorer markets
+(anytime TD 1+ / 2+ and first touchdown), and NHL anytime goalscorer. PGA and F1 also
 publish edge tables (``02_curated/edges/{pga,f1}_edges_current.csv``) and would
 slot in as another ``*_plays()`` function; NHL first goalscorer shares the
-goals edge table and is one more NHL_PRODUCTS entry away; NBA has no
-~/.nba_jobs.env on this host.
+goals edge table and is one more NHL_PRODUCTS entry away; the other NBA
+first-event markets (block, rebound, dunk, ...) are one more NBA_MARKETS entry
+away each.
 
 NFL is the one league whose default isn't "today": a slate runs Thursday
 through Monday and the edge table holds the whole upcoming week, so with no
@@ -765,6 +769,135 @@ def wnba_plays(root, date, player):
     return out, ("; ".join(notes_out) if notes_out else None)
 
 
+# ---------------------------------------------------------------- NBA
+
+# NBA first events — one combined edge table, first_events_edges_current.csv,
+# written by the models repo's R intraday tracker: one row per selection x book,
+# `market` keyed like the WNBA slugs, `units_std` already standardized per market
+# (`unit_norm` beside it). Mirrors jobs/odds/src/py/nba_first_events_alerts.py:
+# exchanges, preseason games (game id prefix 001) and `lineup_incomplete` rows
+# are dropped, and plays need edge >= NBA_FIRST_EVENTS_ALERT_MIN_EDGE (0.015)
+# unless NBA_FIRST_EVENTS_ALERT_MIN_EDGE_BY_MARKET overrides a market.
+#
+# The model price is per row (`fair_american_odds`) because books settle the
+# same market differently: a "First Points" book can be won on a free throw, a
+# "First FGM" book can't, so first basket carries two prices (rule 3).
+NBA_MIN_EDGE = 0.015
+NBA_PRESEASON_PREFIX = "001"
+NBA_MARKETS = {
+    "first_basket":         "first basket",
+    "first_basket_by_team": "first basket by team",
+    "first_three":          "first three",
+    "first_assist":         "first assist",
+}
+NBA_SETTLE_TAGS = {"First Points": "points", "First FGM": "fg"}
+
+
+def _env_value(league, key):
+    """One non-secret key out of ~/.<league>_jobs.env, or None."""
+    env = os.path.expanduser("~/.%s_jobs.env" % league)
+    if not os.path.exists(env):
+        return None
+    with open(env) as fh:
+        for line in fh:
+            m = re.match(r"\s*(?:export\s+)?([A-Z0-9_]+)\s*=\s*(.*)", line)
+            if m and m.group(1) == key:
+                return m.group(2).strip().strip('"\'') or None
+    return None
+
+
+def nba_floors():
+    """(default floor, {market: floor}) as intraday.sh would hand them to the feed."""
+    base = os.environ.get("NBA_FIRST_EVENTS_ALERT_MIN_EDGE") or _env_value(
+        "nba", "NBA_FIRST_EVENTS_ALERT_MIN_EDGE")
+    by = os.environ.get("NBA_FIRST_EVENTS_ALERT_MIN_EDGE_BY_MARKET") or _env_value(
+        "nba", "NBA_FIRST_EVENTS_ALERT_MIN_EDGE_BY_MARKET") or ""
+    over = {}
+    for part in by.split(","):
+        if "=" in part:
+            k, v = part.split("=", 1)
+            try:
+                over[k.strip()] = float(v)
+            except ValueError:
+                pass
+    return (float(base) if base else NBA_MIN_EDGE), over
+
+
+def nba_plays(root, date, player, market=None):
+    import pandas as pd
+    alerts = load_alert_helpers()
+    df, path = _mlb_frame(root, date, "first_events_edges")  # same current+archive layout
+    if df is None:
+        return [], "no first-events edge table holds %s (checked current + archive)" % date
+    df = df[df["date"].astype(str) == date]
+    df = df[df["market"].isin([market] if market else list(NBA_MARKETS))]
+    df = df.dropna(subset=["projection", "american_odds", "edge", "units_std", "selection_key"])
+    df = df[~df["book"].str.lower().isin(EXCLUDED)]
+    gid = df["game_id"].astype(str).str.split(".").str[0].str.zfill(10)
+    df = df[~gid.str.startswith(NBA_PRESEASON_PREFIX)]
+    if "lineup_incomplete" in df.columns:
+        df = df[df["lineup_incomplete"].astype(str).str.upper() != "TRUE"]
+    if player:
+        df = df[df["player"].map(fold).str.contains(fold(player), regex=False)]
+    if df.empty:
+        return [], None
+
+    base, over = nba_floors()
+    qualifying = df[df["edge"] >= df["market"].map(lambda m: over.get(m, base))]
+
+    out = []
+    for (name, mkt, game), rows in qualifying.groupby(["player", "market", "event"], sort=False):
+        groups = {}
+        for _, r in rows.iterrows():
+            # The feed rounds before it drops: a stored 0.04 is a 0.0u segment.
+            units = float(r["units_std"])
+            if float(alerts.round_units_tenth(units)) <= 0:
+                continue
+            am = int(round(float(r["american_odds"])))
+            g = groups.setdefault(am, {"units": units, "codes": set()})
+            g["units"] = max(g["units"], units)
+            g["codes"].add(alerts.book_code(r["book"]))
+        if not groups:
+            continue
+        order = alerts.BOOK_ORDER
+        segments = []
+        for am, g in sorted(groups.items(), key=lambda kv: kv[1]["units"], reverse=True):
+            codes = "/".join(sorted(g["codes"],
+                                    key=lambda c: (order.index(c) if c in order else 99, c)))
+            segments.append("%s %s (%su)" % (alerts.fmt_american(am), codes,
+                                             fmt_units(g["units"])))
+        # One model price per settle rule, points first — the feed's proj label.
+        proj = {}
+        for _, r in rows.iterrows():
+            if pd.notna(r.get("fair_american_odds")):
+                tag = NBA_SETTLE_TAGS.get(str(r.get("settle_rule")), "")
+                proj.setdefault(tag, fmt_american(r["fair_american_odds"]))
+        proj = sorted(proj.items(), key=lambda kv: ("points", "fg", "").index(kv[0])
+                      if kv[0] in ("points", "fg", "") else 9)
+        first = rows.iloc[0]
+        team, event = str(first["team"]), str(first.get("event", ""))
+        out.append({
+            "league": "NBA",
+            "product": mkt,
+            "player": name,
+            "market": mkt,
+            "market_label": NBA_MARKETS[mkt],
+            "team": team,
+            "matchup": event,
+            "game_id": str(first.get("game_id", "")),
+            "start_utc": str(first.get("start_utc", "")),
+            "matchup_ok": bool(event) and team in event,
+            "proj": [(v, t) for t, v in proj],
+            "segments": segments,
+            "best_units": max(g["units"] for g in groups.values()),
+            "stamp": str(first.get("edge_run_timestamp", "")),
+        })
+    out.sort(key=lambda p: p["best_units"], reverse=True)
+    floor_txt = "edge >= %g%s" % (base, (" (overrides: %s)" % ", ".join(
+        "%s=%g" % kv for kv in sorted(over.items()))) if over else "")
+    return out, floor_txt
+
+
 # ------------------------------------------------------ roster enrichment
 
 def wnba_roster(root, name):
@@ -783,6 +916,21 @@ def wnba_roster(root, name):
 
 # ---------------------------------------------------------------- output
 
+def nba_roster(root, name):
+    """Team city + name off the current-season player index. No jersey: the NBA
+    index carries none, and nba_player_info's JERSEY is a May snapshot that
+    predates the offseason — player_brief.py reports it with that warning."""
+    path = os.path.join(root, "02_curated", "nba_player_index", "current.csv")
+    if not os.path.exists(path):
+        return {}
+    with open(path) as fh:
+        for r in csv.DictReader(fh):
+            if fold(r.get("PLAYER_NAME", "")) == fold(name):
+                return {"team_city": r.get("TEAM_CITY", ""),
+                        "team_name": r.get("TEAM_NAME", "")}
+    return {}
+
+
 def render(play):
     proj = ", ".join(("%s %s" % (v, t)).strip() for v, t in play["proj"])
     who = play["player"]
@@ -795,13 +943,15 @@ def render(play):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--league", choices=("mlb", "wnba", "nfl", "nhl"), help="default: all")
+    ap.add_argument("--league", choices=("mlb", "wnba", "nba", "nfl", "nhl"),
+                    help="default: all")
     ap.add_argument("--market", choices=tuple(MLB_PRODUCTS) + tuple(NFL_PRODUCTS)
-                    + tuple(NHL_PRODUCTS),
+                    + tuple(NHL_PRODUCTS) + tuple(NBA_MARKETS),
                     default=None,
                     help="restrict to one product — MLB: hr, steal, tb (total "
                          "bases 2+), rbi, runs; NFL: td (anytime 1+/2+), ftd "
-                         "(first touchdown), tftd (first touchdown by team); NHL: goal (anytime goalscorer). "
+                         "(first touchdown), tftd (first touchdown by team); NHL: goal (anytime goalscorer); "
+                         "NBA: first_basket, first_basket_by_team, first_three, first_assist. "
                          "Implies the league")
     ap.add_argument("--date", default=None,
                     help="YYYY-MM-DD (default: today ET; NFL: the whole priced slate)")
@@ -812,9 +962,10 @@ def main():
     date = args.date or datetime.now(ET).strftime("%Y-%m-%d")
     implied = ("nfl" if args.market in NFL_PRODUCTS else
                "nhl" if args.market in NHL_PRODUCTS else
+               "nba" if args.market in NBA_MARKETS else
                "mlb" if args.market in MLB_PRODUCTS else None)
     leagues = [args.league] if args.league else ([implied] if implied
-                                                 else ["mlb", "wnba", "nfl", "nhl"])
+                                                 else ["mlb", "wnba", "nba", "nfl", "nhl"])
 
     everything, notes = [], []
     for lg in leagues:
@@ -845,6 +996,14 @@ def main():
                 everything += plays
                 if note:
                     notes.append("NHL %s: %s" % (NHL_PRODUCTS[product]["market"], note))
+        elif lg == "nba":
+            nba_market = args.market if args.market in NBA_MARKETS else None
+            plays, note = nba_plays(root, date, args.player, nba_market)
+            for p in plays:
+                p.update(nba_roster(root, p["player"]))
+            everything += plays
+            if note:
+                notes.append("NBA: %s" % note)
         else:
             plays, note = wnba_plays(root, date, args.player)
             for p in plays:

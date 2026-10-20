@@ -16,7 +16,7 @@ Three subprojects, each with its own README:
 
 | Skill | What it does |
 |---|---|
-| `pick-post` | Turns a pick alert into a finished post — card PNG, Instagram caption, hashtag comment, tweet. Wraps `brand/make_social_posts/` plus the copy rules that live nowhere else |
+| `pick-post` | Turns a pick alert (MLB, WNBA, NBA, NFL, NHL) into a finished post — card PNG, Instagram caption, hashtag comment, tweet. Wraps `brand/make_social_posts/` plus the copy rules that live nowhere else |
 | `recap-post` | Turns graded alert results into a summary post — overall, by sport, by market, or by player, for any window. Reads the jobs repo's settled ledgers under each `*_DATA_ROOT`; renders the `recap` card frame |
 
 Project-scoped, in `.claude/skills/`. They travel with the repo; nothing here
@@ -43,6 +43,7 @@ The env files present here:
 | `~/.atp_jobs.env` | `ATP_DATA_ROOT` |
 | `~/.f1_jobs.env` | `F1_DATA_ROOT`, `MODELS_ROOT` |
 | `~/.mlb_jobs.env` | `MLB_DATA_ROOT`, `MODELS_ROOT` |
+| `~/.nba_jobs.env` | `NBA_DATA_ROOT`, `MODELS_ROOT` |
 | `~/.nascar_jobs.env` | `NASCAR_DATA_ROOT` |
 | `~/.nfl_jobs.env` | `NFL_DATA_ROOT`, `MODELS_ROOT` |
 | `~/.nhl_jobs.env` | `NHL_DATA_ROOT`, `MODELS_ROOT` |
@@ -50,9 +51,7 @@ The env files present here:
 | `~/.wnba_jobs.env` | `WNBA_DATA_ROOT`, `MODELS_ROOT`, `PATH_ACCESS_KEY_ODDS_GETTER` |
 | `~/.odds_jobs.env` | scraper session secrets only — no roots |
 
-NBA follows the same convention (`~/.nba_jobs.env` → `NBA_DATA_ROOT`), but that
-file does not exist on this machine yet; `../jobs/nba/_lib.sh` skips it when
-absent. `../jobs/<league>/.env.example` documents each league's full variable set.
+`../jobs/<league>/.env.example` documents each league's full variable set.
 
 These files also carry secrets — GitHub tokens, Discord webhooks, service-account
 paths. Never echo one wholesale, paste its contents into a file, or commit it.
