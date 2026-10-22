@@ -1,0 +1,23 @@
+{
+  "slug": "matthew-schaefer-goal-2026-10-22",
+  "template": "base",
+  "accent": "cyan",
+  "photo": "photos/matthew-schaefer.jpg",
+  "photo_preset": "auto",
+  "name": "MATTHEW SCHAEFER",
+  "team": "NEW YORK",
+  "jersey": "48",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — TO LIGHT THE LAMP",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+283",
+  "pick_sub": "vs LAK · Model: +283 · best of 3 books",
+  "books": [
+    {"book": "THESCORE BET", "odds": "+360", "stake": "1.3u"},
+    {"book": "HARD ROCK BET", "odds": "+350", "stake": "1.1u"},
+    {"book": "BETMGM", "odds": "+340", "stake": "1u"}
+  ]
+}
