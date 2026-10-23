@@ -28,14 +28,15 @@
   "image": {
     "url_name": "slamdunk",
     "url_tld": ".bet",
-    "line1": "WE HAVE DATA",
-    "line2": "NOBODY ELSE HAS.",
-    "line3": "WE GIVE YOU",
-    "line4": "THE TOOLS TO",
+    "line1": "DATA YOU",
+    "line2": "CAN'T FIND",
+    "line3": "ANYWHERE ELSE.",
+    "line4": "TOOLS THAT",
     "pill": "FIRST MONTH FREE",
     "x_handle": "@slam_dunk_bets",
     "ig_handle": "@slam_dunk_bets_",
-    "line5": "FIND THE VALUE."
+    "line5": "POINT YOU",
+    "line6": "TO VALUE."
   },
   "image_variants": []
 }
