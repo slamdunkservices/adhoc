@@ -6,64 +6,36 @@
   "variants": [
     {
       "id": "data",
-      "title": "Data That Teaches",
-      "copy": "Models, odds, tools. Learn to find the edge."
+      "title": "Data Nobody Else Has",
+      "copy": "Great data, and tools that show you the value."
     },
     {
       "id": "free",
       "title": "Try A Month Free",
-      "copy": "Good data and tools for finding value in props."
+      "copy": "Data nobody else has. Tools that find value."
+    },
+    {
+      "id": "tools",
+      "title": "Tools That Find Value",
+      "copy": "Great data and tools that show you where it is."
     },
     {
       "id": "lineshop",
       "title": "Find The Best Price",
       "copy": "Odds from 11 books. See where the value is."
-    },
-    {
-      "id": "tools",
-      "title": "Tools, Not Just Picks",
-      "copy": "Models and a live odds dashboard. Find the edge."
     }
   ],
   "image": {
     "url_name": "slamdunk",
     "url_tld": ".bet",
-    "line1": "GOOD DATA.",
-    "line2": "GOOD TOOLS.",
-    "line3": "LEARN WHERE",
-    "line4": "THE VALUE IS.",
+    "line1": "GREAT DATA THAT",
+    "line2": "NOBODY ELSE HAS,",
+    "line3": "AND TOOLS TO",
+    "line4": "SHOW YOU WHERE",
     "pill": "FIRST MONTH FREE",
     "x_handle": "@slam_dunk_bets",
-    "ig_handle": "@slam_dunk_bets_"
+    "ig_handle": "@slam_dunk_bets_",
+    "line5": "THE VALUE IS."
   },
-  "image_variants": [
-    {
-      "id": "we-build",
-      "line1": "WE BUILD",
-      "line2": "THE MODELS.",
-      "line3": "YOU LEARN",
-      "line4": "THE EDGE."
-    },
-    {
-      "id": "teach",
-      "line1": "TOOLS THAT",
-      "line2": "TEACH YOU",
-      "line3": "TO FIND",
-      "line4": "THE VALUE."
-    },
-    {
-      "id": "books",
-      "line1": "ODDS FROM",
-      "line2": "11 BOOKS.",
-      "line3": "MODELS FOR",
-      "line4": "EVERY PROP."
-    },
-    {
-      "id": "see-line",
-      "line1": "SEE THE LINE.",
-      "line2": "RUN THE MODEL.",
-      "line3": "BET THE",
-      "line4": "VALUE."
-    }
-  ]
+  "image_variants": []
 }
