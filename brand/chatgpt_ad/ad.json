@@ -5,32 +5,34 @@
   "_note": "ChatGPT chat card. OpenAI guidance: title 16-24 chars (hard cap 50), copy 32-48 chars (hard cap 100), one square image, one landing URL. No CTA field - the whole card is clickable.",
   "variants": [
     {
-      "id": "receipts",
-      "title": "Picks With Receipts",
-      "copy": "Model-flagged props. Every result graded."
+      "id": "tracked",
+      "title": "Every Pick Tracked",
+      "copy": "Model-based prop picks, results posted daily."
     },
     {
       "id": "free",
-      "title": "First Month Free Picks",
-      "copy": "ML models flag mispriced props. All tracked."
+      "title": "Try A Month Free",
+      "copy": "Prop picks from our models. Every result graded."
     },
     {
-      "id": "units",
-      "title": "7,000+ Units Tracked",
-      "copy": "ML picks, graded in public since 2021."
+      "id": "since2021",
+      "title": "Tracked Since 2021",
+      "copy": "Model prop picks, graded in public since 2021."
     },
     {
       "id": "lineshop",
-      "title": "Props Priced Wrong",
-      "copy": "Models shop 11 books for best price. Try free."
+      "title": "Line-Shopped Props",
+      "copy": "We compare 11 books and post what we find."
     }
   ],
   "image": {
-    "line1": "WE DON'T",
-    "line2": "SELL LOCKS.",
-    "line3": "WE PUBLISH",
-    "line4": "RECEIPTS.",
+    "line1": "EVERY PICK",
+    "line2": "TRACKED.",
+    "line3": "EVERY RESULT",
+    "line4": "POSTED.",
     "pill": "FIRST MONTH FREE",
+    "x_handle": "@slam_dunk_bets",
+    "ig_handle": "@slam_dunk_bets_",
     "url": "slamdunk.bet"
   }
 }
