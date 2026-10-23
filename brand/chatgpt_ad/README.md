@@ -38,9 +38,10 @@ is $3–5. Figures as of 2026-10; re-check OpenAI's ad docs before buying.
 ## Design notes
 
 The image is seen at phone-thumbnail size next to a chat bubble, so it is
-one headline, one pill, the X and Instagram handles and the URL, no photo,
-no stats. The headline is the plain-spoken version of the pitch (tracked and
-posted, not locks and receipts) — keep it that way. The only art is the logo's lineup motif — a dashed green rule
+`slamdunk.bet` big up top in place of the logo lockup, one headline, one
+pill, and the X and Instagram handles with their glyphs along the bottom; no
+photo, no stats. The pitch is data and tools that teach you to find value —
+not locks, not receipts — keep it that way. The only art is the logo's lineup motif — a dashed green rule
 across the card under the lockup, broken by the four sport icons — drawn
 inline in `ad.html` with the same paths as `../brand_images/logo-horizontal-dark.svg`. Rendering a 128 px window hangs Chrome intermittently, so the
 favicon is rendered at 512 and downsampled with `sips`.

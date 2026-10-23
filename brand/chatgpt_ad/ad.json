@@ -5,34 +5,35 @@
   "_note": "ChatGPT chat card. OpenAI guidance: title 16-24 chars (hard cap 50), copy 32-48 chars (hard cap 100), one square image, one landing URL. No CTA field - the whole card is clickable.",
   "variants": [
     {
-      "id": "tracked",
-      "title": "Every Pick Tracked",
-      "copy": "Model-based prop picks, results posted daily."
+      "id": "data",
+      "title": "Data That Teaches",
+      "copy": "Models, odds, tools. Learn to find the edge."
     },
     {
       "id": "free",
       "title": "Try A Month Free",
-      "copy": "Prop picks from our models. Every result graded."
-    },
-    {
-      "id": "since2021",
-      "title": "Tracked Since 2021",
-      "copy": "Model prop picks, graded in public since 2021."
+      "copy": "Good data and tools for finding value in props."
     },
     {
       "id": "lineshop",
-      "title": "Line-Shopped Props",
-      "copy": "We compare 11 books and post what we find."
+      "title": "Find The Best Price",
+      "copy": "Odds from 11 books. See where the value is."
+    },
+    {
+      "id": "tools",
+      "title": "Tools, Not Just Picks",
+      "copy": "Models and a live odds dashboard. Find the edge."
     }
   ],
   "image": {
-    "line1": "EVERY PICK",
-    "line2": "TRACKED.",
-    "line3": "EVERY RESULT",
-    "line4": "POSTED.",
+    "url_name": "slamdunk",
+    "url_tld": ".bet",
+    "line1": "GOOD DATA.",
+    "line2": "GOOD TOOLS.",
+    "line3": "LEARN WHERE",
+    "line4": "THE VALUE IS.",
     "pill": "FIRST MONTH FREE",
     "x_handle": "@slam_dunk_bets",
-    "ig_handle": "@slam_dunk_bets_",
-    "url": "slamdunk.bet"
+    "ig_handle": "@slam_dunk_bets_"
   }
 }
