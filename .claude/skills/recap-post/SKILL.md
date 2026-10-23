@@ -25,7 +25,8 @@ Both take the same window and filter flags: `--date`, `--days N`, `--since`/
 Brand voice and truth rules: `brand/social_style_guide.md` §2 (voice), §3.D
 (daily recap) and §3.E (milestone/season), §4.1–4.2 (X and IG), §6 (truth
 rules). The card frame is documented in `brand/make_social_posts/README.md`
-§"Recap cards".
+§"Recap cards". The lockup on it is typeset, same as the pick cards; logo files
+for anything that isn't a card are in `brand/brand_images/`.
 
 ---
 

@@ -86,6 +86,6 @@ What you still do at drop time:
 | File | What it is |
 |---|---|
 | `mailer.html` | The template, both sides. Print geometry is in CSS inches; `@page` sets the sheet |
-| `build_mailer.py` | JSON → HTML → PDF + PNG proofs. Inlines the brand SVG logos from `../brand_images` so the embedded Barlow Condensed applies to them |
+| `build_mailer.py` | JSON → HTML → PDF + PNG proofs. Inlines `logo-horizontal-dark.svg` (front) and `-light.svg` (back) from `../brand_images` so the embedded Barlow Condensed applies to them, dropping each SVG's full-canvas background rect so the page color shows through |
 | `qrcode.min.js` | qrcodejs 1.0.0, vendored so renders work offline. The template uses its model synchronously and draws the SVG itself |
 | `../make_social_posts/fonts.css` | Barlow Condensed, base64-embedded; shared with the pick cards |

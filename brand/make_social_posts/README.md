@@ -368,7 +368,21 @@ frame pink means a losing number.
 
 Pulled from the [site repo](../../slamdunkservices.github.io): neon green
 `#39ff14`, electric cyan `#00e5ff`, magenta `#ff3ea5` on near-black `#0a0a0a`,
-Barlow Condensed type, and the dashed trajectory arc from the logo.
+Barlow Condensed type, and the dashed-stroke motif from the logo.
+
+The logo itself is the five-sport **lineup** (October 2026): `SLAM DUNK` in
+Barlow 500, a dashed green rule broken by four outline icons — basketball,
+football, baseball, puck — then `BETS` letterspaced in green and
+`NBA · WNBA · MLB · NFL · NHL` beneath. The files live in
+[`../brand_images/`](../brand_images/README.md), copied verbatim from the site
+repo's `images/brand/`; that repo is the source of truth, so change the logo
+there and re-copy rather than editing here.
+
+The cards don't embed the logo file. The header lockup is typeset — `SLAM
+DUNK` white, `BETS` reversed in a green pill — which is the square logo's
+treatment, and the background arc is the logo's dashed rule bent into a curve.
+Keep the lockup text and colors as they are; the league is already in the
+header tag, so the icon row isn't repeated on the card.
 
 Every card carries `slamdunk.bet` and `21+ · Gamble responsibly ·
 1-800-GAMBLER` in the footer — keep it there.

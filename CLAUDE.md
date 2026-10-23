@@ -9,8 +9,10 @@ Three subprojects, each with its own README:
 | Directory | What it is |
 |---|---|
 | `odds_analysis/` | Turns the odds scraper's CSV archive into a parquet lake, then answers questions about it: line moves, best price, prop trends, book holds |
+| `brand/brand_images/` | The logo (five-sport lineup, Oct 2026), favicon, square mark, OG card, profile avatar and X header — a verbatim copy of the site repo's `images/brand/`. Read-only here; see its README to re-sync |
 | `brand/make_social_posts/` | `build_card.py` renders a JSON config into a 1080×1350 PNG post card via one of the `card_*.html` templates |
 | `brand/eddm_mailer/` | `build_mailer.py` renders `mailer.json` into a print-ready two-sided 9×6.25 EDDM postcard PDF (USPS indicia + simplified address built in) plus 300-dpi proofs |
+| `brand/chatgpt_ad/` | `build_ad.py` renders `ad.json` into the square image, favicon and copy sheet for a ChatGPT chat-card ad |
 | `bet_tracking/` | R scripts over the tracked-bet spreadsheets in `NBA/` and `WNBA/` |
 
 ## Skills
@@ -76,6 +78,18 @@ has its own variables:
 `out/`.
 
 `brand/eddm_mailer/` is self-contained too — `mailer.json` in, `out/` out.
+
+`brand/chatgpt_ad/` likewise — `ad.json` in, `out/` out.
+
+### Brand assets
+
+`brand/brand_images/` mirrors `../slamdunkservices.github.io/images/brand/`
+(plus the two square SVGs from that repo's `images/_unused/`). **The site repo
+is the source of truth** — never edit a logo here; change it there and re-copy
+(recipe in `brand/brand_images/README.md`). `eddm_mailer` and `chatgpt_ad`
+read from this folder; the pick cards typeset their own `SLAM DUNK [BETS]`
+lockup to match the square logo and embed nothing. Brand colors and voice:
+`brand/social_style_guide.md` §1.
 
 ## Conventions
 

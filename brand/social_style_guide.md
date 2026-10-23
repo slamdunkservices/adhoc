@@ -20,9 +20,20 @@ learning models that project **first-event props** — first basket, first baske
 exact method, first basket by team (and by-team exact method), win tipoff,
 first assist ("dimes") / rebound ("boards") / block / steal, first three, live
 second-half first baskets — for **every NBA and WNBA game** (~15 markets), plus
-**home runs and NRFI/YRFI for every MLB game** (launched July 2026). Models and
-odds refresh **every 30 minutes**; picks post to Discord automatically; every
-recommended bet is tracked and ROI receipts post daily.
+**home runs, stolen bases, total bases, RBI, runs and NRFI/YRFI for every MLB
+game** (launched July 2026), **anytime and first touchdown scorers for every
+NFL game** and **anytime goalscorers for every NHL game** (both October 2026).
+Five leagues — `NBA · WNBA · MLB · NFL · NHL` is the line under the logo.
+Models and odds refresh **every 30 minutes**; picks post to Discord
+automatically; every recommended bet is tracked and ROI receipts post daily.
+
+**Brand look.** Neon green `#39ff14`, electric cyan `#00e5ff`, magenta
+`#ff3ea5` on near-black `#0a0a0a`; Barlow Condensed type. The logo is the
+five-sport *lineup*: `SLAM DUNK`, a dashed green rule carrying basketball /
+football / baseball / puck icons, `BETS`, the league line. Logo files, the
+profile avatar and the X header live in `brand/brand_images/` (mirrored from
+the site repo — see its README); the pick-card generator in
+`brand/make_social_posts/` typesets its own lockup to match.
 
 Key facts safe to cite (verify current-season numbers before using):
 
@@ -491,6 +502,7 @@ tweets (Feb–Jul 2026 deep pull plus a 2024–25 sample), ~200 @jimtheflash twe
 @kmjstats timeline. Card/creative tooling lives in `brand/make_social_posts/`.
 
 When updating: refresh the §1 checkpoint numbers each season, add new prop
-markets and books as they launch, and append fresh example posts to §3 when a
-new archetype emerges (e.g., MLB HR content). Keep examples verbatim-real —
+markets and books as they launch, re-sync `brand/brand_images/` when the site
+repo's logo or profile assets change, and append fresh example posts to §3
+when a new archetype emerges (e.g., MLB HR content). Keep examples verbatim-real —
 they're the calibration set.

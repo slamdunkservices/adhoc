@@ -52,7 +52,9 @@ def logo_svg(name):
     with open(os.path.join(LOGO_DIR, name)) as fh:
         svg = fh.read()
     svg = re.sub(r"<\?xml[^>]*\?>\s*", "", svg)
-    svg = re.sub(r'<rect width="520" height="200" fill="#[0-9a-fA-F]{6}"></rect>\s*', "", svg)
+    # The full-canvas rect is the only one without x/y (the square logo's BETS
+    # pill has both), so this matches the background whatever the canvas size.
+    svg = re.sub(r'<rect width="\d+" height="\d+" fill="#[0-9a-fA-F]{6}"></rect>\s*', "", svg, count=1)
     return svg
 
 

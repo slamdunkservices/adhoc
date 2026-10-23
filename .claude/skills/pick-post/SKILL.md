@@ -32,7 +32,10 @@ All three are read-only, take `--player` with or without accents, and speak
 
 Brand voice, platform register, and truth rules live in
 `brand/social_style_guide.md`. Sections 2 (voice), 4.1–4.2 (X and IG), and 6
-(truth rules) are the ones that bind here.
+(truth rules) are the ones that bind here. §1 "Brand look" has the colors and
+the logo; the files themselves are in `brand/brand_images/` (a copy of the
+site repo's). The card templates typeset the `SLAM DUNK [BETS]` lockup — don't
+paste a logo PNG onto a card, and don't change the lockup's text or colors.
 
 ---
 
