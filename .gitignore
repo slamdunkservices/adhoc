@@ -22,3 +22,5 @@ brand/make_social_posts/photos/*
 
 # Rendered EDDM mailer — rebuildable from mailer.json via build_mailer.py.
 brand/eddm_mailer/out/
+
+brand/chatgpt_ad/out/

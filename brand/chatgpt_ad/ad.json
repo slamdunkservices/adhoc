@@ -1,0 +1,36 @@
+{
+  "slug": "sdb-chatgpt-2026-fall",
+  "advertiser": "Slam Dunk Bets",
+  "landing_url": "https://sharpduel.com/slam_dunk_bets",
+  "_note": "ChatGPT chat card. OpenAI guidance: title 16-24 chars (hard cap 50), copy 32-48 chars (hard cap 100), one square image, one landing URL. No CTA field - the whole card is clickable.",
+  "variants": [
+    {
+      "id": "receipts",
+      "title": "Picks With Receipts",
+      "copy": "Model-flagged props. Every result graded."
+    },
+    {
+      "id": "free",
+      "title": "First Month Free Picks",
+      "copy": "ML models flag mispriced props. All tracked."
+    },
+    {
+      "id": "units",
+      "title": "7,000+ Units Tracked",
+      "copy": "ML picks, graded in public since 2021."
+    },
+    {
+      "id": "lineshop",
+      "title": "Props Priced Wrong",
+      "copy": "Models shop 11 books for best price. Try free."
+    }
+  ],
+  "image": {
+    "line1": "WE DON'T",
+    "line2": "SELL LOCKS.",
+    "line3": "WE PUBLISH",
+    "line4": "RECEIPTS.",
+    "pill": "FIRST MONTH FREE",
+    "url": "slamdunk.bet"
+  }
+}
