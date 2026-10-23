@@ -14,6 +14,7 @@ Outputs in `out/` (gitignored):
 |---|---|
 | `<slug>-image-1024.png` | The square creative. Upload this one |
 | `<slug>-image-512.png` | Same at thumbnail size — check legibility here, that's roughly how it shows |
+| `<slug>-image-<id>-1024.png`, `-512.png` | One per entry in `image_variants` — headline options to compare; each overrides fields of `image` |
 | `<slug>-favicon-128.png` | Advertiser logo / favicon, from `../brand_images/favicon-128.svg` |
 | `<slug>-copy.md` | Title and copy variants with character counts |
 

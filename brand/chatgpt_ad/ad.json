@@ -35,5 +35,35 @@
     "pill": "FIRST MONTH FREE",
     "x_handle": "@slam_dunk_bets",
     "ig_handle": "@slam_dunk_bets_"
-  }
+  },
+  "image_variants": [
+    {
+      "id": "we-build",
+      "line1": "WE BUILD",
+      "line2": "THE MODELS.",
+      "line3": "YOU LEARN",
+      "line4": "THE EDGE."
+    },
+    {
+      "id": "teach",
+      "line1": "TOOLS THAT",
+      "line2": "TEACH YOU",
+      "line3": "TO FIND",
+      "line4": "THE VALUE."
+    },
+    {
+      "id": "books",
+      "line1": "ODDS FROM",
+      "line2": "11 BOOKS.",
+      "line3": "MODELS FOR",
+      "line4": "EVERY PROP."
+    },
+    {
+      "id": "see-line",
+      "line1": "SEE THE LINE.",
+      "line2": "RUN THE MODEL.",
+      "line3": "BET THE",
+      "line4": "VALUE."
+    }
+  ]
 }

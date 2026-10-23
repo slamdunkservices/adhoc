@@ -41,15 +41,22 @@ def main():
     if not os.path.exists(CHROME): die("Google Chrome not found at " + CHROME)
 
     # --- square image ---
-    tpl = open(os.path.join(HERE, "ad.html")).read().replace("{{fonts_css}}", open(FONTS).read())
-    for k, v in cfg["image"].items():
-        tpl = tpl.replace("{{%s}}" % k, html.escape(v))
-    hp = os.path.join(OUT, slug + "-image.html")
-    open(hp, "w").write(tpl)
-    img1024 = os.path.join(OUT, slug + "-image-1024.png")
-    shot(hp, img1024, 1024)
-    img512 = os.path.join(OUT, slug + "-image-512.png")
-    subprocess.run(["sips", "-Z", "512", img1024, "--out", img512], capture_output=True)
+    # "image" is the one to upload. Each entry in "image_variants" (optional)
+    # is a dict of fields that override it, plus an "id" that names the file,
+    # so headline options can be rendered side by side.
+    base_tpl = open(os.path.join(HERE, "ad.html")).read().replace("{{fonts_css}}", open(FONTS).read())
+    renders = [("", cfg["image"])] + [("-" + v["id"], {**cfg["image"], **v}) for v in cfg.get("image_variants", [])]
+    for suffix, fields in renders:
+        tpl = base_tpl
+        for k, v in fields.items():
+            if k != "id":
+                tpl = tpl.replace("{{%s}}" % k, html.escape(v))
+        hp = os.path.join(OUT, slug + "-image%s.html" % suffix)
+        open(hp, "w").write(tpl)
+        img1024 = os.path.join(OUT, slug + "-image%s-1024.png" % suffix)
+        shot(hp, img1024, 1024)
+        img512 = os.path.join(OUT, slug + "-image%s-512.png" % suffix)
+        subprocess.run(["sips", "-Z", "512", img1024, "--out", img512], capture_output=True)
 
     # --- favicon ---
     fav_html = os.path.join(OUT, slug + "-favicon.html")
