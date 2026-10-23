@@ -1,0 +1,32 @@
+{
+  "slug": "sdb-eddm-2026-fall",
+  "league_pill": "NBA · WNBA · MLB · NFL · NHL",
+  "kicker": "SPORTS BETTING PICKS FROM MACHINE-LEARNING MODELS",
+  "headline_1": "WE DON'T SELL LOCKS.",
+  "headline_2": "WE PUBLISH RECEIPTS.",
+  "body": "Our models project first baskets, home runs, touchdowns and goals for every game, then flag the sportsbooks pricing them wrong. Every pick is tracked. Every result is graded and posted — the wins and the misses.",
+  "tiles": [
+    {"big": "7,000+", "label": "NET UNITS TRACKED<br>SINCE THE 2021–22 SEASON"},
+    {"big": "30 MIN", "label": "ODDS & MODEL<br>REFRESH, ALL DAY"},
+    {"big": "11", "label": "BOOKS & EXCHANGES<br>LINE-SHOPPED PER PICK"}
+  ],
+  "front_url": "slamdunk.bet",
+  "front_handle": "@slam_dunk_bets",
+  "flip_line": "FLIP FOR YOUR FIRST MONTH FREE →",
+
+  "offer_kicker": "THE OFFER",
+  "offer_headline": "FIRST MONTH FREE.",
+  "offer_sub": "Three ways in. Pick one, or all three.",
+  "ctas": [
+    {"n": "1", "verb": "SIGN UP", "where": "sharpduel.com/slam_dunk_bets", "note": "Every pick, every market, in Discord the minute the model flags it. First month free."},
+    {"n": "2", "verb": "FOLLOW", "where": "@slam_dunk_bets", "note": "Instagram and X. Free plays, daily graded results, and the occasional victory lap."},
+    {"n": "3", "verb": "VISIT", "where": "slamdunk.bet", "note": "How the models work, the full tracked record, and the live odds dashboard."}
+  ],
+  "qr_url": "https://slamdunk.bet",
+  "qr_caption": "SCAN FOR THE SITE",
+  "legal": "21+ (18+ where applicable). Please gamble responsibly. Gambling problem? Call or text 1-800-GAMBLER. Slam Dunk Bets (Slam Dunk Betting Services) is a sports information and analytics service. We are not a sportsbook and do not accept or place wagers. Results shown are tracked historical performance, not a prediction or promise of future results. Void where prohibited.",
+  "return_address": [],
+
+  "indicia": ["PRSRT STD", "ECRWSS", "U.S. POSTAGE", "PAID", "EDDM RETAIL"],
+  "simplified_address": "Local Postal Customer"
+}

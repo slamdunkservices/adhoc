@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slam Dunk Bets — EDDM mailer</title>
+<link rel="stylesheet" href="../make_social_posts/fonts.css">
+<script src="qrcode.min.js"></script>
+<style>
+  /* ---- Print geometry -------------------------------------------------
+     Trim 9in × 6.25in (EDDM-eligible flat: height > 6.125in).
+     Bleed 0.125in each side → page 9.25in × 6.5in.
+     Safe zone: keep live text ≥ 0.25in inside trim (= 0.375in from page edge).
+  -------------------------------------------------------------------- */
+  :root{
+    --bleed:0.125in; --safe:0.375in;
+    --green:#39ff14; --cyan:#00e5ff; --pink:#ff3ea5;
+    --ink:#0a0a0a; --white:#ffffff; --off:#f5f5f5; --muted:#c7ccd1;
+    --grey:#5a5f66;
+    --font:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  }
+  @page{ size:9.25in 6.5in; margin:0; }
+  html,body{ margin:0; padding:0; background:#444; }
+  body{ font-family:var(--font); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+  .page{ position:relative; width:9.25in; height:6.5in; overflow:hidden;
+         page-break-after:always; break-after:page; }
+  .page:last-child{ page-break-after:auto; break-after:auto; }
+  @media screen{ .page{ margin:0 auto; } }
+
+  /* guides (proof only, ?guides=1) */
+  .guide{ display:none; position:absolute; pointer-events:none; border:1px dashed; }
+  body.guides .guide{ display:block; }
+  .guide.trim{ inset:var(--bleed); border-color:var(--pink); }
+  .guide.safe{ inset:var(--safe); border-color:var(--cyan); }
+
+  .logo svg{ height:100%; width:auto; display:block; }
+
+  /* ======================= FRONT ======================= */
+  .front{ background:var(--ink); color:var(--white); }
+  .front .court{ position:absolute; inset:0; opacity:.07;
+    background:
+      radial-gradient(circle at 92% 8%, var(--green) 0 1.6in, transparent 1.62in),
+      repeating-linear-gradient(90deg, var(--white) 0 1px, transparent 1px 0.55in); }
+  .front .inner{ position:absolute; inset:var(--safe); }
+  .front .top{ display:flex; justify-content:space-between; align-items:flex-start; }
+  .front .logo{ height:0.95in; display:block; }
+  .pill{ font-weight:700; font-size:11pt; letter-spacing:.14em; color:var(--ink);
+         background:var(--cyan); padding:.06in .16in; border-radius:999px; margin-top:.08in; }
+  .kicker{ margin-top:.28in; font-weight:700; font-size:12pt; letter-spacing:.22em; color:var(--green); }
+  .headline{ margin-top:.06in; font-weight:800; line-height:.92; letter-spacing:.005em; }
+  .headline .l1{ font-size:54pt; display:block; }
+  .headline .l2{ font-size:54pt; display:block; color:var(--green); }
+  .body{ margin-top:.18in; max-width:5.4in; font-weight:500; font-size:14pt; line-height:1.22; color:var(--off); }
+  .tiles{ position:absolute; left:0; right:0; bottom:.78in; display:grid;
+          grid-template-columns:repeat(3,1fr); gap:.16in; }
+  .tile{ border:1.5px solid rgba(57,255,20,.55); border-radius:.1in; padding:.12in .16in .13in;
+         background:rgba(255,255,255,.03); }
+  .tile .big{ font-weight:800; font-size:30pt; line-height:1; color:var(--white); }
+  .tile .label{ margin-top:.05in; font-weight:600; font-size:9.5pt; letter-spacing:.1em; line-height:1.15; color:var(--muted); }
+  .front .bar{ position:absolute; left:0; right:0; bottom:0; height:.52in; display:flex; align-items:center;
+               justify-content:space-between; border-top:1.5px solid rgba(255,255,255,.18); }
+  .front .bar .url{ font-weight:800; font-size:26pt; letter-spacing:.02em; color:var(--white); }
+  .front .bar .url b{ color:var(--green); font-weight:800; }
+  .front .bar .handle{ font-weight:600; font-size:15pt; color:var(--cyan); letter-spacing:.04em; }
+  .front .bar .flip{ font-weight:700; font-size:11pt; letter-spacing:.16em; color:var(--pink); }
+
+  /* ======================= BACK (address side) ======================= */
+  .back{ background:var(--white); color:var(--ink); }
+  .back .inner{ position:absolute; inset:var(--safe); }
+  /* Left: message. Right: address panel kept clear for USPS. */
+  .msg{ position:absolute; left:0; top:0; bottom:0; width:4.95in; }
+  .addr{ position:absolute; right:0; top:0; bottom:0; width:3.2in; border-left:1px solid #d9dce0; }
+
+  .back .logo{ height:.72in; display:block; }
+  .ret{ margin-top:.06in; font-size:8.5pt; font-weight:600; line-height:1.2; color:var(--grey); letter-spacing:.04em; }
+  .offer-kicker{ margin-top:.2in; font-weight:700; font-size:11pt; letter-spacing:.22em; color:var(--pink); }
+  .offer{ margin-top:.02in; font-weight:800; font-size:36pt; line-height:.95; letter-spacing:.005em; }
+  .offer-sub{ margin-top:.06in; font-weight:600; font-size:13pt; color:var(--grey); }
+  .ctas{ margin-top:.14in; display:grid; grid-template-columns:1fr; gap:.1in; width:3.55in; }
+  .cta{ display:grid; grid-template-columns:.34in 1fr; column-gap:.1in; align-items:start; }
+  .cta .n{ width:.34in; height:.34in; border-radius:50%; background:var(--ink); color:var(--green);
+           font-weight:800; font-size:15pt; display:flex; align-items:center; justify-content:center; }
+  .cta .verb{ font-weight:800; font-size:14pt; letter-spacing:.08em; line-height:1; }
+  .cta .where{ font-weight:700; font-size:14pt; color:#0b7a00; line-height:1.15; }
+  .cta .note{ font-weight:500; font-size:9.6pt; line-height:1.2; color:var(--grey); margin-top:.02in; }
+  .qr{ position:absolute; right:.05in; top:1.85in; width:1.35in; text-align:center; }
+  .qr .code{ width:1.35in; height:1.35in; border:3px solid var(--ink); border-radius:.06in; padding:.04in; box-sizing:border-box; background:#fff; }
+  .qr .code svg{ width:100%; height:100%; display:block; }
+  .qr .cap{ margin-top:.05in; font-weight:700; font-size:8.5pt; letter-spacing:.16em; }
+  .legal{ position:absolute; left:0; right:0; bottom:0; font-size:7.2pt; font-weight:500; line-height:1.25;
+          color:#3c4047; border-top:1px solid #d9dce0; padding-top:.06in; }
+
+  /* USPS: indicia upper-right of the address side; simplified address below it. */
+  .indicia{ position:absolute; top:0; right:0; width:1.05in; border:1.5px solid var(--ink);
+            padding:.08in .06in; text-align:center; font-weight:700; font-size:9.5pt; line-height:1.3;
+            letter-spacing:.04em; color:var(--ink); background:#fff; }
+  .simplified{ position:absolute; left:.3in; top:2.75in; font-family:Arial, Helvetica, sans-serif;
+               font-weight:400; font-size:13pt; color:var(--ink); letter-spacing:.01em; }
+</style>
+</head>
+<body>
+
+<!-- ============================ FRONT ============================ -->
+<section class="page front" id="front">
+  <div class="court"></div>
+  <div class="inner">
+    <div class="top">
+      <div class="logo">{{logo_front_svg}}</div>
+      <div class="pill">{{league_pill}}</div>
+    </div>
+    <div class="kicker">{{kicker}}</div>
+    <div class="headline"><span class="l1">{{headline_1}}</span><span class="l2">{{headline_2}}</span></div>
+    <p class="body">{{body}}</p>
+    <div class="tiles">{{tiles_html}}</div>
+    <div class="bar">
+      <div class="url">{{front_url_html}}</div>
+      <div class="handle">{{front_handle}}</div>
+      <div class="flip">{{flip_line}}</div>
+    </div>
+  </div>
+  <div class="guide trim"></div><div class="guide safe"></div>
+</section>
+
+<!-- ======================= BACK / ADDRESS SIDE ======================= -->
+<section class="page back" id="back">
+  <div class="inner">
+    <div class="msg">
+      <div class="logo">{{logo_back_svg}}</div>
+      {{return_address_html}}
+      <div class="offer-kicker">{{offer_kicker}}</div>
+      <div class="offer">{{offer_headline}}</div>
+      <div class="offer-sub">{{offer_sub}}</div>
+      <div class="ctas">{{ctas_html}}</div>
+      <div class="qr"><div class="code" id="qr"></div><div class="cap">{{qr_caption}}</div></div>
+      <div class="legal">{{legal}}</div>
+    </div>
+    <div class="addr">
+      <div class="indicia">{{indicia_html}}</div>
+      <div class="simplified">{{simplified_address}}</div>
+    </div>
+  </div>
+  <div class="guide trim"></div><div class="guide safe"></div>
+</section>
+
+<script>
+  var q = new URLSearchParams(location.search);
+  if (q.get('guides')) document.body.classList.add('guides');
+  var side = q.get('side');
+  if (side) document.querySelectorAll('.page').forEach(function(p){ if (p.id !== side) p.remove(); });
+
+  // qrcodejs draws its canvas asynchronously (after a data-URI probe), which a
+  // headless screenshot can miss. Use its model synchronously and emit vector
+  // SVG instead — crisp in the PDF, and no timing dependency.
+  var el = document.getElementById('qr');
+  if (el) {
+    var scratch = document.createElement('div');
+    var q2 = new QRCode(scratch, { text: "{{qr_url}}", width: 10, height: 10, correctLevel: QRCode.CorrectLevel.M });
+    var m = q2._oQRCode, n = m.getModuleCount(), quiet = 1, size = n + quiet * 2, d = '';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++)
+      if (m.isDark(r, c)) d += 'M' + (c + quiet) + ' ' + (r + quiet) + 'h1v1h-1z';
+    el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size +
+                   '" shape-rendering="crispEdges"><rect width="' + size + '" height="' + size +
+                   '" fill="#fff"/><path d="' + d + '" fill="#0a0a0a"/></svg>';
+  }
+</script>
+</body>
+</html>

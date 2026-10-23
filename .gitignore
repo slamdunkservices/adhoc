@@ -19,3 +19,6 @@ bet_tracking/WNBA/2025/discord_summary.png
 # directory, so a `photos/` rule makes the negation below unreachable.
 brand/make_social_posts/photos/*
 !brand/make_social_posts/photos/sources.json
+
+# Rendered EDDM mailer — rebuildable from mailer.json via build_mailer.py.
+brand/eddm_mailer/out/

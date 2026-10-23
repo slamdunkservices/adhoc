@@ -10,6 +10,7 @@ Three subprojects, each with its own README:
 |---|---|
 | `odds_analysis/` | Turns the odds scraper's CSV archive into a parquet lake, then answers questions about it: line moves, best price, prop trends, book holds |
 | `brand/make_social_posts/` | `build_card.py` renders a JSON config into a 1080×1350 PNG post card via one of the `card_*.html` templates |
+| `brand/eddm_mailer/` | `build_mailer.py` renders `mailer.json` into a print-ready two-sided 9×6.25 EDDM postcard PDF (USPS indicia + simplified address built in) plus 300-dpi proofs |
 | `bet_tracking/` | R scripts over the tracked-bet spreadsheets in `NBA/` and `WNBA/` |
 
 ## Skills
@@ -73,6 +74,8 @@ has its own variables:
 
 `brand/make_social_posts/` is self-contained — configs in `cards/`, output in
 `out/`.
+
+`brand/eddm_mailer/` is self-contained too — `mailer.json` in, `out/` out.
 
 ## Conventions
 
