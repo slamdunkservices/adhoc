@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+{{fonts_css}}
+html,body{margin:0;background:#0a0a0a;}
+:root{--green:#39ff14;--cyan:#00e5ff;--pink:#ff3ea5;}
+.ad{position:relative;width:1024px;height:1024px;overflow:hidden;
+  background:radial-gradient(700px 600px at 20% 10%,rgba(57,255,20,.14),transparent 60%),
+             linear-gradient(180deg,#0c0c0c,#060606);
+  font-family:'Barlow Condensed',system-ui,sans-serif;color:#fff;}
+/* the logo's lineup motif: a dashed rule broken by the four sport icons */
+.lineup{position:absolute;inset:0;}
+.lineup .rule{fill:none;stroke:var(--green);stroke-width:5;stroke-dasharray:14 10;opacity:.55;}
+.lineup .icon{fill:none;stroke:var(--green);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.85;}
+.lockup{position:absolute;left:72px;top:64px;display:flex;align-items:baseline;gap:14px;}
+.lockup .slam{font-weight:500;font-size:54px;letter-spacing:.03em;}
+.lockup .bets{font-weight:800;font-size:26px;letter-spacing:.34em;color:#0a0a0a;background:var(--green);padding:6px 12px 5px 18px;border-radius:5px;}
+.head{position:absolute;left:72px;top:300px;font-weight:800;line-height:.86;letter-spacing:.005em;}
+.head .l{font-size:150px;display:block;}
+.head .l.g{color:var(--green);text-shadow:0 0 28px rgba(57,255,20,.5);}
+.pill{position:absolute;left:72px;top:860px;font-weight:800;font-size:40px;letter-spacing:.22em;color:#1c0410;
+  background:var(--pink);padding:14px 30px 10px 36px;border-radius:999px;box-shadow:0 0 36px rgba(255,62,165,.55);}
+.url{position:absolute;right:72px;bottom:76px;font-weight:800;font-size:40px;letter-spacing:.03em;color:var(--cyan);text-shadow:0 0 16px rgba(0,229,255,.45);}
+</style></head><body>
+<div class="ad">
+  <svg class="lineup" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <g id="basketball"><circle r="14"/><path d="M0 -14V14M-14 0H14M-9.9 -9.9C-3.5 -3.5 -3.5 3.5 -9.9 9.9M9.9 -9.9C3.5 -3.5 3.5 3.5 9.9 9.9"/></g>
+      <g id="football" transform="rotate(-32)"><ellipse rx="16" ry="9.5"/><path d="M-5.5 0H5.5M-3.3 -2.4V2.4M0 -2.4V2.4M3.3 -2.4V2.4"/><path d="M-12.5 -4.5Q-10.5 0 -12.5 4.5M12.5 -4.5Q10.5 0 12.5 4.5"/></g>
+      <g id="baseball"><circle r="14"/><path d="M-9 -11C-4 -5 -4 5 -9 11M9 -11C4 -5 4 5 9 11" stroke-dasharray="1.6 2.2"/></g>
+      <g id="puck"><ellipse cy="-4.5" rx="14" ry="5"/><path d="M-14 -4.5V4.5A14 5 0 0 0 14 4.5V-4.5"/></g>
+    </defs>
+    <path class="rule" d="M-20 214H560"/>
+    <path class="rule" d="M944 214H1044"/>
+    <use class="icon" href="#basketball" transform="translate(632,214) scale(2.2)"/>
+    <use class="icon" href="#football"   transform="translate(724,214) scale(2.2)"/>
+    <use class="icon" href="#baseball"   transform="translate(816,214) scale(2.2)"/>
+    <use class="icon" href="#puck"       transform="translate(908,218) scale(2.2)"/>
+  </svg>
+  <div class="lockup"><span class="slam">SLAM DUNK</span><span class="bets">BETS</span></div>
+  <div class="head">
+    <span class="l">{{line1}}</span><span class="l">{{line2}}</span>
+    <span class="l g">{{line3}}</span><span class="l g">{{line4}}</span>
+  </div>
+  <div class="pill">{{pill}}</div>
+  <div class="url">{{url}}</div>
+</div>
+</body></html>
