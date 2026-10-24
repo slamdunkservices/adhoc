@@ -1,0 +1,27 @@
+{
+  "slug": "manny-machado-hr-2026-10-07",
+  "template": "fullbleed",
+  "accent": "green",
+  "photo": "photos/manny-machado.jpg",
+  "photo_preset": "auto",
+  "name": "MANNY MACHADO",
+  "team": "SAN DIEGO",
+  "jersey": "13",
+  "league": "MLB",
+  "tag_sub": "HOME RUN PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — TO GO YARD",
+  "chip": "1+",
+  "pick_text": "HOME RUN",
+  "proj": "+374",
+  "note": "vs MIL · Model: +374 · best of 7 books",
+  "books": [
+    {"book": "BETRIVERS", "odds": "+510", "stake": "1.5u"},
+    {"book": "FANATICS", "odds": "+500", "stake": "1.4u"},
+    {"book": "DRAFTKINGS", "odds": "+495", "stake": "1.4u"},
+    {"book": "THESCORE BET", "odds": "+475", "stake": "1.2u"},
+    {"book": "CAESARS", "odds": "+475", "stake": "1.2u"},
+    {"book": "HARD ROCK BET", "odds": "+475", "stake": "1.2u"},
+    {"book": "FANDUEL", "odds": "+470", "stake": "1.1u"}
+  ]
+}

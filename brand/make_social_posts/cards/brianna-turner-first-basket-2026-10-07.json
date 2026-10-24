@@ -1,0 +1,57 @@
+{
+  "slug": "brianna-turner-first-basket-2026-10-07",
+  "template": "split",
+  "accent": "pink",
+  "photo": "photos/brianna-turner.jpg",
+  "photo_preset": "auto",
+  "name": "BRIANNA TURNER",
+  "team": "LAS VEGAS",
+  "jersey": "21",
+  "league": "WNBA",
+  "tag_sub": "FIRST BASKET PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — TO SCORE FIRST",
+  "chip": "1ST",
+  "pick_text": "FIRST BASKET",
+  "proj": "+1429",
+  "note": "@ GSV · Model: +1429 points · +1327 FG · best of 7 books",
+  "books": [
+    {
+      "book": "THESCORE BET",
+      "odds": "+2000",
+      "stake": "0.8u"
+    },
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+1880",
+      "stake": "0.7u"
+    },
+    {
+      "book": "BETMGM",
+      "odds": "+1800",
+      "stake": "0.8u"
+    },
+    {
+      "book": "FANATICS",
+      "odds": "+1800",
+      "stake": "0.8u"
+    },
+    {
+      "book": "CAESARS",
+      "odds": "+1700",
+      "stake": "0.5u"
+    },
+    {
+      "book": "FANDUEL",
+      "odds": "+1600",
+      "stake": "0.3u"
+    },
+    {
+      "book": "BETRIVERS",
+      "odds": "+1400",
+      "stake": "0.2u"
+    }
+  ],
+  "photo_size": "cover",
+  "photo_pos": "33% 30%"
+}
