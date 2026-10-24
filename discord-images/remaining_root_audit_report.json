@@ -1,0 +1,39 @@
+{
+  "scannedRootImages": 3023,
+  "candidateCount": 2,
+  "criteria": "audit of remaining root images; actual ticket payout/returned/won amount >= 100 classified into 100_to_499, 500_to_999, or 1000_plus",
+  "byBucket": {
+    "1000_plus": 2
+  },
+  "candidates": [
+    {
+      "file": "20240610_001802_msg-1249517902030311496_att-1249517901845893140_IMG_5356.png",
+      "bestAmount": 1200,
+      "bucket": "1000_plus",
+      "matches": [
+        {
+          "value": 1200,
+          "reason": "labeled-payout",
+          "raw": "$1200.00",
+          "context": "7:16 oul = (92) 9) 10pen . x =) Straight Bet (h Share {D Tag Bet = Details $100.00 to win $1200.00 +831 4 +1200 € DAL 13---13 | [IN € BOS 6 --- 6 | 818-1st P.J. Washington - First player to make : a three-pointer or"
+        }
+      ],
+      "sample": "7:16 oul = (92) 9) 10pen . x =) Straight Bet (h Share {D Tag Bet = Details $100.00 to win $1200.00 +831 4 +1200 € DAL 13---13 | [IN € BOS 6 --- 6 | 818-1st P.J. Washington - First player to make : a three-pointer or"
+    },
+    {
+      "file": "20241202_041324_msg-1312995008919634012_att-1312995008852398080_image.png",
+      "bestAmount": 100000,
+      "bucket": "1000_plus",
+      "matches": [
+        {
+          "value": 100000,
+          "reason": "labeled-payout",
+          "raw": "$100000",
+          "context": "oe ES a ns —— Aeeopod Dae: 121121 Graded De: 1221 Amon: 36250 Sanus [21 Towin $100000 Type: Funrerop Rem: $106250 pa First Point Scorer - Norman Powell (DEN @ LAC)"
+        }
+      ],
+      "sample": "oe ES a ns —— Aeeopod Dae: 121121 Graded De: 1221 Amon: 36250 Sanus [21 Towin $100000 Type: Funrerop Rem: $106250 pa First Point Scorer - Norman Powell (DEN @ LAC)"
+    }
+  ],
+  "errors": []
+}

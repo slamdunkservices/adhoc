@@ -1,0 +1,18 @@
+{
+  "audit_report": "remaining_root_audit_report.json",
+  "true_stragglers_moved": [
+    {
+      "action": "moved",
+      "file": "20241202_041324_msg-1312995008919634012_att-1312995008852398080_image.png",
+      "bucket": "1000_plus"
+    }
+  ],
+  "left_in_main_folder": [
+    {
+      "file": "20240610_001802_msg-1249517902030311496_att-1249517901845893140_IMG_5356.png",
+      "reason": "open/live bet showing potential to-win amount, not a settled winning ticket"
+    }
+  ],
+  "conflicts_or_issues": [],
+  "candidate_count_from_audit": 2
+}

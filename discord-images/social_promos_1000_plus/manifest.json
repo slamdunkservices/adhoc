@@ -1,0 +1,87 @@
+{
+  "source_folder": "/Users/jim/Desktop/files/discord-images/1000_plus",
+  "source_count": 186,
+  "outputs": [
+    {
+      "file": "/Users/jim/Desktop/files/discord-images/social_promos_1000_plus/1000-club-square.png",
+      "size": [
+        1080,
+        1080
+      ],
+      "concept": "1000-club",
+      "format": "square"
+    },
+    {
+      "file": "/Users/jim/Desktop/files/discord-images/social_promos_1000_plus/1000-club-landscape.png",
+      "size": [
+        1200,
+        675
+      ],
+      "concept": "1000-club",
+      "format": "landscape"
+    },
+    {
+      "file": "/Users/jim/Desktop/files/discord-images/social_promos_1000_plus/1000-club-portrait.png",
+      "size": [
+        1080,
+        1350
+      ],
+      "concept": "1000-club",
+      "format": "portrait"
+    },
+    {
+      "file": "/Users/jim/Desktop/files/discord-images/social_promos_1000_plus/receipt-wall-square.png",
+      "size": [
+        1080,
+        1080
+      ],
+      "concept": "receipt-wall",
+      "format": "square"
+    },
+    {
+      "file": "/Users/jim/Desktop/files/discord-images/social_promos_1000_plus/receipt-wall-landscape.png",
+      "size": [
+        1200,
+        675
+      ],
+      "concept": "receipt-wall",
+      "format": "landscape"
+    },
+    {
+      "file": "/Users/jim/Desktop/files/discord-images/social_promos_1000_plus/receipt-wall-portrait.png",
+      "size": [
+        1080,
+        1350
+      ],
+      "concept": "receipt-wall",
+      "format": "portrait"
+    },
+    {
+      "file": "/Users/jim/Desktop/files/discord-images/social_promos_1000_plus/big-ticket-board-square.png",
+      "size": [
+        1080,
+        1080
+      ],
+      "concept": "big-ticket-board",
+      "format": "square"
+    },
+    {
+      "file": "/Users/jim/Desktop/files/discord-images/social_promos_1000_plus/big-ticket-board-landscape.png",
+      "size": [
+        1200,
+        675
+      ],
+      "concept": "big-ticket-board",
+      "format": "landscape"
+    },
+    {
+      "file": "/Users/jim/Desktop/files/discord-images/social_promos_1000_plus/big-ticket-board-portrait.png",
+      "size": [
+        1080,
+        1350
+      ],
+      "concept": "big-ticket-board",
+      "format": "portrait"
+    }
+  ]
+}
