@@ -112,10 +112,6 @@ html,body { background:#000; }
              transparent 52%, rgba(4,4,4,.86) 88%, rgba(4,4,4,.96) 100%);
 }
 .who{ position:absolute; left:0; right:0; bottom:26px; padding:0 24px; text-align:center; }
-.kicker{
-  font-weight:700; font-size:17px; letter-spacing:.30em; color:var(--accent);
-  text-shadow:0 0 16px rgba(var(--accent-rgb),.65); margin-bottom:4px;
-}
 .name{ font-weight:800; font-size:56px; line-height:.9; color:#fff; text-shadow:0 3px 22px rgba(0,0,0,.9); }
 .meta{ margin-top:8px; font-weight:600; font-size:20px; letter-spacing:.14em; color:var(--cyan); }
 .meta b{ color:#e9ecef; font-weight:700; }
@@ -146,11 +142,7 @@ html,body { background:#000; }
 
 /* ── the pick, on its own band under the panel ── */
 .pick{ text-align:center; padding:0 60px; margin-top:6px; }
-.pick-label{
-  font-weight:700; font-size:17px; letter-spacing:.36em; color:var(--accent2);
-  text-shadow:0 0 14px rgba(var(--accent2-rgb),.45);
-}
-.pick-line{ display:flex; align-items:center; justify-content:center; gap:16px; margin-top:10px; }
+.pick-line{ display:flex; align-items:center; justify-content:center; gap:16px; }
 .pick-text{ font-weight:800; font-size:58px; line-height:.92; color:#fff; letter-spacing:.02em; }
 .chip{
   font-weight:800; font-size:32px; line-height:1; letter-spacing:.02em;
@@ -194,7 +186,6 @@ html,body { background:#000; }
         <div class="photo"></div>
         <div class="panel-scrim"></div>
         <div class="who">
-          <div class="kicker">{{KICKER}}</div>
           <div class="name">{{NAME}}</div>
           <div class="meta"><b>{{TEAM}}</b> &nbsp;•&nbsp; #{{JERSEY}}</div>
         </div>
@@ -213,7 +204,6 @@ html,body { background:#000; }
     </div>
 
     <div class="pick">
-      <div class="pick-label">{{PICK_LABEL}}</div>
       <div class="pick-line">
         {{CHIP_HTML}}
         <span class="pick-text">{{PICK_TEXT}}</span>

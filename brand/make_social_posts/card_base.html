@@ -100,10 +100,6 @@ html,body { background:#000; }
   letter-spacing:-.02em;
 }
 .nameplate{ position:absolute; left:44px; right:44px; bottom:26px; z-index:4; }
-.kicker{
-  font-weight:700; font-size:20px; letter-spacing:.30em; color:var(--accent);
-  text-shadow:0 0 16px rgba(var(--accent-rgb),.6); margin-bottom:2px;
-}
 .name{
   font-weight:800; font-size:104px; line-height:.86; letter-spacing:.005em; color:#fff;
   text-shadow:0 3px 26px rgba(0,0,0,.85);
@@ -113,8 +109,7 @@ html,body { background:#000; }
 
 /* ── pick banner ── */
 .pick{ padding:26px 44px 8px; }
-.pick-label{ font-weight:700; font-size:19px; letter-spacing:.32em; color:var(--accent2); text-shadow:0 0 14px rgba(var(--accent2-rgb),.45); }
-.pick-row{ display:flex; align-items:center; gap:20px; margin-top:12px; }
+.pick-row{ display:flex; align-items:center; gap:20px; }
 .chip{
   font-weight:800; font-size:58px; line-height:1; color:var(--accent-ink);
   background:var(--accent); padding:12px 20px 8px; border-radius:12px;
@@ -179,14 +174,12 @@ html,body { background:#000; }
       <div class="scrim"></div>
       <div class="jersey-no">{{JERSEY}}</div>
       <div class="nameplate">
-        <div class="kicker">{{KICKER}}</div>
         <div class="name">{{NAME}}</div>
         <div class="meta"><b>{{TEAM}}</b> &nbsp;•&nbsp; #{{JERSEY}}</div>
       </div>
     </div>
 
     <div class="pick">
-      <div class="pick-label">{{PICK_LABEL}}</div>
       <div class="pick-row">
         {{CHIP_HTML}}
         <span class="pick-text">{{PICK_TEXT}}</span>

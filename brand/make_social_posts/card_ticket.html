@@ -99,21 +99,13 @@ html,body { background:#000; }
 
 /* ── name block, centred under the medallion ── */
 .who{ text-align:center; margin-top:26px; padding:0 60px; }
-.kicker{
-  font-weight:700; font-size:19px; letter-spacing:.34em; color:var(--accent);
-  text-shadow:0 0 16px rgba(var(--accent-rgb),.6);
-}
 .name{
-  margin-top:8px; font-weight:800; font-size:92px; line-height:.86; letter-spacing:.005em;
+  font-weight:800; font-size:92px; line-height:.86; letter-spacing:.005em;
   color:#fff; text-shadow:0 3px 26px rgba(0,0,0,.85);
 }
 .meta{ margin-top:10px; font-weight:600; font-size:23px; letter-spacing:.16em; color:var(--cyan); }
 .meta b{ color:#e9ecef; font-weight:700; }
-.pick-label{
-  margin-top:20px; font-weight:700; font-size:18px; letter-spacing:.32em;
-  color:var(--accent2); text-shadow:0 0 14px rgba(var(--accent2-rgb),.45);
-}
-.pick-row{ display:flex; align-items:center; justify-content:center; gap:14px; margin-top:10px; }
+.pick-row{ display:flex; align-items:center; justify-content:center; gap:14px; margin-top:22px; }
 .chip{
   font-weight:800; font-size:34px; line-height:1; color:var(--accent-ink);
   background:var(--accent); padding:8px 13px 5px; border-radius:9px;
@@ -176,10 +168,8 @@ html,body { background:#000; }
     </div>
 
     <div class="who">
-      <div class="kicker">{{KICKER}}</div>
       <div class="name">{{NAME}}</div>
       <div class="meta"><b>{{TEAM}}</b></div>
-      <div class="pick-label">{{PICK_LABEL}}</div>
       <div class="pick-row">
         {{CHIP_HTML}}
         <span class="pick-text">{{PICK_TEXT}}</span>

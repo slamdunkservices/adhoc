@@ -81,8 +81,6 @@ COMMON_DEFAULTS = {
     "accent": "green",
     "league": "MLB",
     "tag_sub": "PLAYER PROP",
-    "kicker": "TODAY'S PLAY",
-    "pick_label": "THE PICK",
     "chip": "",
     "note": "",
 }
@@ -90,8 +88,8 @@ COMMON_REQUIRED = ("slug", "photo", "name", "team", "jersey",
                    "proj", "book", "odds", "stake")
 # A superset is fine — substituting a token a template doesn't use is a no-op.
 # The reverse (a token nothing substitutes) trips the drift guard in build().
-COMMON_FIELDS = ("accent", "league", "tag_sub", "kicker", "name", "team",
-                 "jersey", "pick_label", "chip_html", "pick_text", "note_html",
+COMMON_FIELDS = ("accent", "league", "tag_sub", "name", "team",
+                 "jersey", "chip_html", "pick_text", "note_html",
                  "proj", "book", "odds", "stake")
 
 # Every frame takes one expected price (`proj`) and one available price
@@ -103,7 +101,6 @@ TEMPLATES = {
         "required": COMMON_REQUIRED,
         "defaults": {
             "tag_sub": "HOME RUN PROP",
-            "pick_label": "THE PICK — TO GO YARD",
             "chip": "1+",
             "pick_text": "HOME RUN",
             # Market-neutral on purpose. This frame has no NOTE slot — pick_sub

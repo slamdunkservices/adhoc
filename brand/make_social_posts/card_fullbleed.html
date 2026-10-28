@@ -87,25 +87,8 @@ html,body { background:#000; }
 }
 .tag-sub{ display:block; margin-top:10px; font-weight:600; font-size:17px; letter-spacing:.30em; color:#c2c7cc; }
 
-/* ── vertical rail: the pick label reads bottom-to-top up the left edge ── */
-.rail{
-  position:absolute; z-index:6; left:14px; top:0; bottom:0;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;
-}
-.rail i{ display:block; width:2px; height:76px; background:linear-gradient(180deg, transparent, var(--accent)); }
-.rail i.down{ background:linear-gradient(180deg, var(--accent), transparent); }
-.rail span{
-  writing-mode:vertical-rl; transform:rotate(180deg);
-  font-weight:700; font-size:18px; letter-spacing:.44em; white-space:nowrap;
-  color:var(--accent); text-shadow:0 0 16px rgba(var(--accent-rgb),.55);
-}
-
-/* ── bottom stack, pushed off the left rail ── */
-.stack{ margin-top:auto; padding:0 46px 0 92px; }
-.kicker{
-  font-weight:700; font-size:20px; letter-spacing:.30em; color:var(--accent);
-  text-shadow:0 0 16px rgba(var(--accent-rgb),.6); margin-bottom:4px;
-}
+/* ── bottom stack ── */
+.stack{ margin-top:auto; padding:0 46px; }
 .name{
   font-weight:800; font-size:112px; line-height:.84; letter-spacing:.005em; color:#fff;
   text-shadow:0 3px 30px rgba(0,0,0,.9);
@@ -167,14 +150,7 @@ html,body { background:#000; }
       </div>
     </div>
 
-    <div class="rail">
-      <i></i>
-      <span>{{PICK_LABEL}}</span>
-      <i class="down"></i>
-    </div>
-
     <div class="stack">
-      <div class="kicker">{{KICKER}}</div>
       <div class="name">{{NAME}}</div>
       <div class="meta"><b>{{TEAM}}</b> &nbsp;•&nbsp; #{{JERSEY}}</div>
       <div class="pick-row">

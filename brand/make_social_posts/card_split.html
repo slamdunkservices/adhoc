@@ -88,10 +88,6 @@ html,body { background:#000; }
 .tag-sub{ display:block; margin-top:12px; font-weight:600; font-size:17px; letter-spacing:.28em; color:#c2c7cc; }
 
 .mid{ margin:auto 0; }
-.kicker{
-  font-weight:700; font-size:19px; letter-spacing:.30em; color:var(--accent);
-  text-shadow:0 0 16px rgba(var(--accent-rgb),.6); margin-bottom:6px;
-}
 .name{
   font-weight:800; font-size:90px; line-height:.84; letter-spacing:.005em; color:#fff;
   text-shadow:0 3px 26px rgba(0,0,0,.85);
@@ -99,11 +95,7 @@ html,body { background:#000; }
 .meta{ margin-top:16px; font-weight:600; font-size:25px; letter-spacing:.14em; color:var(--cyan); }
 .meta b{ color:#e9ecef; font-weight:700; }
 
-.pick-label{
-  margin-top:38px; font-weight:700; font-size:17px; letter-spacing:.30em;
-  color:var(--accent2); text-shadow:0 0 14px rgba(var(--accent2-rgb),.45);
-}
-.pick-row{ display:flex; align-items:center; gap:15px; margin-top:14px; }
+.pick-row{ display:flex; align-items:center; gap:15px; margin-top:40px; }
 .chip{
   font-weight:800; font-size:40px; line-height:1; color:var(--accent-ink);
   background:var(--accent); padding:9px 15px 6px; border-radius:10px;
@@ -162,11 +154,9 @@ html,body { background:#000; }
     </div>
 
     <div class="mid">
-      <div class="kicker">{{KICKER}}</div>
       <div class="name">{{NAME}}</div>
       <div class="meta"><b>{{TEAM}}</b> &nbsp;•&nbsp; #{{JERSEY}}</div>
 
-      <div class="pick-label">{{PICK_LABEL}}</div>
       <div class="pick-row">
         {{CHIP_HTML}}
         <span class="pick-text">{{PICK_TEXT}}</span>

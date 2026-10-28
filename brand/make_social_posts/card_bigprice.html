@@ -92,11 +92,7 @@ html,body { background:#000; }
 
 /* ── the pick, small and centred, above the number ── */
 .pick{ text-align:center; margin-top:54px; padding:0 60px; }
-.pick-label{
-  font-weight:700; font-size:18px; letter-spacing:.36em; color:var(--accent2);
-  text-shadow:0 0 14px rgba(var(--accent2-rgb),.45);
-}
-.pick-text{ margin-top:10px; font-weight:800; font-size:62px; line-height:.92; color:#fff; letter-spacing:.02em; }
+.pick-text{ font-weight:800; font-size:62px; line-height:.92; color:#fff; letter-spacing:.02em; }
 .note{ margin-top:12px; font-weight:500; font-size:22px; color:var(--muted); }
 
 /* ── the available price is the whole card ── */
@@ -119,10 +115,6 @@ html,body { background:#000; }
 
 /* ── name bar, bottom left ── */
 .who{ padding:0 44px; }
-.kicker{
-  font-weight:700; font-size:19px; letter-spacing:.30em; color:var(--accent);
-  text-shadow:0 0 16px rgba(var(--accent-rgb),.6); margin-bottom:4px;
-}
 .name{ font-weight:800; font-size:84px; line-height:.88; color:#fff; text-shadow:0 3px 26px rgba(0,0,0,.85); }
 .meta{ margin-top:10px; font-weight:600; font-size:24px; letter-spacing:.14em; color:var(--cyan); }
 .meta b{ color:#e9ecef; font-weight:700; }
@@ -152,7 +144,6 @@ html,body { background:#000; }
     </div>
 
     <div class="pick">
-      <div class="pick-label">{{PICK_LABEL}}</div>
       <div class="pick-text">{{PICK_TEXT}}</div>
       {{NOTE_HTML}}
     </div>
@@ -173,7 +164,6 @@ html,body { background:#000; }
     </div>
 
     <div class="who">
-      <div class="kicker">{{KICKER}}</div>
       <div class="name">{{NAME}}</div>
       <div class="meta"><b>{{TEAM}}</b> &nbsp;•&nbsp; #{{JERSEY}}</div>
     </div>

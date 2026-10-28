@@ -17,7 +17,7 @@ doesn't read as one template on repeat.
 | `template` | Layout | Reach for it when |
 |---|---|---|
 | `base` (default) | Landscape photo band, name over it, three tiles across the bottom | The house look. Action shots with room on either side |
-| `fullbleed` | Photo edge to edge; pick label runs bottom-to-top up a rail on the left; one horizontal price bar | Tall or full-body shots that a landscape band would waste |
+| `fullbleed` | Photo edge to edge; name and pick stacked bottom left; one horizontal price bar | Tall or full-body shots that a landscape band would waste |
 | `split` | Type column on the left, photo column on the right cut on a diagonal; prices stacked, not tiled | Portrait crops, and when you want the copy to lead |
 | `ticket` | Circular photo medallion over a bet-slip receipt with a torn perforation | Junk backgrounds — the circle throws the background away |
 | `poster` | Photo *contained* in a 530×930 portrait panel, name over its lower edge, model price left and available price right | Tall full-body shots the other frames would crop the head off — the panel matches the photo's own aspect instead of forcing 4:5 |
@@ -115,8 +115,6 @@ Optional on every frame:
 | `accent` | `green` (`cyan` on `fullbleed`, `pink` on `split`) | `green`, `cyan` or `pink` — see below |
 | `league` | `MLB` | Cyan pill, top right. `NBA`, `WNBA`, whatever |
 | `tag_sub` | `PLAYER PROP` (`HOME RUN PROP` on `base`) | Under the league pill |
-| `kicker` | `TODAY'S PLAY` | Small accent line above the name. Generic copy only — never a stat or highlight; stats live in the caption (skill rule 8) |
-| `pick_label` | `THE PICK` (`THE PICK — TO GO YARD` on `base`) | The `--accent2` line above the pick |
 | `chip` | none (`1+` on `base`) | Filled accent chip next to the pick text. Leave it out and nothing renders — no empty box |
 | `note` | none | Optional grey explainer line under the pick. Matchup, model price and book count only — no stats |
 | `photo_pos` | `50% 12%` | CSS `background-position` |
@@ -158,20 +156,20 @@ photo, so the template choice and the preset agree by construction.
 
 ### Market copy
 
-No frame knows what market it's rendering — `tag_sub`, `pick_label`, `chip` and
-`pick_text` carry that, and they only read as a set if we write them the same
+No frame knows what market it's rendering — `tag_sub`, `chip` and `pick_text`
+carry that, and they only read as a set if we write them the same
 way every time. The MLB player props:
 
-| Market | `tag_sub` | `pick_label` | `chip` | `pick_text` |
-|---|---|---|---|---|
-| Home run (1+) | `HOME RUN PROP` | `THE PICK — TO GO YARD` | `1+` | `HOME RUN` |
-| Stolen base (1+) | `STOLEN BASE PROP` | `THE PICK — TO STEAL A BAG` | `SB` | `STOLEN BASE` |
-| Total bases (2+) | `TOTAL BASES PROP` | `THE PICK — TO RACK UP BASES` | `2+` | `TOTAL BASES` |
-| RBI (1+) | `RBI PROP` | `THE PICK — TO DRIVE ONE IN` | `1+` | `RBI` |
-| Run scored (1+) | `RUN SCORED PROP` | `THE PICK — TO CROSS THE PLATE` | `1+` | `RUN SCORED` |
+| Market | `tag_sub` | `chip` | `pick_text` |
+|---|---|---|---|
+| Home run (1+) | `HOME RUN PROP` | `1+` | `HOME RUN` |
+| Stolen base (1+) | `STOLEN BASE PROP` | `SB` | `STOLEN BASE` |
+| Total bases (2+) | `TOTAL BASES PROP` | `2+` | `TOTAL BASES` |
+| RBI (1+) | `RBI PROP` | `1+` | `RBI` |
+| Run scored (1+) | `RUN SCORED PROP` | `1+` | `RUN SCORED` |
 
 The two stolen-base cards built before this table existed (Keaschall 09-02,
-Lopez 09-03) used a generic `PLAYER PROP` / `THE PICK` / `1+` set; rendered
+Lopez 09-03) used a generic `PLAYER PROP` / `1+` set; rendered
 cards stand, but new ones follow the rows above.
 
 Home-run cards have always carried `1+` in the chip and keep it. The steal chip
@@ -182,43 +180,39 @@ market, and it matters — because their `pick_text` already names the market.
 
 And the WNBA first-event markets:
 
-| Market | `tag_sub` | `pick_label` | `chip` | `pick_text` |
-|---|---|---|---|---|
-| First basket (whole game) | `FIRST BASKET PROP` | `THE PICK — TO SCORE FIRST` | `1ST` | `FIRST BASKET` |
-| First basket by team | `FIRST BASKET PROP` | `THE PICK — <CITY>'S FIRST` | `1ST` | `FIRST BASKET` |
-| First basket by team **exact** | `FIRST BASKET EXACT` | `THE PICK — <CITY>'S FIRST, ON A <METHOD>` | `2PT` / `3PT` / `LAYUP` / `FT` | `FIRST BASKET` |
-| First three by team | `FIRST THREE PROP` | `THE PICK — <CITY>'S FIRST THREE` | `1ST 3` | `FIRST THREE` |
+| Market | `tag_sub` | `chip` | `pick_text` |
+|---|---|---|---|
+| First basket (whole game) | `FIRST BASKET PROP` | `1ST` | `FIRST BASKET` |
+| First basket by team | `FIRST BASKET PROP` | `1ST` | `FIRST BASKET` |
+| First basket by team **exact** | `FIRST BASKET EXACT` | `2PT` / `3PT` / `LAYUP` / `FT` | `FIRST BASKET` |
+| First three by team | `FIRST THREE PROP` | `1ST 3` | `FIRST THREE` |
 
 And the NBA first-event markets. First basket and first basket by team copy
 the WNBA rows; NBA adds a game-wide first three and first assist:
 
-| Market | `tag_sub` | `pick_label` | `chip` | `pick_text` |
-|---|---|---|---|---|
-| First basket (whole game) | `FIRST BASKET PROP` | `THE PICK — TO SCORE FIRST` | `1ST` | `FIRST BASKET` |
-| First basket by team | `FIRST BASKET PROP` | `THE PICK — <NICKNAME>' FIRST` | `1ST` | `FIRST BASKET` |
-| First three (whole game) | `FIRST THREE PROP` | `THE PICK — FIRST FROM DEEP` | `1ST 3` | `FIRST THREE` |
-| First assist (whole game) | `FIRST ASSIST PROP` | `THE PICK — FIRST DIME` | `1ST` | `FIRST ASSIST` |
+| Market | `tag_sub` | `chip` | `pick_text` |
+|---|---|---|---|
+| First basket (whole game) | `FIRST BASKET PROP` | `1ST` | `FIRST BASKET` |
+| First basket by team | `FIRST BASKET PROP` | `1ST` | `FIRST BASKET` |
+| First three (whole game) | `FIRST THREE PROP` | `1ST 3` | `FIRST THREE` |
+| First assist (whole game) | `FIRST ASSIST PROP` | `1ST` | `FIRST ASSIST` |
 
-The NBA by-team label names the club by nickname (`THUNDER'S FIRST`,
-`KNICKS' FIRST`), not the city: Los Angeles fields two NBA teams. Set `league`
-to `NBA`. The `note` carries the model that grades the book on the card —
+Set `league` to `NBA`. The `note` carries the model that grades the book on the card —
 `Model: +373 points · +399 FG` for first basket and first basket by team (some
 books settle on any point, others on a made field goal), the single price for
 first three and first assist.
 
 And the NFL touchdown scorer markets:
 
-| Market | `tag_sub` | `pick_label` | `chip` | `pick_text` |
-|---|---|---|---|---|
-| Anytime TD (1+) | `ANYTIME TD PROP` | `THE PICK — TO FIND THE END ZONE` | `ATD` | `TOUCHDOWN` |
-| Anytime TD 2+ | `ANYTIME TD PROP` | `THE PICK — TO SCORE TWICE` | `2+` | `TOUCHDOWNS` |
-| First touchdown (game) | `FIRST TD PROP` | `THE PICK — FIRST TO SCORE SIX` | `1ST` | `FIRST TOUCHDOWN` |
-| First touchdown by team | `TEAM FIRST TD PROP` | `THE PICK — <NICKNAME>' FIRST SIX` | `1ST` | `FIRST TOUCHDOWN` |
+| Market | `tag_sub` | `chip` | `pick_text` |
+|---|---|---|---|
+| Anytime TD (1+) | `ANYTIME TD PROP` | `ATD` | `TOUCHDOWN` |
+| Anytime TD 2+ | `ANYTIME TD PROP` | `2+` | `TOUCHDOWNS` |
+| First touchdown (game) | `FIRST TD PROP` | `1ST` | `FIRST TOUCHDOWN` |
+| First touchdown by team | `TEAM FIRST TD PROP` | `1ST` | `FIRST TOUCHDOWN` |
 
 The anytime chip is `ATD`, not `1+`, for the same reason the steal chip is
-`SB`: a bare `1+` reads as the home-run prop. The by-team label names the club
-by nickname (`RAMS' FIRST SIX`, `BEARS' FIRST SIX`), not the city the WNBA
-rows use — Los Angeles and New York each field two NFL teams — and `tag_sub`
+`SB`: a bare `1+` reads as the home-run prop. `tag_sub`
 says `TEAM` because the game-first and team-first prices sit about 2× apart
 for the same player. `FIRST TOUCHDOWN` fits `base` on
 one line and wraps cleanly to two on `split`. Set `league` to `NFL`, and write
@@ -226,9 +220,9 @@ the matchup in the note as `@ CHI` / `vs CHI` like the other leagues.
 
 And NHL anytime goalscorer:
 
-| Market | `tag_sub` | `pick_label` | `chip` | `pick_text` |
-|---|---|---|---|---|
-| Anytime goal (1+) | `ANYTIME GOAL PROP` | `THE PICK — TO LIGHT THE LAMP` | `AGS` | `GOAL` |
+| Market | `tag_sub` | `chip` | `pick_text` |
+|---|---|---|---|
+| Anytime goal (1+) | `ANYTIME GOAL PROP` | `AGS` | `GOAL` |
 
 `AGS` (anytime goalscorer) rather than `1+`, for the same reason as `ATD`. Set
 `league` to `NHL`; `team` is the city (`SAN JOSE`, `TAMPA BAY`) and `jersey`
@@ -294,14 +288,13 @@ list.
 
 Neon green `#39ff14`, electric cyan `#00e5ff` and magenta `#ff3ea5` are all
 brand colors; `accent` picks which one carries the pick and the value price on
-a given card. Each accent is paired with a contrasting partner used for the
-`pick_label` line, so no card ever comes out monochrome:
+a given card:
 
-| `accent` | Pick / value / kicker / chip / glows | `pick_label` |
-|---|---|---|
-| `green` | `#39ff14` | magenta |
-| `cyan` | `#00e5ff` | magenta |
-| `pink` | `#ff3ea5` | cyan |
+| `accent` | Pick / value / chip / glows |
+|---|---|
+| `green` | `#39ff14` |
+| `cyan` | `#00e5ff` |
+| `pink` | `#ff3ea5` |
 
 Three things never change color: the `SLAM DUNK [BETS]` lockup, the
 `slamdunk.bet` wordmark in the footer, and the card frame. Those stay neon
@@ -359,7 +352,7 @@ python3 ../../.claude/skills/recap-post/recap_card.py --days 7 --rows market --r
 | `record` / `roi` / `staked` | `312-2360` / `+4.8%` / `2686.9u` | The three tiles |
 | `rows` | `[{"label": "FIRST TD", "sub": "NFL", "mid": "1-10", "net": "+1.6u"}]` | 1–8 rows. `sub` and `mid` optional; `net` colors itself by sign. Five or fewer rows render larger |
 | `table_label` | `BY MARKET` | Line above the rows — says when a table is a subset |
-| `league` / `tag_sub` / `kicker` | `ALL SPORTS` / `RESULTS` / `THE RECEIPTS` | Same slots as the pick frames |
+| `league` / `tag_sub` / `kicker` | `ALL SPORTS` / `RESULTS` / `THE RECEIPTS` | `league` and `tag_sub` are the same slots as the pick frames; `kicker` is the small line above the title (recap only) |
 
 `accent` takes `green` or `cyan`. Pink works but don't use it here: on this
 frame pink means a losing number.
@@ -393,7 +386,7 @@ Every card carries `slamdunk.bet` and `21+ · Gamble responsibly ·
 |---|---|
 | `build_card.py` | The generator |
 | `card_base.html` | Default frame — `{{PLACEHOLDER}}` fields, plus `__FONTS__` / `__IMG__` injection points |
-| `card_fullbleed.html` | Edge-to-edge photo, vertical rail, one price bar |
+| `card_fullbleed.html` | Edge-to-edge photo, one price bar |
 | `card_split.html` | Diagonal split, type left / photo right |
 | `card_ticket.html` | Circular medallion over a bet-slip receipt |
 | `card_bigprice.html` | Price-as-hero over a graded backdrop — **retired**, see Frames |
