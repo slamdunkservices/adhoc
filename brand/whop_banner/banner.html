@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slam Dunk Bets — Whop banner</title>
+<link rel="stylesheet" href="../make_social_posts/fonts.css">
+<style>
+  /* 1200 × 630 banner: the EDDM mailer's front (../eddm_mailer/mailer.html
+     .front) re-proportioned for a 1.9:1 frame. Same colors, type and parts;
+     the flip line becomes a plain offer tag since there is nothing to flip. */
+  :root{
+    --green:#39ff14; --cyan:#00e5ff; --pink:#ff3ea5;
+    --ink:#0a0a0a; --white:#ffffff; --off:#f5f5f5; --muted:#c7ccd1;
+    --font:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  }
+  html,body{ margin:0; padding:0; background:var(--ink); }
+  body{ font-family:var(--font); color:var(--white); -webkit-font-smoothing:antialiased; }
+  .banner{ position:relative; width:1200px; height:630px; overflow:hidden; background:var(--ink); }
+  .court{ position:absolute; inset:0; opacity:.07;
+    background:
+      radial-gradient(circle at 92% 8%, var(--green) 0 210px, transparent 212px),
+      repeating-linear-gradient(90deg, var(--white) 0 1px, transparent 1px 72px); }
+  .inner{ position:absolute; inset:34px 44px 34px; }
+
+  .top{ display:flex; justify-content:space-between; align-items:flex-start; }
+  .logo{ height:88px; }
+  .logo svg{ height:100%; width:auto; display:block; }
+  .pill{ font-weight:700; font-size:16px; letter-spacing:.14em; color:var(--ink);
+         background:var(--cyan); padding:7px 18px; border-radius:999px; margin-top:8px; }
+
+  .kicker{ margin-top:16px; font-weight:700; font-size:16px; letter-spacing:.22em; color:var(--green); }
+  .headline{ margin-top:4px; font-weight:800; line-height:.92; letter-spacing:.005em; }
+  .headline .l1{ font-size:88px; display:block; }
+  .headline .l2{ font-size:88px; display:block; color:var(--green); }
+  .body{ margin:12px 0 0; max-width:900px; font-weight:500; font-size:19px; line-height:1.22; color:var(--off); }
+
+  .tiles{ position:absolute; left:0; right:0; bottom:74px; display:grid;
+          grid-template-columns:repeat(3,1fr); gap:18px; }
+  .tile{ border:1.5px solid rgba(57,255,20,.55); border-radius:10px; padding:12px 16px 13px;
+         background:rgba(255,255,255,.03); }
+  .tile .big{ font-weight:800; font-size:34px; line-height:1; color:var(--white); }
+  .tile .label{ margin-top:5px; font-weight:600; font-size:12px; letter-spacing:.1em; line-height:1.15; color:var(--muted); }
+
+  .bar{ position:absolute; left:0; right:0; bottom:0; height:56px; display:flex; align-items:center;
+        justify-content:space-between; border-top:1.5px solid rgba(255,255,255,.18); }
+  .bar .url{ font-weight:800; font-size:34px; letter-spacing:.02em; color:var(--white); }
+  .bar .url b{ color:var(--green); font-weight:800; }
+  .bar .handle{ font-weight:600; font-size:20px; color:var(--cyan); letter-spacing:.04em; }
+  .bar .tag{ font-weight:700; font-size:16px; letter-spacing:.16em; color:var(--pink); }
+</style>
+</head>
+<body>
+<section class="banner">
+  <div class="court"></div>
+  <div class="inner">
+    <div class="top">
+      <div class="logo">{{logo_svg}}</div>
+      <div class="pill">{{league_pill}}</div>
+    </div>
+    <div class="kicker">{{kicker}}</div>
+    <div class="headline"><span class="l1">{{headline_1}}</span><span class="l2">{{headline_2}}</span></div>
+    <p class="body">{{body}}</p>
+    <div class="tiles">{{tiles_html}}</div>
+    <div class="bar">
+      <div class="url">{{url_html}}</div>
+      <div class="handle">{{handle}}</div>
+      <div class="tag">{{bar_tag}}</div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

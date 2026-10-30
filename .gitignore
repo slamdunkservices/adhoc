@@ -24,3 +24,6 @@ brand/make_social_posts/photos/*
 brand/eddm_mailer/out/
 
 brand/chatgpt_ad/out/
+
+# Rendered Whop storefront banner — rebuildable from banner.json via build_banner.py.
+brand/whop_banner/out/
