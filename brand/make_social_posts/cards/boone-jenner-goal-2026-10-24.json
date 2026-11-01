@@ -1,0 +1,42 @@
+{
+  "slug": "boone-jenner-goal-2026-10-24",
+  "template": "split",
+  "accent": "pink",
+  "photo": "photos/boone-jenner.jpg",
+  "photo_preset": "auto",
+  "name": "BOONE JENNER",
+  "team": "WASHINGTON",
+  "jersey": "22",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — TO LIGHT THE LAMP",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+340",
+  "note": "vs BUF · Model: +340 · best of 4 books",
+  "books": [
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+550",
+      "stake": "2u"
+    },
+    {
+      "book": "BETRIVERS",
+      "odds": "+475",
+      "stake": "1.5u"
+    },
+    {
+      "book": "FANDUEL",
+      "odds": "+470",
+      "stake": "1.5u"
+    },
+    {
+      "book": "CAESARS",
+      "odds": "+400",
+      "stake": "0.8u"
+    }
+  ],
+  "photo_size": "cover",
+  "photo_pos": "40% 25%"
+}

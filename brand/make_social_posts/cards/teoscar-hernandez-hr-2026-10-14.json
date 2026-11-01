@@ -1,0 +1,50 @@
+{
+  "slug": "teoscar-hernandez-hr-2026-10-14",
+  "template": "poster",
+  "accent": "cyan",
+  "photo": "photos/teoscar-hernandez.jpg",
+  "photo_preset": "auto",
+  "name": "TEOSCAR HERN\u00c1NDEZ",
+  "team": "LOS ANGELES",
+  "jersey": "37",
+  "league": "MLB",
+  "tag_sub": "HOME RUN PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK \u2014 TO GO YARD",
+  "chip": "1+",
+  "pick_text": "HOME RUN",
+  "proj": "+380",
+  "note": "vs MIL \u00b7 Model: +380 \u00b7 best of 6 books",
+  "books": [
+    {
+      "book": "FANATICS",
+      "odds": "+525",
+      "stake": "1.5u"
+    },
+    {
+      "book": "FANDUEL",
+      "odds": "+520",
+      "stake": "1.5u"
+    },
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+518",
+      "stake": "1.5u"
+    },
+    {
+      "book": "CAESARS",
+      "odds": "+500",
+      "stake": "1.3u"
+    },
+    {
+      "book": "BETRIVERS",
+      "odds": "+480",
+      "stake": "1.1u"
+    },
+    {
+      "book": "THESCORE BET",
+      "odds": "+475",
+      "stake": "1.1u"
+    }
+  ]
+}

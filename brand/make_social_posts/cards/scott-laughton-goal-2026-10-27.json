@@ -1,0 +1,24 @@
+{
+  "slug": "scott-laughton-goal-2026-10-27",
+  "template": "base",
+  "accent": "cyan",
+  "photo": "photos/scott-laughton.jpg",
+  "photo_preset": "auto",
+  "name": "SCOTT LAUGHTON",
+  "team": "LOS ANGELES",
+  "jersey": "21",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — TO LIGHT THE LAMP",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+452",
+  "pick_sub": "@ CHI · Model: +452 · best of 4 books",
+  "books": [
+    { "book": "DRAFTKINGS", "odds": "+650", "stake": "1.3u", "best": true },
+    { "book": "BETRIVERS", "odds": "+600", "stake": "1u" },
+    { "book": "FANATICS", "odds": "+575", "stake": "0.9u" },
+    { "book": "FANDUEL", "odds": "+550", "stake": "0.7u" }
+  ]
+}

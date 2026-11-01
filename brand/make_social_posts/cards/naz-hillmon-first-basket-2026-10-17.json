@@ -1,0 +1,52 @@
+{
+  "slug": "naz-hillmon-first-basket-2026-10-17",
+  "template": "base",
+  "accent": "green",
+  "photo": "photos/naz-hillmon.jpg",
+  "photo_preset": "auto",
+  "league": "WNBA",
+  "tag_sub": "FIRST BASKET PROP",
+  "kicker": "TODAY'S PLAY",
+  "name": "NAZ HILLMON",
+  "team": "ATLANTA",
+  "jersey": "00",
+  "pick_label": "THE PICK — TO SCORE FIRST",
+  "chip": "1ST",
+  "pick_text": "FIRST BASKET",
+  "proj": "+1080",
+  "pick_sub": "@ GSV · Model: +1080 points · +1061 FG · best of 6 books",
+  "books": [
+    {
+      "book": "FANDUEL",
+      "odds": "+1600",
+      "stake": "1.3u"
+    },
+    {
+      "book": "BETMGM",
+      "odds": "+1600",
+      "stake": "1.3u"
+    },
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+1580",
+      "stake": "1.2u"
+    },
+    {
+      "book": "CAESARS",
+      "odds": "+1500",
+      "stake": "1.1u"
+    },
+    {
+      "book": "THESCORE BET",
+      "odds": "+1300",
+      "stake": "0.7u"
+    },
+    {
+      "book": "BETRIVERS",
+      "odds": "+1200",
+      "stake": "0.5u"
+    }
+  ],
+  "photo_size": "auto 215%",
+  "photo_pos": "68% 32%"
+}

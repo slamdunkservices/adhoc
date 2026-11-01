@@ -1,0 +1,29 @@
+{
+  "slug": "tyson-foerster-goal-2026-10-28",
+  "template": "ticket",
+  "accent": "cyan",
+  "photo": "photos/tyson-foerster.jpg",
+  "photo_preset": "auto",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL PROP",
+  "name": "TYSON FOERSTER",
+  "team": "PHILADELPHIA",
+  "jersey": "71",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+308",
+  "note": "@ WSH · Model: +308 · best of 2 books",
+  "books": [
+    {
+      "book": "BETRIVERS",
+      "odds": "+400",
+      "stake": "1.3u",
+      "best": true
+    },
+    {
+      "book": "FANDUEL",
+      "odds": "+370",
+      "stake": "0.9u"
+    }
+  ]
+}

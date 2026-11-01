@@ -1,0 +1,24 @@
+{
+  "slug": "lucas-raymond-goal-2026-10-26",
+  "template": "base",
+  "accent": "green",
+  "photo": "photos/lucas-raymond.jpg",
+  "photo_preset": "auto",
+  "name": "LUCAS RAYMOND",
+  "team": "DETROIT",
+  "jersey": "23",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — TO LIGHT THE LAMP",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+199",
+  "pick_sub": "@ EDM · Model: +199 · best of 5 books",
+  "books": [
+    { "book": "FANDUEL", "odds": "+250", "stake": "1.6u", "best": true },
+    { "book": "DRAFTKINGS", "odds": "+245", "stake": "1.4u" },
+    { "book": "BETRIVERS", "odds": "+245", "stake": "1.4u" },
+    { "book": "FANATICS", "odds": "+230", "stake": "1u" }
+  ]
+}

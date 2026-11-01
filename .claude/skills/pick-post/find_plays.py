@@ -18,7 +18,7 @@ Usage:
     python3 find_plays.py --market ftd        # NFL first touchdown scorer only
     python3 find_plays.py --market tftd       # NFL first touchdown by team only
     python3 find_plays.py --league nhl        # NHL anytime goalscorer
-    python3 find_plays.py --league nba        # NBA first basket / by team / three / assist
+    python3 find_plays.py --league nba        # NBA first basket / by team / three / two / assist
     python3 find_plays.py --market first_three
     python3 find_plays.py --player "Kiah Stokes"
     python3 find_plays.py --date 2026-08-03
@@ -788,6 +788,7 @@ NBA_MARKETS = {
     "first_basket":         "first basket",
     "first_basket_by_team": "first basket by team",
     "first_three":          "first three",
+    "first_two":            "first two-pointer",
     "first_assist":         "first assist",
 }
 NBA_SETTLE_TAGS = {"First Points": "points", "First FGM": "fg"}
@@ -951,7 +952,7 @@ def main():
                     help="restrict to one product — MLB: hr, steal, tb (total "
                          "bases 2+), rbi, runs; NFL: td (anytime 1+/2+), ftd "
                          "(first touchdown), tftd (first touchdown by team); NHL: goal (anytime goalscorer); "
-                         "NBA: first_basket, first_basket_by_team, first_three, first_assist. "
+                         "NBA: first_basket, first_basket_by_team, first_three, first_two, first_assist. "
                          "Implies the league")
     ap.add_argument("--date", default=None,
                     help="YYYY-MM-DD (default: today ET; NFL: the whole priced slate)")

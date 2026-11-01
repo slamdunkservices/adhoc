@@ -1,0 +1,30 @@
+{
+  "slug": "trey-murphy-iii-first-three-2026-10-24",
+  "template": "fullbleed",
+  "accent": "green",
+  "photo": "photos/trey-murphy-iii.jpg",
+  "photo_preset": "auto",
+  "name": "TREY MURPHY III",
+  "team": "NEW ORLEANS",
+  "jersey": "25",
+  "league": "NBA",
+  "tag_sub": "FIRST THREE PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — FIRST FROM DEEP",
+  "chip": "1ST 3",
+  "pick_text": "FIRST THREE",
+  "proj": "+493",
+  "note": "@ DEN · Model: +493 · best of 2 books",
+  "books": [
+    {
+      "book": "HARD ROCK BET",
+      "odds": "+1000",
+      "stake": "2.9u"
+    },
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+600",
+      "stake": "1u"
+    }
+  ]
+}

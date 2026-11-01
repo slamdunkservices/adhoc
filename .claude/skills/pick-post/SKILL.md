@@ -109,8 +109,9 @@ a model price per row in `fair_american_odds`, tagged by the book's
 `First Points` books (FanDuel, Caesars) can be won on a free throw, `First
 FGM` books (DraftKings, Fanatics) can't — so the card carries both, points
 first (`Model: +373 points · +399 FG`), exactly as the WNBA rule above. First
-three settles on `First Three` (`fg3m`) and first assist on `First Assist`;
-each carries one price. `player_brief.py --league nba` gives them as
+three settles on `First Three` (`fg3m`), first two-pointer on `First Two`
+(`fg2m`, free throws and threes don't count) and first assist on `First
+Assist`; each carries one price. `player_brief.py --league nba` gives them as
 `model_price_<market>`. Don't quote a first-basket price on a first-three
 card — Jordan Walsh on 2026-10-20 was +1110 first basket and +688 first three.
 
@@ -184,14 +185,25 @@ carries: the player, the team, the matchup, the market, the odds, the model
 "scored in 8 of her last 10" lines — all of that belongs in the caption, never
 in the PNG. In config terms:
 
-- `kicker` stays generic — leave it at the `TODAY'S PLAY` default. Past cards
-  put a performance stat there; don't.
 - `note` / `pick_sub` carries only the matchup, the model price, and a
   book-count/availability tail (`vs CLE · Model: +618 · best of 7 books`). The
   `base` frame has no `note` slot — `pick_sub` is its note line, and a `note`
   set there renders nowhere.
-- `pick_label`, `chip`, `pick_text` carry market copy per README §"Market
-  copy" — nothing about performance.
+- `chip`, `pick_text` carry market copy per README §"Market copy" — nothing
+  about performance.
+- No `kicker` or `pick_label` — the pick cards dropped the `TODAY'S PLAY` line
+  and the `THE PICK — …` line above the market (2026-10-28). Leave both out of
+  configs; the frames no longer render them.
+
+**9. "By team" is always spelled out.** Corrected: *"first basket by team, aka
+first team basket, is different from first basket, so you need to add the 'by
+team' in those cases."* First basket is the game's first score; first basket by
+team is the first score by *his team* — a different, shorter-priced bet. On a
+by-team card the `tag_sub`, `pick_text`, the caption, the tweet and the `====`
+header all say "by team" (`FIRST BASKET BY TEAM`, "Brooklyn's first basket",
+`#FirstBasketByTeam #FirstTeamBasket`, not `#FirstBasket #FirstBasketScorer`).
+Same for first three by team and NFL first touchdown by team. Never let a
+by-team play read as plain "first basket" anywhere.
 
 ---
 
@@ -259,8 +271,9 @@ dropped, preseason games (game id `001…`) dropped, rows the tracker flagged
 `lineup_incomplete` dropped, and an edge floor of 1.5%
 (`NBA_FIRST_EVENTS_ALERT_MIN_EDGE`, with per-market overrides from
 `NBA_FIRST_EVENTS_ALERT_MIN_EDGE_BY_MARKET` — the note line prints what was
-applied). Four markets are listed: `first_basket`, `first_basket_by_team`,
-`first_three` (whole game) and `first_assist` (whole game), each its own
+applied). Five markets are listed: `first_basket`, `first_basket_by_team`,
+`first_three` (whole game), `first_two` (first two-point field goal, whole
+game — "first player to score a 2 pointer") and `first_assist` (whole game), each its own
 `NBA <MARKET> UPDATES` channel. The table prices more (block, rebound, dunk,
 first-three-by-team…); there are no copy rules for those yet — ask before
 building one. Lines carry the team city off `nba_player_index`; jersey comes
@@ -485,6 +498,9 @@ The markets lean on different roles:
   creator. Shot types say which.
 - **First three** — three-point volume and percentage (`FG3A` / `FG3_PCT`)
   plus his `fgm_three` count; a non-shooter's first-three card is a mistake.
+- **First two-pointer** — a starting big or rim-attacker who gets the first
+  touches inside the arc; `fgm_two_game` is the count. A non-shooter's free
+  throws don't help here, and neither do threes.
 - **First assist** — assists per game and who brings it up; `assist_game`.
 
 NBA caveats:
@@ -715,8 +731,30 @@ these run 20–30 tags where style guide §4.2 caps in-caption tags at 5–10.
 Instagram's hard limit is 30; stay under it and say the count. Mix: league +
 market + team/community + player name + book + brand (`#SlamDunkBets`).
 
-Deliver captions as markdown blockquotes and the hashtag block in a fenced
-code block, so the user can copy them cleanly.
+**Deliver all the copy as one plain-text block** — every post in the batch,
+in one fenced ```` ```text ```` block, so the whole night copies in a single
+paste. Not a blockquote per caption and a separate code block per hashtag set:
+that was corrected — *"one big txt output i can copy paste instead of separate
+outputs for every player broken into post/tags."* Shape, one section per card,
+in the order the cards were built:
+
+```text
+==== Jalen Brunson · NBA first basket · NYK vs BOS ====
+
+<caption>
+
+<tweet, only when asked>
+
+<hashtag comment>
+
+==== Cale Makar · NHL anytime goal · COL @ DAL ====
+...
+```
+
+Write the same text to `brand/make_social_posts/out/posts-<YYYY-MM-DD>.txt`
+(overwrite) and name the path. Sourcing notes, caveats and the card paths go
+*outside* the block, after it — nothing inside it the user would have to
+delete before posting. Plain text only inside: no markdown, no `>`.
 
 ---
 
@@ -764,12 +802,13 @@ the post goes out, not just when the work starts.
 - [ ] Stake straight from `*_units` / `units_std`, never recomputed (rule 4)?
 - [ ] Price re-checked against the live table if the alert was hours old?
 - [ ] Frame + accent different from the last few cards (rule 5)?
-- [ ] No stat/highlight text anywhere on the card — `kicker` generic, `note`
-      matchup/model/books only (rule 8)?
+- [ ] No stat/highlight text anywhere on the card — `note` matchup/model/books
+      only (rule 8)?
 - [ ] At most 1–2 emoji across the whole caption (rule 7)?
 - [ ] Caption ends on performance — no price line, no closing tag block (rule 1)?
 - [ ] Player name spelled right, card odds formatted `+1200` / `0.7u`?
 - [ ] Rendered PNG actually viewed?
+- [ ] All copy in ONE text block (and `out/posts-<date>.txt`), notes outside it?
 - [ ] Trial files cleaned up?
 
 Flag anything the user should know before posting — an unflattering underlying

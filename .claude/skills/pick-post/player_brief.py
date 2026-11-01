@@ -777,6 +777,7 @@ NBA_FIRST_EVENTS = {
     "first_basket":         (("points", "game"), ("fgm", "game")),
     "first_basket_by_team": (("points", "team"), ("fgm", "team")),
     "first_three":          (("fgm_three", "game"), ("fgm_three", "team")),
+    "first_two":            (("fgm_two", "game"), ("fgm_two", "team")),
     "first_assist":         (("assist", "game"), ("assist", "team")),
 }
 NBA_GAME_TYPES = {"Regular Season": "REG", "PlayIn": "PLAY-IN", "Playoffs": "PO"}

@@ -1,0 +1,42 @@
+{
+  "slug": "marshawn-lloyd-td-2026-10-23",
+  "template": "split",
+  "accent": "cyan",
+  "photo": "photos/marshawn-lloyd.jpg",
+  "photo_preset": "auto",
+  "name": "MARSHAWN LLOYD",
+  "team": "GREEN BAY",
+  "jersey": "32",
+  "league": "NFL",
+  "tag_sub": "ANYTIME TD PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — TO FIND THE END ZONE",
+  "chip": "ATD",
+  "pick_text": "TOUCHDOWN",
+  "proj": "+171",
+  "note": "@ DET · Model: +171 · best of 6 books",
+  "books": [
+    {
+      "book": "FANATICS",
+      "odds": "+400",
+      "stake": "2.1u"
+    },
+    {
+      "book": "FANDUEL",
+      "odds": "+390",
+      "stake": "2.1u"
+    },
+    {
+      "book": "THESCORE BET",
+      "odds": "+375",
+      "stake": "2.0u"
+    },
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+370",
+      "stake": "2.0u"
+    }
+  ],
+  "photo_size": "cover",
+  "photo_pos": "62% 30%"
+}

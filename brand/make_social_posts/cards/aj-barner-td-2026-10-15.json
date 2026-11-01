@@ -1,0 +1,55 @@
+{
+  "slug": "aj-barner-td-2026-10-15",
+  "template": "base",
+  "accent": "green",
+  "photo": "photos/aj-barner.jpg",
+  "photo_preset": "auto",
+  "name": "AJ BARNER",
+  "team": "SEATTLE",
+  "jersey": "88",
+  "league": "NFL",
+  "tag_sub": "ANYTIME TD PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK \u2014 TO FIND THE END ZONE",
+  "chip": "ATD",
+  "pick_text": "TOUCHDOWN",
+  "proj": "+286",
+  "pick_sub": "@ DEN \u00b7 Model: +286 \u00b7 best of 7 books",
+  "books": [
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+380",
+      "stake": "0.6u"
+    },
+    {
+      "book": "FANDUEL",
+      "odds": "+380",
+      "stake": "0.6u"
+    },
+    {
+      "book": "BETRIVERS",
+      "odds": "+380",
+      "stake": "0.6u"
+    },
+    {
+      "book": "THESCORE BET",
+      "odds": "+375",
+      "stake": "0.6u"
+    },
+    {
+      "book": "CAESARS",
+      "odds": "+375",
+      "stake": "0.6u"
+    },
+    {
+      "book": "BETMGM",
+      "odds": "+360",
+      "stake": "0.5u"
+    },
+    {
+      "book": "FANATICS",
+      "odds": "+340",
+      "stake": "0.4u"
+    }
+  ]
+}

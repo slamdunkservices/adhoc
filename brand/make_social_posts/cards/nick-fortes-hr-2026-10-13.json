@@ -1,0 +1,30 @@
+{
+  "slug": "nick-fortes-hr-2026-10-13",
+  "template": "split",
+  "accent": "cyan",
+  "photo": "photos/nick-fortes.jpg",
+  "name": "NICK FORTES",
+  "team": "TAMPA BAY",
+  "jersey": "40",
+  "league": "MLB",
+  "tag_sub": "HOME RUN PROP",
+  "pick_label": "THE PICK \u2014 TO GO YARD",
+  "chip": "1+",
+  "pick_text": "HOME RUN",
+  "proj": "+932",
+  "note": "vs CLE \u00b7 Model: +932 \u00b7 best of 2 books",
+  "books": [
+    {
+      "book": "BETRIVERS",
+      "odds": "+1400",
+      "stake": "0.9u"
+    },
+    {
+      "book": "THESCORE BET",
+      "odds": "+1400",
+      "stake": "0.9u"
+    }
+  ],
+  "photo_preset": "auto",
+  "kicker": "TODAY'S PLAY"
+}

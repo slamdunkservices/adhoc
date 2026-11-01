@@ -1,0 +1,36 @@
+{
+  "slug": "peyton-watson-first-basket-2026-10-28",
+  "template": "split",
+  "accent": "green",
+  "photo": "photos/peyton-watson.jpg",
+  "photo_preset": "auto",
+  "league": "NBA",
+  "tag_sub": "FIRST BASKET PROP",
+  "name": "PEYTON WATSON",
+  "team": "CLEVELAND",
+  "jersey": "8",
+  "chip": "1ST",
+  "pick_text": "FIRST BASKET",
+  "proj": "+852",
+  "note": "vs WAS · Model: +852 points · +822 FG · best of 3 books",
+  "books": [
+    {
+      "book": "FANDUEL",
+      "odds": "+1100",
+      "stake": "1u",
+      "best": true
+    },
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+1100",
+      "stake": "1u"
+    },
+    {
+      "book": "BETRIVERS",
+      "odds": "+1000",
+      "stake": "0.8u"
+    }
+  ],
+  "photo_size": "cover",
+  "photo_pos": "60% 25%"
+}

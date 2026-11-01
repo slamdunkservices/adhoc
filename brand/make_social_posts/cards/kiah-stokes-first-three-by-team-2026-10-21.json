@@ -1,0 +1,21 @@
+{
+  "slug": "kiah-stokes-first-three-by-team-2026-10-21",
+  "template": "ticket",
+  "accent": "cyan",
+  "photo": "photos/kiah-stokes-gsv.jpg",
+  "photo_preset": "auto",
+  "name": "KIAH STOKES",
+  "team": "GOLDEN STATE",
+  "jersey": "41",
+  "league": "WNBA",
+  "tag_sub": "FIRST THREE PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — GOLDEN STATE'S FIRST THREE",
+  "chip": "1ST 3",
+  "pick_text": "FIRST THREE",
+  "proj": "+844",
+  "note": "@ ATL · Model: +844 · DK is the only board posting it",
+  "books": [
+    {"book": "DRAFTKINGS", "odds": "+1400", "stake": "1.4u"}
+  ]
+}

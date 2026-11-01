@@ -123,6 +123,13 @@ def fold(s):
     return "".join(c for c in s if not unicodedata.combining(c)).lower().strip()
 
 
+def market_match(flt, name):
+    """--market filter: a substring of the market name, or the exact name when
+    the filter starts with '=' ('=first basket' skips 'first basket by team')."""
+    f = fold(flt)
+    return fold(name) == f[1:].strip() if f.startswith("=") else f in fold(name)
+
+
 def fnum(v, default=0.0):
     try:
         f = float(v)
@@ -445,7 +452,8 @@ def main():
     ap.add_argument("--by", choices=("overall", "league", "market", "player", "date"),
                     action="append", help="slice(s) to print; repeatable (default: overall + league)")
     ap.add_argument("--league", choices=LEAGUES, action="append", help="default: all")
-    ap.add_argument("--market", help="substring of the market name, e.g. 'home runs', 'first basket'")
+    ap.add_argument("--market", help="substring of the market name, e.g. 'home runs', 'first basket'; "
+                    "prefix '=' for an exact match ('=first basket')")
     ap.add_argument("--player", help="substring, accent-insensitive")
     ap.add_argument("--date", help="one game date, YYYY-MM-DD (default: yesterday ET)")
     ap.add_argument("--since")
@@ -464,7 +472,7 @@ def main():
     incs, coverage, provisional, skipped = load(leagues, since, until)
     plays = to_plays(incs)
     if a.market:
-        plays = [p for p in plays if fold(a.market) in fold(p["market"])]
+        plays = [p for p in plays if market_match(a.market, p["market"])]
     if a.player:
         plays = [p for p in plays if fold(a.player) in fold(p["player"])]
 

@@ -1,0 +1,22 @@
+{
+  "slug": "devin-vassell-first-three-2026-10-27",
+  "template": "fullbleed",
+  "accent": "green",
+  "photo": "photos/devin-vassell.jpg",
+  "photo_preset": "auto",
+  "name": "DEVIN VASSELL",
+  "team": "SAN ANTONIO",
+  "jersey": "24",
+  "league": "NBA",
+  "tag_sub": "FIRST THREE PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — FIRST FROM DEEP",
+  "chip": "1ST 3",
+  "pick_text": "FIRST THREE",
+  "proj": "+462",
+  "note": "vs SAC · Model: +462 · best of 2 books",
+  "books": [
+    { "book": "DRAFTKINGS", "odds": "+550", "stake": "1u", "best": true },
+    { "book": "HARD ROCK BET", "odds": "+525", "stake": "0.7u" }
+  ]
+}

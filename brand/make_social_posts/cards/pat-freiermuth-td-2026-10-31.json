@@ -1,0 +1,41 @@
+{
+  "slug": "pat-freiermuth-td-2026-10-31",
+  "template": "split",
+  "accent": "pink",
+  "photo": "photos/pat-freiermuth.jpg",
+  "photo_preset": "auto",
+  "name": "PAT FREIERMUTH",
+  "team": "PITTSBURGH",
+  "jersey": "88",
+  "league": "NFL",
+  "tag_sub": "ANYTIME TD PROP",
+  "chip": "ATD",
+  "pick_text": "TOUCHDOWN",
+  "proj": "+233",
+  "note": "vs CLE · Model: +233 · best of 9 books",
+  "books": [
+    {
+      "book": "BETMGM",
+      "odds": "+325",
+      "stake": "0.9u",
+      "best": true
+    },
+    {
+      "book": "BETRIVERS",
+      "odds": "+310",
+      "stake": "0.8u"
+    },
+    {
+      "book": "FANDUEL",
+      "odds": "+300",
+      "stake": "0.7u"
+    },
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+295",
+      "stake": "0.6u"
+    }
+  ],
+  "photo_pos": "34% 25%",
+  "photo_size": "cover"
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "luke-hughes-goal-2026-10-13",
+  "template": "base",
+  "accent": "pink",
+  "photo": "photos/luke-hughes.jpg",
+  "name": "LUKE HUGHES",
+  "team": "NEW JERSEY",
+  "jersey": "43",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL PROP",
+  "pick_label": "THE PICK \u2014 TO LIGHT THE LAMP",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+476",
+  "books": [
+    {
+      "book": "FANDUEL",
+      "odds": "+700",
+      "stake": "1.3u"
+    },
+    {
+      "book": "FANATICS",
+      "odds": "+650",
+      "stake": "1.1u"
+    },
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+600",
+      "stake": "0.8u"
+    },
+    {
+      "book": "BETRIVERS",
+      "odds": "+575",
+      "stake": "0.7u"
+    }
+  ],
+  "photo_preset": "auto",
+  "kicker": "TODAY'S PLAY",
+  "pick_sub": "@ DET \u00b7 Model: +476 \u00b7 best of 4 books"
+}

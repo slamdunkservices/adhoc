@@ -1,0 +1,20 @@
+{
+  "slug": "mathieu-olivier-goal-2026-10-31",
+  "template": "base",
+  "accent": "green",
+  "photo": "photos/mathieu-olivier.jpg",
+  "photo_preset": "auto",
+  "photo_filter": "brightness(0.9) saturate(0.9) contrast(1.07)",
+  "name": "MATHIEU OLIVIER",
+  "team": "COLUMBUS",
+  "jersey": "24",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL PROP",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+497",
+  "pick_sub": "@ DAL · Model: +497 · DK is the only board posting it",
+  "book": "DRAFTKINGS",
+  "odds": "+650",
+  "stake": "0.9u"
+}

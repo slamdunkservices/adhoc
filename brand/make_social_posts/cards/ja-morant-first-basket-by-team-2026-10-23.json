@@ -1,0 +1,35 @@
+{
+  "slug": "ja-morant-first-basket-by-team-2026-10-23",
+  "template": "fullbleed",
+  "accent": "cyan",
+  "photo": "photos/ja-morant.jpg",
+  "photo_preset": "auto",
+  "name": "JA MORANT",
+  "team": "PORTLAND",
+  "jersey": "1",
+  "league": "NBA",
+  "tag_sub": "FIRST BASKET PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — TRAIL BLAZERS' FIRST",
+  "chip": "1ST",
+  "pick_text": "FIRST BASKET",
+  "proj": "+273",
+  "note": "@ SAC · Model: +273 points · +281 FG · best of 3 books",
+  "books": [
+    {
+      "book": "FANDUEL",
+      "odds": "+390",
+      "stake": "2.2u"
+    },
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+380",
+      "stake": "1.9u"
+    },
+    {
+      "book": "FANATICS",
+      "odds": "+310",
+      "stake": "0.7u"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "joel-eriksson-ek-goal-2026-10-20",
+  "template": "base",
+  "accent": "green",
+  "photo": "photos/joel-eriksson-ek.jpg",
+  "photo_preset": "auto",
+  "name": "JOEL ERIKSSON EK",
+  "team": "MINNESOTA",
+  "jersey": "14",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — TO LIGHT THE LAMP",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+228",
+  "pick_sub": "@ EDM · Model: +228 · best of 2 books",
+  "books": [
+    {"book": "FANDUEL", "odds": "+270", "stake": "1.1u"},
+    {"book": "BETRIVERS", "odds": "+270", "stake": "1.1u"}
+  ]
+}

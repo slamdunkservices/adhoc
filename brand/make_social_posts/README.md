@@ -183,24 +183,30 @@ And the WNBA first-event markets:
 | Market | `tag_sub` | `chip` | `pick_text` |
 |---|---|---|---|
 | First basket (whole game) | `FIRST BASKET PROP` | `1ST` | `FIRST BASKET` |
-| First basket by team | `FIRST BASKET PROP` | `1ST` | `FIRST BASKET` |
-| First basket by team **exact** | `FIRST BASKET EXACT` | `2PT` / `3PT` / `LAYUP` / `FT` | `FIRST BASKET` |
-| First three by team | `FIRST THREE PROP` | `1ST 3` | `FIRST THREE` |
+| First basket by team | `FIRST BASKET BY TEAM PROP` | `TEAM` | `FIRST BASKET BY TEAM` |
+| First basket by team **exact** | `FIRST BASKET BY TEAM EXACT` | `2PT` / `3PT` / `LAYUP` / `FT` | `FIRST BASKET BY TEAM` |
+| First three by team | `FIRST THREE BY TEAM PROP` | `TEAM 3` | `FIRST THREE BY TEAM` |
 
 And the NBA first-event markets. First basket and first basket by team copy
-the WNBA rows; NBA adds a game-wide first three and first assist:
+the WNBA rows; NBA adds a game-wide first three, first two-pointer and first assist:
 
 | Market | `tag_sub` | `chip` | `pick_text` |
 |---|---|---|---|
 | First basket (whole game) | `FIRST BASKET PROP` | `1ST` | `FIRST BASKET` |
-| First basket by team | `FIRST BASKET PROP` | `1ST` | `FIRST BASKET` |
+| First basket by team | `FIRST BASKET BY TEAM PROP` | `TEAM` | `FIRST BASKET BY TEAM` |
 | First three (whole game) | `FIRST THREE PROP` | `1ST 3` | `FIRST THREE` |
+| First two-pointer (whole game) | `FIRST 2-POINTER PROP` | `2PT` | `FIRST 2-POINTER` |
 | First assist (whole game) | `FIRST ASSIST PROP` | `1ST` | `FIRST ASSIST` |
+
+**"By team" is a different bet and the card must say so.** First basket by team
+(a.k.a. first team basket) is the first score by *his team*; plain first basket
+is the first score of the *game*. Never let a by-team card read `FIRST BASKET`
+alone — `tag_sub`, `pick_text` and the caption all carry "by team".
 
 Set `league` to `NBA`. The `note` carries the model that grades the book on the card —
 `Model: +373 points · +399 FG` for first basket and first basket by team (some
 books settle on any point, others on a made field goal), the single price for
-first three and first assist.
+first three, first two-pointer and first assist.
 
 And the NFL touchdown scorer markets:
 

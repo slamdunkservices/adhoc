@@ -1,0 +1,29 @@
+{
+  "slug": "bhayshul-tuten-ftd-2026-10-28",
+  "template": "base",
+  "accent": "pink",
+  "photo": "photos/bhayshul-tuten.jpg",
+  "photo_preset": "auto",
+  "league": "NFL",
+  "tag_sub": "FIRST TD PROP",
+  "name": "BHAYSHUL TUTEN",
+  "team": "JACKSONVILLE",
+  "jersey": "33",
+  "chip": "1ST",
+  "pick_text": "FIRST TOUCHDOWN",
+  "proj": "+439",
+  "pick_sub": "vs IND · Model: +439 · best of 2 books",
+  "books": [
+    {
+      "book": "BETRIVERS",
+      "odds": "+550",
+      "stake": "0.4u",
+      "best": true
+    },
+    {
+      "book": "CAESARS",
+      "odds": "+550",
+      "stake": "0.4u"
+    }
+  ]
+}

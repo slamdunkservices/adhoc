@@ -1,0 +1,39 @@
+{
+  "slug": "dk-metcalf-td-2026-10-30",
+  "template": "ticket",
+  "accent": "pink",
+  "photo": "photos/dk-metcalf.jpg",
+  "photo_preset": "auto",
+  "name": "DK METCALF",
+  "team": "PITTSBURGH",
+  "jersey": "4",
+  "league": "NFL",
+  "tag_sub": "ANYTIME TD PROP",
+  "chip": "ATD",
+  "pick_text": "TOUCHDOWN",
+  "proj": "+146",
+  "note": "vs CLE · Model: +146 · best of 8 books",
+  "books": [
+    {
+      "book": "FANATICS",
+      "odds": "+220",
+      "stake": "1.4u",
+      "best": true
+    },
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+210",
+      "stake": "1.2u"
+    },
+    {
+      "book": "FANDUEL",
+      "odds": "+210",
+      "stake": "1.2u"
+    },
+    {
+      "book": "BETMGM",
+      "odds": "+210",
+      "stake": "1.2u"
+    }
+  ]
+}

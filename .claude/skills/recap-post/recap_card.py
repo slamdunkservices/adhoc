@@ -65,7 +65,8 @@ def scope(a):
     if a.player:
         return pill, a.player.upper(), R.fold(a.player).replace(" ", "-")
     if a.market:
-        return pill, a.market.upper(), "-".join(filter(None, ["-".join(lg).lower(), R.fold(a.market).replace(" ", "-")]))
+        mk = a.market.lstrip("=").strip()
+        return pill, mk.upper(), "-".join(filter(None, ["-".join(lg).lower(), R.fold(mk).replace(" ", "-")]))
     if lg:
         return pill, "%s RESULTS" % pill, "-".join(lg).lower()
     return pill, "ALL SPORTS", "all"
@@ -141,7 +142,7 @@ def main():
     incs, coverage, provisional, skipped = R.load(leagues, since, until)
     plays = R.to_plays(incs)
     if a.market:
-        plays = [p for p in plays if R.fold(a.market) in R.fold(p["market"])]
+        plays = [p for p in plays if R.market_match(a.market, p["market"])]
     if a.player:
         plays = [p for p in plays if R.fold(a.player) in R.fold(p["player"])]
     s = R.summarize(plays)

@@ -1,0 +1,31 @@
+{
+  "slug": "isaiah-jackson-first-basket-by-team-2026-10-25",
+  "template": "ticket",
+  "accent": "cyan",
+  "photo": "photos/isaiah-jackson.jpg",
+  "name": "ISAIAH JACKSON",
+  "team": "LA",
+  "jersey": "23",
+  "league": "NBA",
+  "tag_sub": "FIRST BASKET BY TEAM PROP",
+  "kicker": "TODAY'S PLAY",
+  "chip": "TEAM",
+  "pick_text": "FIRST BASKET BY TEAM",
+  "pick_label": "THE PICK — CLIPPERS' FIRST BASKET",
+  "proj": "+316",
+  "note": "@ OKC · Model: +316 points · +340 FG · best of 2 books",
+  "books": [
+    {
+      "book": "FANDUEL",
+      "odds": "+440",
+      "stake": "1.8u",
+      "best": true
+    },
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+425",
+      "stake": "1.2u"
+    }
+  ],
+  "photo_preset": "auto"
+}

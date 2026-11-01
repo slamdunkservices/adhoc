@@ -1,0 +1,35 @@
+{
+  "slug": "nazem-kadri-goal-2026-10-19",
+  "template": "base",
+  "accent": "pink",
+  "photo": "photos/nazem-kadri.jpg",
+  "photo_preset": "auto",
+  "name": "NAZEM KADRI",
+  "team": "COLORADO",
+  "jersey": "91",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL PROP",
+  "kicker": "TODAY'S PLAY",
+  "pick_label": "THE PICK — TO LIGHT THE LAMP",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+221",
+  "pick_sub": "@ PHI · Model: +221 · best of 3 books",
+  "books": [
+    {
+      "book": "FANDUEL",
+      "odds": "+250",
+      "stake": "0.8u"
+    },
+    {
+      "book": "FANATICS",
+      "odds": "+250",
+      "stake": "0.8u"
+    },
+    {
+      "book": "CAESARS",
+      "odds": "+250",
+      "stake": "0.8u"
+    }
+  ]
+}
