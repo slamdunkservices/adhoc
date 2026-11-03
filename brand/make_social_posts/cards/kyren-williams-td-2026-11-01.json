@@ -1,0 +1,39 @@
+{
+  "slug": "kyren-williams-td-2026-11-01",
+  "template": "fullbleed",
+  "accent": "cyan",
+  "photo": "photos/kyren-williams.jpg",
+  "photo_preset": "auto",
+  "name": "KYREN WILLIAMS",
+  "team": "LOS ANGELES",
+  "jersey": "23",
+  "league": "NFL",
+  "tag_sub": "ANYTIME TD PROP",
+  "chip": "ATD",
+  "pick_text": "TOUCHDOWN",
+  "proj": "-157",
+  "note": "vs LAC · Model: -157 · best of 6 books",
+  "books": [
+    {
+      "book": "DRAFTKINGS",
+      "odds": "-125",
+      "stake": "1.2u",
+      "best": true
+    },
+    {
+      "book": "FANDUEL",
+      "odds": "-125",
+      "stake": "1.2u"
+    },
+    {
+      "book": "THESCORE BET",
+      "odds": "-125",
+      "stake": "1.2u"
+    },
+    {
+      "book": "FANATICS",
+      "odds": "-130",
+      "stake": "1u"
+    }
+  ]
+}

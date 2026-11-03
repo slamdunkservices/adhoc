@@ -1,0 +1,29 @@
+{
+  "slug": "alex-bump-goal-2026-11-01",
+  "template": "ticket",
+  "accent": "pink",
+  "photo": "photos/alex-bump.jpg",
+  "photo_preset": "auto",
+  "name": "ALEX BUMP",
+  "team": "PHILADELPHIA",
+  "jersey": "20",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL PROP",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+464",
+  "note": "vs UTA · Model: +464 · best of 2 books",
+  "books": [
+    {
+      "book": "BETRIVERS",
+      "odds": "+650",
+      "stake": "1.2u",
+      "best": true
+    },
+    {
+      "book": "FANDUEL",
+      "odds": "+600",
+      "stake": "0.9u"
+    }
+  ]
+}

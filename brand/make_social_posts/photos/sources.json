@@ -34,6 +34,20 @@
     "width": 1200,
     "height": 960
   },
+  "alex-bump": {
+    "file": "alex-bump.jpg",
+    "url": "https://assets.nhle.com/mugs/actionshots/1296x729/8483731.jpg",
+    "resolver": "nhl-cdn-action-hero",
+    "width": 1296,
+    "height": 729
+  },
+  "alex-debrincat": {
+    "file": "alex-debrincat.jpg",
+    "url": "https://assets.nhle.com/mugs/actionshots/1296x729/8479337.jpg",
+    "resolver": "nhl-cdn-action-hero",
+    "width": 1296,
+    "height": 729
+  },
   "alex-tuch": {
     "file": "alex-tuch.jpg",
     "url": "https://assets.nhle.com/mugs/actionshots/1296x729/8477949.jpg",
@@ -70,11 +84,11 @@
     "height": 894
   },
   "arttu-hyry": {
-    "file": "arttu-hyry.jpg",
-    "url": "https://assets.nhle.com/mugs/actionshots/1296x729/8484938.jpg",
-    "resolver": "nhl-cdn-action-hero",
-    "width": 1296,
-    "height": 729
+    "file": "arttu-hyry.png",
+    "url": "https://media.d3.nhle.com/image/private/t_q-best/v1792288385/prd/nmtezrncpyjtiwb1qjm9.png",
+    "resolver": "manual-url",
+    "width": 2568,
+    "height": 1444
   },
   "arttu-hyry-game": {
     "file": "arttu-hyry-game.jpg",
@@ -82,6 +96,13 @@
     "resolver": "manual-url",
     "width": 2600,
     "height": 1734
+  },
+  "austin-ekeler": {
+    "file": "austin-ekeler.jpg",
+    "url": "https://static.clubs.nfl.com/image/upload/f_jpg,q_auto,w_2400/commanders/p7vau4fvjtfoejqnriur",
+    "resolver": "manual-url",
+    "width": 2400,
+    "height": 1600
   },
   "austin-reaves": {
     "file": "austin-reaves.jpg",
@@ -138,6 +159,13 @@
     "resolver": "unknown (manifest lost 2026-09-30)",
     "width": 1200,
     "height": 1800
+  },
+  "brent-burns": {
+    "file": "brent-burns.jpg",
+    "url": "https://assets.nhle.com/mugs/actionshots/1296x729/8470613.jpg",
+    "resolver": "nhl-cdn-action-hero",
+    "width": 1296,
+    "height": 729
   },
   "brianna-turner": {
     "file": "brianna-turner.jpg",
@@ -412,6 +440,13 @@
     "width": 1200,
     "height": 800
   },
+  "emanuel-wilson": {
+    "file": "emanuel-wilson.jpg",
+    "url": "https://static.clubs.nfl.com/image/upload/f_jpg,q_auto,w_2400/seahawks/llomp37v1avgewz328nx",
+    "resolver": "manual-url",
+    "width": 2400,
+    "height": 1350
+  },
   "emily-engstler": {
     "file": "emily-engstler.png",
     "url": null,
@@ -537,6 +572,13 @@
     "resolver": "manual-url",
     "width": 1200,
     "height": 675
+  },
+  "j-k-dobbins": {
+    "file": "j-k-dobbins.jpg",
+    "url": "https://static.clubs.nfl.com/image/upload/f_jpg,q_auto,w_2400/broncos/vnp7po2kzz8uh87g9lad",
+    "resolver": "manual-url",
+    "width": 2400,
+    "height": 1601
   },
   "ja-morant": {
     "file": "ja-morant.jpg",
@@ -881,6 +923,13 @@
     "width": 992,
     "height": 1857
   },
+  "luka-doncic": {
+    "file": "luka-doncic.jpg",
+    "url": "https://wp.clutchpoints.com/wp-content/uploads/2026/10/Luka-Doncic-smiles-at-the-free-throw-line-against-the-Sacramento-Kings.jpg",
+    "resolver": "manual-url",
+    "width": 1200,
+    "height": 675
+  },
   "luke-hughes": {
     "file": "luke-hughes.jpg",
     "url": "https://assets.nhle.com/mugs/actionshots/1296x729/8482684.jpg",
@@ -964,6 +1013,13 @@
     "resolver": "manual-url",
     "width": 2400,
     "height": 1600
+  },
+  "max-christie": {
+    "file": "max-christie.jpg",
+    "url": "https://platform.mavsmoneyball.com/wp-content/uploads/sites/104/2025/11/gettyimages-2245587909.jpg?quality=90&strip=all&w=2400",
+    "resolver": "manual-url",
+    "width": 2400,
+    "height": 3600
   },
   "maya-caldwell": {
     "file": "maya-caldwell.jpg",

@@ -1,0 +1,22 @@
+{
+  "slug": "arttu-hyry-goal-2026-11-03",
+  "template": "ticket",
+  "accent": "green",
+  "photo": "photos/arttu-hyry.png",
+  "photo_preset": "auto",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL PROP",
+  "name": "ARTTU HYRY",
+  "team": "DALLAS",
+  "jersey": "25",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+464",
+  "note": "@ WSH · Model: +464 · best of 5 books",
+  "books": [
+    {"book": "FANDUEL", "odds": "+750", "stake": "1.6u", "best": true},
+    {"book": "DRAFTKINGS", "odds": "+700", "stake": "1.4u"},
+    {"book": "FANATICS", "odds": "+700", "stake": "1.4u"},
+    {"book": "THESCORE BET", "odds": "+650", "stake": "1.2u"}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "emanuel-wilson-td-2026-11-01",
+  "template": "split",
+  "accent": "green",
+  "photo": "photos/emanuel-wilson.jpg",
+  "photo_preset": "auto",
+  "name": "EMANUEL WILSON",
+  "team": "SEATTLE",
+  "jersey": "23",
+  "league": "NFL",
+  "tag_sub": "ANYTIME TD PROP",
+  "chip": "ATD",
+  "pick_text": "TOUCHDOWN",
+  "proj": "+172",
+  "note": "vs CHI · Model: +172 · best of 8 books",
+  "books": [
+    {
+      "book": "BETMGM",
+      "odds": "+375",
+      "stake": "2u",
+      "best": true
+    },
+    {
+      "book": "FANATICS",
+      "odds": "+370",
+      "stake": "2u"
+    },
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+360",
+      "stake": "1.9u"
+    },
+    {
+      "book": "THESCORE BET",
+      "odds": "+350",
+      "stake": "1.9u"
+    }
+  ],
+  "photo_size": "cover",
+  "photo_pos": "66% 50%"
+}

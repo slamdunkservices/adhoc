@@ -65,6 +65,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 JOBS = os.environ.get("JOBS_ROOT", os.path.abspath(os.path.join(REPO, "..", "jobs")))
 ALERT_LIB = os.path.join(JOBS, "odds", "src", "py")
+SHARED_LIB = os.path.join(JOBS, "shared")  # jobs_common lives here
 
 ET = timezone(timedelta(hours=-4))  # matches the alert scripts' day boundary
 
@@ -243,8 +244,9 @@ def data_root(league):
 
 def load_alert_helpers():
     """Pure formatting/sizing helpers from the production alert module."""
-    if ALERT_LIB not in sys.path:
-        sys.path.insert(0, ALERT_LIB)
+    for lib in (ALERT_LIB, SHARED_LIB):
+        if lib not in sys.path:
+            sys.path.insert(0, lib)
     try:
         import mlb_home_runs_alerts as a
         return a

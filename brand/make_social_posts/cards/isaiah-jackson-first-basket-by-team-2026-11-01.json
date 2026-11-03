@@ -1,0 +1,31 @@
+{
+  "slug": "isaiah-jackson-first-basket-by-team-2026-11-01",
+  "template": "split",
+  "accent": "cyan",
+  "photo": "photos/isaiah-jackson.jpg",
+  "photo_preset": "auto",
+  "name": "ISAIAH JACKSON",
+  "team": "LA",
+  "jersey": "23",
+  "league": "NBA",
+  "tag_sub": "FIRST BASKET BY TEAM PROP",
+  "chip": "TEAM",
+  "pick_text": "FIRST BASKET BY TEAM",
+  "proj": "+297",
+  "note": "@ GSW · Model: +297 points · +311 FG · best of 2 books",
+  "books": [
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+370",
+      "stake": "1u",
+      "best": true
+    },
+    {
+      "book": "FANDUEL",
+      "odds": "+340",
+      "stake": "0.9u"
+    }
+  ],
+  "photo_size": "cover",
+  "photo_pos": "30% 40%"
+}

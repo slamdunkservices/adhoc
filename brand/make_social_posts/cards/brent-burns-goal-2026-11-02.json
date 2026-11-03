@@ -1,0 +1,29 @@
+{
+  "slug": "brent-burns-goal-2026-11-02",
+  "template": "ticket",
+  "accent": "cyan",
+  "photo": "photos/brent-burns.jpg",
+  "photo_preset": "auto",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL PROP",
+  "name": "BRENT BURNS",
+  "team": "COLORADO",
+  "jersey": "84",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+882",
+  "note": "@ CHI · Model: +882 · best of 2 books",
+  "books": [
+    {
+      "book": "FANDUEL",
+      "odds": "+1400",
+      "stake": "0.9u",
+      "best": true
+    },
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+1300",
+      "stake": "0.8u"
+    }
+  ]
+}
