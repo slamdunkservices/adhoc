@@ -6,6 +6,13 @@
     "width": 2400,
     "height": 1350
   },
+  "adam-gaudette": {
+    "file": "adam-gaudette.jpg",
+    "url": "https://assets.nhle.com/mugs/actionshots/1296x729/8478874.jpg",
+    "resolver": "nhl-cdn-action-hero",
+    "width": 1296,
+    "height": 729
+  },
   "aj-barner": {
     "file": "aj-barner.jpg",
     "url": "https://fox59.com/wp-content/uploads/sites/21/2026/02/AP26040094719772-e1770636631420.jpg?w=2400",
@@ -1028,6 +1035,13 @@
     "width": 2388,
     "height": 1592
   },
+  "meleek-thomas": {
+    "file": "meleek-thomas.jpg",
+    "url": "https://cdn.nba.com/manage/2026/07/GettyImages_meleekthomas_summer.jpg",
+    "resolver": "manual-url",
+    "width": 1920,
+    "height": 1080
+  },
   "michael-brandsegg-nygard": {
     "file": "michael-brandsegg-nygard.jpg",
     "url": "https://assets.nhle.com/mugs/actionshots/1296x729/8484794.jpg",
@@ -1419,6 +1433,13 @@
     "resolver": "mlb-cdn-action-vertical",
     "width": 1200,
     "height": 1800
+  },
+  "trae-young": {
+    "file": "trae-young.jpg",
+    "url": "https://cdn.nba.com/manage/2026/10/young.jpg",
+    "resolver": "manual-url",
+    "width": 1920,
+    "height": 1080
   },
   "tre-tucker": {
     "file": "tre-tucker.jpg",

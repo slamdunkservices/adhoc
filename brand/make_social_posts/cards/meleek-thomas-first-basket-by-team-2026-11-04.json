@@ -1,0 +1,31 @@
+{
+  "slug": "meleek-thomas-first-basket-by-team-2026-11-04",
+  "template": "ticket",
+  "accent": "pink",
+  "photo": "photos/meleek-thomas.jpg",
+  "photo_preset": "auto",
+  "league": "NBA",
+  "tag_sub": "FIRST BASKET BY TEAM PROP",
+  "name": "MELEEK THOMAS",
+  "team": "CLEVELAND",
+  "jersey": "15",
+  "chip": "TEAM",
+  "pick_text": "FIRST BASKET BY TEAM",
+  "proj": "+459",
+  "note": "@ OKC · Model: +459 points · +449 FG · best of 2 books",
+  "books": [
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+650",
+      "stake": "1.5u",
+      "best": true
+    },
+    {
+      "book": "FANDUEL",
+      "odds": "+600",
+      "stake": "1.1u"
+    }
+  ],
+  "photo_size": "auto 150%",
+  "photo_pos": "34% 35%"
+}
