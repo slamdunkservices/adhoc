@@ -1,0 +1,31 @@
+{
+  "slug": "khaman-maluach-first-basket-by-team-2026-11-05",
+  "template": "ticket",
+  "accent": "green",
+  "photo": "photos/khaman-maluach.jpg",
+  "league": "NBA",
+  "tag_sub": "FIRST BASKET BY TEAM PROP",
+  "name": "KHAMAN MALUACH",
+  "team": "PHOENIX",
+  "jersey": "10",
+  "chip": "TEAM",
+  "pick_text": "FIRST BASKET BY TEAM",
+  "proj": "+488",
+  "note": "vs ORL \u00b7 Model: +488 points \u00b7 +489 FG \u00b7 best of 2 books",
+  "books": [
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+550",
+      "stake": "0.5u",
+      "best": true
+    },
+    {
+      "book": "FANDUEL",
+      "odds": "+550",
+      "stake": "0.5u"
+    }
+  ],
+  "photo_preset": "auto",
+  "photo_size": "auto 150%",
+  "photo_pos": "88% 62%"
+}

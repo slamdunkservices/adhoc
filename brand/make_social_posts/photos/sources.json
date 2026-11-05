@@ -139,6 +139,13 @@
     "width": 1600,
     "height": 899
   },
+  "bhayshul-tuten-colts": {
+    "file": "bhayshul-tuten-colts.jpg",
+    "url": "https://images.deadspin.com/tr:w-2400,fo-auto/30248234.jpg",
+    "resolver": "manual-url",
+    "width": 2400,
+    "height": 1601
+  },
   "bo-bichette": {
     "file": "bo-bichette.jpg",
     "url": null,
@@ -650,6 +657,13 @@
     "width": 2400,
     "height": 1600
   },
+  "jase-richardson": {
+    "file": "jase-richardson.jpg",
+    "url": "https://images2.minutemediacdn.com/image/upload/c_crop,x_0,y_351,w_2069,h_1163/c_fill,w_2069,f_auto,q_auto,g_auto/images/ImagnImages/mmsport/nba_draft/01kav9pnt2r0f4pm7e9p.jpg",
+    "resolver": "manual-url",
+    "width": 2069,
+    "height": 1163
+  },
   "javier-baez": {
     "file": "javier-baez.jpg",
     "url": "https://img.mlbstatic.com/mlb-photos/image/upload/w_1200,q_auto:good,f_jpg/v1/people/595879/action/vertical/current",
@@ -824,6 +838,13 @@
     "resolver": "unknown (manifest lost 2026-09-30)",
     "width": 1200,
     "height": 1800
+  },
+  "khaman-maluach": {
+    "file": "khaman-maluach.jpg",
+    "url": "https://images2.minutemediacdn.com/image/upload/c_crop,x_0,y_325,w_2991,h_1682/c_fill,w_2400,f_auto,q_auto,g_auto/images/ImagnImages/mmsport/nba_draft/01knskr7qfgnm8sy55aj.jpg",
+    "resolver": "manual-url",
+    "width": 2400,
+    "height": 1350
   },
   "kia-nurse": {
     "file": "kia-nurse.jpg",
@@ -1055,6 +1076,13 @@
     "resolver": "mlb-cdn-action-vertical",
     "width": 1200,
     "height": 1800
+  },
+  "michael-carcone": {
+    "file": "michael-carcone.jpg",
+    "url": "https://assets.nhle.com/mugs/actionshots/1296x729/8479619.jpg",
+    "resolver": "nhl-cdn-action-hero",
+    "width": 1296,
+    "height": 729
   },
   "michael-conforto": {
     "file": "michael-conforto.jpg",

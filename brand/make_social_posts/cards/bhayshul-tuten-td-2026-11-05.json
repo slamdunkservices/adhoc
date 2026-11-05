@@ -1,0 +1,41 @@
+{
+  "slug": "bhayshul-tuten-td-2026-11-05",
+  "template": "split",
+  "accent": "cyan",
+  "photo": "photos/bhayshul-tuten-colts.jpg",
+  "league": "NFL",
+  "tag_sub": "ANYTIME TD PROP",
+  "name": "BHAYSHUL TUTEN",
+  "team": "JACKSONVILLE",
+  "jersey": "33",
+  "chip": "ATD",
+  "pick_text": "TOUCHDOWN",
+  "proj": "-149",
+  "note": "@ BAL \u00b7 Model: -149 \u00b7 best of 8 books",
+  "books": [
+    {
+      "book": "BETRIVERS",
+      "odds": "+114",
+      "stake": "2.5u",
+      "best": true
+    },
+    {
+      "book": "THESCORE BET",
+      "odds": "+100",
+      "stake": "2u"
+    },
+    {
+      "book": "CAESARS",
+      "odds": "-104",
+      "stake": "1.8u"
+    },
+    {
+      "book": "DRAFTKINGS",
+      "odds": "-105",
+      "stake": "1.8u"
+    }
+  ],
+  "photo_preset": "auto",
+  "photo_size": "cover",
+  "photo_pos": "58% 35%"
+}
