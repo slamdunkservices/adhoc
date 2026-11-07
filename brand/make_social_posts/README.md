@@ -14,8 +14,8 @@ The number block comes in two flavours, picked by `mode` in the config or
 
 | `mode` | The number block | When |
 |---|---|---|
-| `prob` (default) | The model's probability of the event — `11.9%` in the accent, `1 IN 8` beside it — and a `MODEL PROJECTION` footer. **Nothing about books, prices, stakes or edges.** | Instagram and anything else on Meta, which reject gambling content. Set 2026-11-07 |
-| `odds` | The original pick card: model price, the book's price, the stake, `21+ · Gamble responsibly` footer | Only when asked for in words — Discord, X, places that allow it |
+| `prob` (default) | The model's probability of the event — `11.9%` in the accent, `1 IN 8` beside it — a `MODEL PROJECTION` footer, and the lockup reads `SLAM DUNK [DATA]`. **Nothing about books, prices, stakes or edges.** | Instagram and anything else on Meta, which reject gambling content. Set 2026-11-07 |
+| `odds` | The original pick card: `SLAM DUNK [BETS]` lockup, model price, the book's price, the stake, `21+ · Gamble responsibly` footer | Only when asked for in words — Discord, X, places that allow it |
 
 Both modes live in the same five templates: each frame carries an `only-prob`
 and an `only-odds` block and the `.mode-<x>` class on the card hides the other
@@ -155,6 +155,7 @@ Optional on every frame:
 | `note` | none | Optional grey explainer line under the pick. The matchup (`@ NOP`, `vs BOS · 7:30 PM ET`) — no stats; in odds mode also the model price and book count |
 | `prob_sub` | `model projection` | Prob mode: the small line under / beside the probability |
 | `footer_note` | prob: `MODEL PROJECTION · REFRESHED EVERY 30 MIN` · odds: `21+ · Gamble responsibly · 1-800-GAMBLER` | Right-hand footer text |
+| `brand_pill` | prob: `DATA` · odds: `BETS` | The word in the lockup's green pill |
 | `photo_pos` | `50% 12%` | CSS `background-position` |
 | `photo_size` | `cover` | CSS `background-size`; use e.g. `118%` to zoom in |
 | `photo_filter` | `none` | CSS `filter` for per-photo grading |
@@ -349,8 +350,8 @@ a given card:
 | `cyan` | `#00e5ff` |
 | `pink` | `#ff3ea5` |
 
-Three things never change color: the `SLAM DUNK [BETS]` lockup, the
-`slamdunk.bet` wordmark in the footer, and the card frame. Those stay neon
+Three things never change color: the `SLAM DUNK [DATA]` / `[BETS]` lockup,
+the `slamdunk.bet` wordmark in the footer, and the card frame. Those stay neon
 green so a pink card still reads as ours.
 
 ## Tuning the photo
@@ -425,10 +426,12 @@ repo's `images/brand/`; that repo is the source of truth, so change the logo
 there and re-copy rather than editing here.
 
 The cards don't embed the logo file. The header lockup is typeset — `SLAM
-DUNK` white, `BETS` reversed in a green pill — which is the square logo's
+DUNK` white, a word reversed in a green pill — which is the square logo's
 treatment, and the background arc is the logo's dashed rule bent into a curve.
-Keep the lockup text and colors as they are; the league is already in the
-header tag, so the icon row isn't repeated on the card.
+The pill reads `BETS` in odds mode and `DATA` in prob mode (`brand_pill`),
+since "bets" is itself a betting reference. Keep the colors as they are; the
+league is already in the header tag, so the icon row isn't repeated on the
+card.
 
 Every card carries `slamdunk.bet` in the footer, with `footer_note` beside it:
 `MODEL PROJECTION · REFRESHED EVERY 30 MIN` in prob mode, `21+ · Gamble

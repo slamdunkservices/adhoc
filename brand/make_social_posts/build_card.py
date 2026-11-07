@@ -37,7 +37,8 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 CARD_W, CARD_H = 1080, 1350
 
 # Colorway for the pick/value elements. The brand lockup, the footer, and the
-# card frame stay neon green on every card — those aren't up for grabs.
+# card frame stay neon green on every card — those aren't up for grabs. The
+# lockup's pill text is per mode (MODE_DEFAULTS["<mode>"]["brand_pill"]).
 ACCENTS = ("green", "cyan", "pink")
 
 # What the number block on the card says. `prob` is the default because the
@@ -52,11 +53,15 @@ DEFAULT_MODE = "prob"
 # of these; a template's own defaults sit on top of them (see TEMPLATES).
 MODE_DEFAULTS = {
     "prob": {
+        # The lockup reads SLAM DUNK [DATA] here: "BETS" is itself a betting
+        # reference, and the whole point of this mode is that there are none.
+        "brand_pill": "DATA",
         "tag_sub": "MODEL PROBABILITY",
         "footer_note": "MODEL PROJECTION · REFRESHED EVERY 30 MIN",
         "prob_sub": "model projection",
     },
     "odds": {
+        "brand_pill": "BETS",
         "tag_sub": "PLAYER PROP",
         "footer_note": "21+ · Gamble responsibly · 1-800-GAMBLER",
         "prob_sub": "",
@@ -129,7 +134,7 @@ COMMON_REQUIRED = ("slug", "photo", "name", "team", "jersey")
 COMMON_FIELDS = ("mode", "accent", "league", "tag_sub", "name", "team",
                  "jersey", "chip_html", "pick_text", "note_html",
                  "proj", "book", "odds", "stake",
-                 "prob", "one_in", "prob_sub", "footer_note")
+                 "prob", "one_in", "prob_sub", "footer_note", "brand_pill")
 
 # Every frame renders the same number block — the probability in prob mode, the
 # expected price (`proj`) against the available price (`odds`) in odds mode.

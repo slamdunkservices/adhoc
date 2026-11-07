@@ -51,8 +51,9 @@ Brand voice, platform register, and truth rules live in
 `brand/social_style_guide.md`. Sections 2 (voice), 4.1–4.2 (X and IG), and 6
 (truth rules) are the ones that bind here. §1 "Brand look" has the colors and
 the logo; the files themselves are in `brand/brand_images/` (a copy of the
-site repo's). The card templates typeset the `SLAM DUNK [BETS]` lockup — don't
-paste a logo PNG onto a card, and don't change the lockup's text or colors.
+site repo's). The card templates typeset the lockup — `SLAM DUNK [DATA]` in
+prob mode, `SLAM DUNK [BETS]` in odds mode — don't paste a logo PNG onto a
+card, and don't change the lockup's colors.
 
 ---
 
@@ -81,8 +82,10 @@ appear anywhere in the card, caption, hashtag comment or tweet:
 
 The brand hashtag `#SlamDunkBets` contains the word too, so the default
 hashtag comment leaves it out; add it back only if asked. The lockup on the
-card (`SLAM DUNK [BETS]`) is the brand name and stays — the user owns that
-decision, not this skill.
+card follows the mode: `SLAM DUNK [DATA]` in prob mode, `SLAM DUNK [BETS]` in
+odds mode (`brand_pill` in the config overrides the word; the colors never
+change). The `slamdunk.bet` wordmark in the footer is the site's domain and
+stays in both modes.
 
 Run the linter over the copy file and the configs before handing anything
 over; it fails on the hard list and warns on the soft one:
