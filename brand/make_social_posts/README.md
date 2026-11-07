@@ -1,12 +1,29 @@
 # Slam Dunk Bets — pick card generator
 
 Renders branded **1080×1350** (Instagram 4:5 portrait) pick cards from a JSON
-config. Every card takes the same three things — a source photo, the price our
-model expects, and the price actually on the board — and stages them
-differently.
+config. Every card takes a source photo, the player, the market and a number
+block, and stages them differently.
 
 Cards are HTML/CSS screenshotted by headless Chrome, so tweaking the design
 means editing CSS, not fighting an image editor.
+
+## Modes
+
+The number block comes in two flavours, picked by `mode` in the config or
+`--prob` / `--odds` on the command line (the flag wins):
+
+| `mode` | The number block | When |
+|---|---|---|
+| `prob` (default) | The model's probability of the event — `11.9%` in the accent, `1 IN 8` beside it — and a `MODEL PROJECTION` footer. **Nothing about books, prices, stakes or edges.** | Instagram and anything else on Meta, which reject gambling content. Set 2026-11-07 |
+| `odds` | The original pick card: model price, the book's price, the stake, `21+ · Gamble responsibly` footer | Only when asked for in words — Discord, X, places that allow it |
+
+Both modes live in the same five templates: each frame carries an `only-prob`
+and an `only-odds` block and the `.mode-<x>` class on the card hides the other
+one. In prob mode the probability is derived from `proj` (the model's American
+price) unless the config gives `prob` directly, and the builder prints what it
+rendered — `16.0%, or about 1 in 6` — so the caption can quote the same
+figure. A config with no `mode` renders as prob, which means re-rendering one
+of the older configs without `--odds` gives you its probability version.
 
 ## Frames
 
@@ -19,14 +36,15 @@ doesn't read as one template on repeat.
 | `base` (default) | Landscape photo band, name over it, three tiles across the bottom | The house look. Action shots with room on either side |
 | `fullbleed` | Photo edge to edge; name and pick stacked bottom left; one horizontal price bar | Tall or full-body shots that a landscape band would waste |
 | `split` | Type column on the left, photo column on the right cut on a diagonal; prices stacked, not tiled | Portrait crops, and when you want the copy to lead |
-| `ticket` | Circular photo medallion over a bet-slip receipt with a torn perforation | Junk backgrounds — the circle throws the background away |
-| `poster` | Photo *contained* in a 530×930 portrait panel, name over its lower edge, model price left and available price right | Tall full-body shots the other frames would crop the head off — the panel matches the photo's own aspect instead of forcing 4:5 |
+| `ticket` | Circular photo medallion over a stub with a torn perforation | Junk backgrounds — the circle throws the background away |
+| `poster` | Photo *contained* in a 530×930 portrait panel, name over its lower edge, the two numbers flanking it left and right | Tall full-body shots the other frames would crop the head off — the panel matches the photo's own aspect instead of forcing 4:5 |
 
 A sixth frame, `recap`, isn't a pick card at all — see [Recap cards](#recap-cards).
 
 ### Retired: `bigprice`
 
-`card_bigprice.html` still builds, but **don't post cards with it.** It stages
+`card_bigprice.html` still builds (odds mode only — it never got a probability
+block), but **don't post cards with it.** It stages
 the available price at 300px over a photo graded to `grayscale(.55)
 brightness(.52)`, which turns the player into atmosphere and throws away the
 action shot the rest of this workflow exists to crop well. Fighting the grading
@@ -38,6 +56,7 @@ story, use a frame that keeps the player legible and let the copy carry it.
 
 ```bash
 python3 build_card.py cards/yordan-alvarez-2026-07-25.json
+python3 build_card.py cards/yordan-alvarez-2026-07-25.json --odds   # the book-price card
 ```
 
 Batch, and reveal the first result in Finder:
@@ -96,10 +115,26 @@ Required on every frame:
 | `name` | `YORDAN ALVAREZ` | Uppercase. ~16 chars before it crowds `base`; the other frames wrap |
 | `team` | `HOUSTON` | City, not nickname |
 | `jersey` | `44` | Used in the meta line *and* the big background watermark |
+
+Required in **prob mode** (one of the two):
+
+| Field | Example | Notes |
+|---|---|---|
+| `proj` | `+737` | The model's American price for the event; the builder converts it to `11.9%` / `1 IN 8` |
+| `prob` | `"11.9%"` (or `0.119`) | The probability directly, when you have it as one |
+
+Required in **odds mode**:
+
+| Field | Example | Notes |
+|---|---|---|
 | `proj` | `+237` | Our model's fair odds — the **expected** price |
 | `book` | `KALSHI` | Book/exchange name, uppercase |
 | `odds` | `+257` | The **available** price we're taking |
 | `stake` | `0.8u` | |
+
+A prob-mode config should leave `book` / `books` / `odds` / `stake` out
+entirely rather than carry them unused — the pick-post skill's `lint_copy.py`
+warns when they're there.
 
 Also required on `fullbleed`, `split`, `ticket` and `poster`:
 
@@ -112,11 +147,14 @@ Optional on every frame:
 | Field | Default | Notes |
 |---|---|---|
 | `template` | `base` | One of the six above |
+| `mode` | `prob` | `prob` or `odds` — see [Modes](#modes) |
 | `accent` | `green` (`cyan` on `fullbleed`, `pink` on `split`) | `green`, `cyan` or `pink` — see below |
 | `league` | `MLB` | Cyan pill, top right. `NBA`, `WNBA`, whatever |
-| `tag_sub` | `PLAYER PROP` (`HOME RUN PROP` on `base`) | Under the league pill |
+| `tag_sub` | prob: `MODEL PROBABILITY` (`HOME RUN PROBABILITY` on `base`) · odds: `PLAYER PROP` (`HOME RUN PROP` on `base`) | Under the league pill. In prob mode name the market without the word `PROP`: `FIRST BASKET`, `ANYTIME TD` |
 | `chip` | none (`1+` on `base`) | Filled accent chip next to the pick text. Leave it out and nothing renders — no empty box |
-| `note` | none | Optional grey explainer line under the pick. Matchup, model price and book count only — no stats |
+| `note` | none | Optional grey explainer line under the pick. The matchup (`@ NOP`, `vs BOS · 7:30 PM ET`) — no stats; in odds mode also the model price and book count |
+| `prob_sub` | `model projection` | Prob mode: the small line under / beside the probability |
+| `footer_note` | prob: `MODEL PROJECTION · REFRESHED EVERY 30 MIN` · odds: `21+ · Gamble responsibly · 1-800-GAMBLER` | Right-hand footer text |
 | `photo_pos` | `50% 12%` | CSS `background-position` |
 | `photo_size` | `cover` | CSS `background-size`; use e.g. `118%` to zoom in |
 | `photo_filter` | `none` | CSS `filter` for per-photo grading |
@@ -151,14 +189,17 @@ photo, so the template choice and the preset agree by construction.
 
 | Field | Default | Notes |
 |---|---|---|
-| `pick_sub` | `book line beats our model = value` | Grey explainer line. **`base` has no `note` slot — this IS its note line**, so put the matchup/model/books copy here; a `note` set on a `base` card renders nowhere |
-| `stake_sub` | `units` | Small text under the stake |
+| `pick_sub` | prob: empty · odds: `book line beats our model = value` | Grey explainer line. **`base` has no `note` slot — this IS its note line**, so put the matchup (and in odds mode the model/books copy) here; a `note` set on a `base` card renders nowhere |
+| `stake_sub` | `units` | Small text under the stake (odds mode) |
 
 ### Market copy
 
 No frame knows what market it's rendering — `tag_sub`, `chip` and `pick_text`
 carry that, and they only read as a set if we write them the same
-way every time. The MLB player props:
+way every time. The tables give the odds-mode `tag_sub`; **in prob mode drop
+the trailing word `PROP`** (`HOME RUN`, `FIRST BASKET BY TEAM`, `ANYTIME TD`,
+`ANYTIME GOAL`) — a prop is a bet, and the card isn't about one. `chip` and
+`pick_text` are the same in both modes. The MLB player props:
 
 | Market | `tag_sub` | `chip` | `pick_text` |
 |---|---|---|---|
@@ -238,8 +279,14 @@ The exact-method markets are the reason `chip` exists as a separate field —
 the method belongs in the chip, not welded into `pick_text`, so the headline
 stays the same size card to card while the method reads as the qualifier it is.
 
-The `note` line carries the model price — **the model the market actually
-settles on**, which is not the same one every time:
+In prob mode the number on the card is one probability, derived from the
+`proj` you pass, so pass the one for *this* market (the paragraphs below say
+which) — and for the basketball first-basket markets pass the **FG** price,
+since a basket is a made field goal and the points-vs-FG distinction is a
+sportsbook settlement rule. The `note` then carries the matchup only.
+
+In odds mode the `note` line carries the model price — **the model the market
+actually settles on**, which is not the same one every time:
 
 - **Points-settled** markets (plain first basket, first basket by team) can be
   won on a free throw, so they carry both: `Model: +961 points · +888 FG`,
@@ -271,7 +318,7 @@ matches it.
 Add `· DK is the only board posting it` (or `· best of 8 books`) when the book
 count is itself part of the story.
 
-### Shopping multiple books
+### Shopping multiple books (odds mode)
 
 Every frame renders one book. If the pick was shopped, hand the config a
 `books` list instead of `book`/`odds`/`stake` and the builder collapses it to
@@ -383,8 +430,9 @@ treatment, and the background arc is the logo's dashed rule bent into a curve.
 Keep the lockup text and colors as they are; the league is already in the
 header tag, so the icon row isn't repeated on the card.
 
-Every card carries `slamdunk.bet` and `21+ · Gamble responsibly ·
-1-800-GAMBLER` in the footer — keep it there.
+Every card carries `slamdunk.bet` in the footer, with `footer_note` beside it:
+`MODEL PROJECTION · REFRESHED EVERY 30 MIN` in prob mode, `21+ · Gamble
+responsibly · 1-800-GAMBLER` in odds mode — keep both as they are.
 
 ## Files
 
@@ -394,7 +442,7 @@ Every card carries `slamdunk.bet` and `21+ · Gamble responsibly ·
 | `card_base.html` | Default frame — `{{PLACEHOLDER}}` fields, plus `__FONTS__` / `__IMG__` injection points |
 | `card_fullbleed.html` | Edge-to-edge photo, one price bar |
 | `card_split.html` | Diagonal split, type left / photo right |
-| `card_ticket.html` | Circular medallion over a bet-slip receipt |
+| `card_ticket.html` | Circular medallion over a perforated stub |
 | `card_bigprice.html` | Price-as-hero over a graded backdrop — **retired**, see Frames |
 | `card_poster.html` | Contained portrait panel, prices flanking it left and right |
 | `card_recap.html` | Results recap — no photo; hero net units, tiles, breakdown rows |
@@ -411,9 +459,10 @@ a template asking for 400 or 900 gets a synthesized weight that renders soft.
 ### Adding a frame
 
 Write `card_<name>.html` next to the others, copying the `:root` palette, the
-`.accent-*` blocks, the `.frame` and the footer from an existing one. Register
-it in `TEMPLATES` in `build_card.py` with `file` / `required` / `defaults` /
-`fields`. Tokens are `{{UPPERCASE}}` versions of the lowercase keys in
+`.accent-*` blocks, the `.mode-*` rule, the `.frame` and the footer from an
+existing one, and give it both number blocks (`only-prob` / `only-odds`).
+Register it in `TEMPLATES` in `build_card.py` with `file` / `required` /
+`defaults` / `fields` (`defaults` may nest per-mode values under `by_mode`). Tokens are `{{UPPERCASE}}` versions of the lowercase keys in
 `fields` — `COMMON_FIELDS` covers the shared set, and any `{{TOKEN}}` the
 builder doesn't substitute trips the drift guard at render time.
 

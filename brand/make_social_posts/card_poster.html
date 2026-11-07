@@ -155,9 +155,14 @@ html,body { background:#000; }
 .footer{ display:flex; align-items:center; justify-content:space-between; padding:22px 44px 26px; }
 .site{ font-weight:800; font-size:28px; letter-spacing:.03em; color:var(--green); text-shadow:0 0 16px rgba(57,255,20,.4); }
 .disc{ font-family:system-ui,sans-serif; font-size:15px; letter-spacing:.02em; color:#6b7075; }
+
+/* mode = what the number block says. prob (default) shows the model's
+   probability of the event and nothing about books, prices or stakes — Meta
+   treats those as gambling content. odds is the original pick card. */
+.mode-prob .only-odds, .mode-odds .only-prob{ display:none !important; }
 </style>
 
-<div class="card accent-{{ACCENT}}">
+<div class="card accent-{{ACCENT}} mode-{{MODE}}">
   <div class="bg"></div>
   <div class="bg-wash"></div>
   <div class="jersey-no">{{JERSEY}}</div>
@@ -176,9 +181,13 @@ html,body { background:#000; }
 
     <div class="stage">
       <div class="side side-l">
-        <div>
+        <div class="only-odds">
           <div class="side-k">MODEL PROJ</div>
           <div class="side-v">{{PROJ}}</div>
+        </div>
+        <div class="only-prob">
+          <div class="side-k">OR ABOUT</div>
+          <div class="side-v">{{ONE_IN}}</div>
         </div>
       </div>
 
@@ -192,13 +201,18 @@ html,body { background:#000; }
       </div>
 
       <div class="side side-r">
-        <div>
+        <div class="only-odds">
           <span class="side-book">{{BOOK}}</span>
           <div class="side-k">AVAILABLE</div>
           <div class="side-v">{{ODDS}}</div>
           <div class="side-rule"></div>
           <div class="side-stake-k">STAKE</div>
           <div class="side-stake-v">{{STAKE}}</div>
+        </div>
+        <div class="only-prob">
+          <span class="side-book">OUR MODEL</span>
+          <div class="side-k">PROBABILITY</div>
+          <div class="side-v">{{PROB}}</div>
         </div>
       </div>
     </div>
@@ -213,7 +227,7 @@ html,body { background:#000; }
 
     <div class="footer">
       <span class="site">slamdunk.bet</span>
-      <span class="disc">21+ · Gamble responsibly · 1-800-GAMBLER</span>
+      <span class="disc">{{FOOTER_NOTE}}</span>
     </div>
   </div>
 

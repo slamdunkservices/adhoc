@@ -120,6 +120,7 @@ html,body { background:#000; }
 .arrow{ font-weight:800; font-size:30px; color:var(--accent); opacity:.7; margin-top:14px; }
 .stake{ margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; }
 .stake-k{ font-weight:700; font-size:17px; letter-spacing:.20em; color:var(--muted); }
+.mode-prob .stake-k{ text-transform:uppercase; }
 .stake-v{
   margin-top:6px; font-weight:800; font-size:34px; line-height:1; color:#c2c7cc;
   border:1.5px solid #2c2c2c; border-radius:999px; padding:7px 20px 4px;
@@ -129,9 +130,14 @@ html,body { background:#000; }
 .footer{ display:flex; align-items:center; justify-content:space-between; padding:22px 44px 30px; }
 .site{ font-weight:800; font-size:28px; letter-spacing:.03em; color:var(--green); text-shadow:0 0 16px rgba(57,255,20,.4); }
 .disc{ font-family:system-ui,sans-serif; font-size:15px; letter-spacing:.02em; color:#6b7075; }
+
+/* mode = what the number block says. prob (default) shows the model's
+   probability of the event and nothing about books, prices or stakes — Meta
+   treats those as gambling content. odds is the original pick card. */
+.mode-prob .only-odds, .mode-odds .only-prob{ display:none !important; }
 </style>
 
-<div class="card accent-{{ACCENT}}">
+<div class="card accent-{{ACCENT}} mode-{{MODE}}">
   <div class="photo"></div>
   <div class="vignette"></div>
   <div class="scrim-top"></div>
@@ -158,7 +164,7 @@ html,body { background:#000; }
         <span class="pick-text">{{PICK_TEXT}}</span>
       </div>
       {{NOTE_HTML}}
-      <div class="pricebar">
+      <div class="pricebar only-odds">
         <div class="leg">
           <span class="leg-k">MODEL</span>
           <span class="leg-v">{{PROJ}}</span>
@@ -173,11 +179,25 @@ html,body { background:#000; }
           <span class="stake-v">{{STAKE}}</span>
         </div>
       </div>
+      <div class="pricebar only-prob">
+        <div class="leg best">
+          <span class="leg-k">PROBABILITY</span>
+          <span class="leg-v">{{PROB}}</span>
+        </div>
+        <span class="arrow">≈</span>
+        <div class="leg">
+          <span class="leg-k">OR ABOUT</span>
+          <span class="leg-v">{{ONE_IN}}</span>
+        </div>
+        <div class="stake">
+          <span class="stake-k">{{PROB_SUB}}</span>
+        </div>
+      </div>
     </div>
 
     <div class="footer">
       <span class="site">slamdunk.bet</span>
-      <span class="disc">21+ · Gamble responsibly · 1-800-GAMBLER</span>
+      <span class="disc">{{FOOTER_NOTE}}</span>
     </div>
   </div>
 

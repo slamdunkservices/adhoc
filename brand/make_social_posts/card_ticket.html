@@ -141,9 +141,15 @@ html,body { background:#000; }
 .footer{ display:flex; align-items:center; justify-content:space-between; padding:24px 44px 30px; }
 .site{ font-weight:800; font-size:28px; letter-spacing:.03em; color:var(--green); text-shadow:0 0 16px rgba(57,255,20,.4); }
 .disc{ font-family:system-ui,sans-serif; font-size:15px; letter-spacing:.02em; color:#6b7075; }
+
+/* mode = what the number block says. prob (default) shows the model's
+   probability of the event and nothing about books, prices or stakes — Meta
+   treats those as gambling content. odds is the original pick card. */
+.mode-prob .only-odds, .mode-odds .only-prob{ display:none !important; }
+.mode-prob .slip .row{ padding:30px 0 28px; }
 </style>
 
-<div class="card accent-{{ACCENT}}">
+<div class="card accent-{{ACCENT}} mode-{{MODE}}">
   <svg class="bg-arc" viewBox="0 0 1080 1350" preserveAspectRatio="none">
     <path d="M -40 900 Q 540 -60 1120 900" fill="none" stroke-width="3" stroke-dasharray="14 12" opacity="0.5"/>
   </svg>
@@ -177,7 +183,7 @@ html,body { background:#000; }
       {{NOTE_HTML}}
     </div>
 
-    <div class="slip">
+    <div class="slip only-odds">
       <div class="row">
         <span class="k">FAIR ODDS</span>
         <span class="v">{{PROJ}}</span>
@@ -192,10 +198,21 @@ html,body { background:#000; }
         <span class="v">{{STAKE}}</span>
       </div>
     </div>
+    <div class="slip only-prob">
+      <div class="row price">
+        <span class="k">PROBABILITY</span>
+        <span class="v">{{PROB}}</span>
+      </div>
+      <div class="perf"></div>
+      <div class="row">
+        <span class="k">OR ABOUT</span>
+        <span class="v">{{ONE_IN}}</span>
+      </div>
+    </div>
 
     <div class="footer">
       <span class="site">slamdunk.bet</span>
-      <span class="disc">21+ · Gamble responsibly · 1-800-GAMBLER</span>
+      <span class="disc">{{FOOTER_NOTE}}</span>
     </div>
   </div>
 

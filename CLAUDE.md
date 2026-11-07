@@ -10,7 +10,7 @@ Three subprojects, each with its own README:
 |---|---|
 | `odds_analysis/` | Turns the odds scraper's CSV archive into a parquet lake, then answers questions about it: line moves, best price, prop trends, book holds |
 | `brand/brand_images/` | The logo (five-sport lineup, Oct 2026), favicon, square mark, OG card, profile avatar and X header — a verbatim copy of the site repo's `images/brand/`. Read-only here; see its README to re-sync |
-| `brand/make_social_posts/` | `build_card.py` renders a JSON config into a 1080×1350 PNG post card via one of the `card_*.html` templates |
+| `brand/make_social_posts/` | `build_card.py` renders a JSON config into a 1080×1350 PNG post card via one of the `card_*.html` templates — probability card by default, book-price card with `--odds` |
 | `brand/eddm_mailer/` | `build_mailer.py` renders `mailer.json` into a print-ready two-sided 9×6.25 EDDM postcard PDF (USPS indicia + simplified address built in) plus 300-dpi proofs |
 | `brand/chatgpt_ad/` | `build_ad.py` renders `ad.json` into the square image, favicon and copy sheet for a ChatGPT chat-card ad |
 | `brand/whop_banner/` | `build_banner.py` renders `banner.json` into the 1200×630 PNG banner for the Whop storefront — the EDDM mailer's front, re-proportioned |
@@ -20,7 +20,7 @@ Three subprojects, each with its own README:
 
 | Skill | What it does |
 |---|---|
-| `pick-post` | Turns a pick alert (MLB, WNBA, NBA, NFL, NHL) into a finished post — card PNG, Instagram caption, hashtag comment, tweet. Wraps `brand/make_social_posts/` plus the copy rules that live nowhere else |
+| `pick-post` | Turns a pick alert (MLB, WNBA, NBA, NFL, NHL) into a finished post — card PNG, Instagram caption, hashtag comment, tweet. Default is the probability post (the model's chance of the event plus stats; no books, odds, stakes or edges — Meta rejects gambling content); the book-price version is odds mode, on request. Wraps `brand/make_social_posts/` plus the copy rules that live nowhere else |
 | `recap-post` | Turns graded alert results into a summary post — overall, by sport, by market, or by player, for any window. Reads the jobs repo's settled ledgers under each `*_DATA_ROOT`; renders the `recap` card frame |
 
 Project-scoped, in `.claude/skills/`. They travel with the repo; nothing here

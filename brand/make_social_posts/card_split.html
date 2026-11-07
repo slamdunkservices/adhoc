@@ -119,6 +119,7 @@ html,body { background:#000; }
 }
 .price.best .p-k{ color:var(--accent); }
 .price.best .p-v{ color:var(--accent); text-shadow:0 0 26px rgba(var(--accent-rgb),.45); font-size:78px; }
+.mode-prob .stake-line{ text-transform:uppercase; letter-spacing:.18em; font-size:16px; color:var(--muted); }
 .stake-line{
   margin-top:24px; margin-left:24px; display:inline-block;
   font-weight:700; font-size:22px; letter-spacing:.10em; color:#c2c7cc;
@@ -137,9 +138,14 @@ html,body { background:#000; }
 .signoff-sub{ display:flex; align-items:baseline; justify-content:space-between; margin-top:14px; }
 .site{ font-weight:800; font-size:23px; letter-spacing:.03em; color:var(--green); text-shadow:0 0 16px rgba(57,255,20,.4); }
 .disc{ font-family:system-ui,sans-serif; font-size:13px; letter-spacing:.01em; color:#6b7075; }
+
+/* mode = what the number block says. prob (default) shows the model's
+   probability of the event and nothing about books, prices or stakes — Meta
+   treats those as gambling content. odds is the original pick card. */
+.mode-prob .only-odds, .mode-odds .only-prob{ display:none !important; }
 </style>
 
-<div class="card accent-{{ACCENT}}">
+<div class="card accent-{{ACCENT}} mode-{{MODE}}">
   <div class="shot">
     <div class="edge"></div>
     <div class="photo"></div>
@@ -163,7 +169,7 @@ html,body { background:#000; }
       </div>
       {{NOTE_HTML}}
 
-      <div class="prices">
+      <div class="prices only-odds">
         <div class="price">
           <span class="p-k">EXPECTED</span>
           <span class="p-v">{{PROJ}}</span>
@@ -174,6 +180,17 @@ html,body { background:#000; }
         </div>
         <span class="stake-line">STAKE {{STAKE}}</span>
       </div>
+      <div class="prices only-prob">
+        <div class="price best">
+          <span class="p-k">PROBABILITY</span>
+          <span class="p-v">{{PROB}}</span>
+        </div>
+        <div class="price">
+          <span class="p-k">OR ABOUT</span>
+          <span class="p-v">{{ONE_IN}}</span>
+        </div>
+        <span class="stake-line">{{PROB_SUB}}</span>
+      </div>
     </div>
 
     <div class="signoff">
@@ -183,7 +200,7 @@ html,body { background:#000; }
       </div>
       <div class="signoff-sub">
         <span class="site">slamdunk.bet</span>
-        <span class="disc">21+ · Gamble responsibly · 1-800-GAMBLER</span>
+        <span class="disc">{{FOOTER_NOTE}}</span>
       </div>
     </div>
   </div>

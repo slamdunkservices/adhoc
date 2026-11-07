@@ -138,6 +138,7 @@ html,body { background:#000; }
 .tile.play .t-label{ color:var(--accent); }
 .tile.play .t-val{ color:var(--accent); text-shadow:0 0 22px rgba(var(--accent-rgb),.45); }
 .tile.play .t-sub{ color:var(--accent-soft); }
+.mode-prob .tile .t-val{ font-size:84px; }
 .ribbon{
   position:absolute; top:-13px; left:50%; transform:translateX(-50%);
   font-weight:800; font-size:15px; letter-spacing:.20em; color:var(--accent-ink);
@@ -149,9 +150,14 @@ html,body { background:#000; }
 .footer{ display:flex; align-items:center; justify-content:space-between; padding:20px 44px 30px; }
 .site{ font-weight:800; font-size:28px; letter-spacing:.03em; color:var(--green); text-shadow:0 0 16px rgba(57,255,20,.4); }
 .disc{ font-family:system-ui,sans-serif; font-size:15px; letter-spacing:.02em; color:#6b7075; }
+
+/* mode = what the number block says. prob (default) shows the model's
+   probability of the event and nothing about books, prices or stakes — Meta
+   treats those as gambling content. odds is the original pick card. */
+.mode-prob .only-odds, .mode-odds .only-prob{ display:none !important; }
 </style>
 
-<div class="card accent-{{ACCENT}}">
+<div class="card accent-{{ACCENT}} mode-{{MODE}}">
   <svg class="bg-arc" viewBox="0 0 1080 1350" preserveAspectRatio="none">
     <path d="M -40 1180 Q 560 120 1160 640" fill="none" stroke-width="3" stroke-dasharray="14 12" opacity="0.55"/>
   </svg>
@@ -188,27 +194,37 @@ html,body { background:#000; }
     </div>
 
     <div class="stats">
-      <div class="tile">
+      <div class="tile only-odds">
         <div class="t-label">MODEL PROJ</div>
         <div class="t-val">{{PROJ}}</div>
         <div class="t-sub">fair odds</div>
       </div>
-      <div class="tile play">
+      <div class="tile play only-odds">
         <div class="ribbon">▲ VALUE</div>
         <div class="t-label">{{BOOK}}</div>
         <div class="t-val">{{ODDS}}</div>
         <div class="t-sub">the play</div>
       </div>
-      <div class="tile">
+      <div class="tile only-odds">
         <div class="t-label">STAKE</div>
         <div class="t-val">{{STAKE}}</div>
         <div class="t-sub">{{STAKE_SUB}}</div>
+      </div>
+      <div class="tile play only-prob">
+        <div class="t-label">PROBABILITY</div>
+        <div class="t-val">{{PROB}}</div>
+        <div class="t-sub">{{PROB_SUB}}</div>
+      </div>
+      <div class="tile only-prob">
+        <div class="t-label">OR ABOUT</div>
+        <div class="t-val">{{ONE_IN}}</div>
+        <div class="t-sub">chance</div>
       </div>
     </div>
 
     <div class="footer">
       <span class="site">slamdunk.bet</span>
-      <span class="disc">21+ · Gamble responsibly · 1-800-GAMBLER</span>
+      <span class="disc">{{FOOTER_NOTE}}</span>
     </div>
   </div>
 

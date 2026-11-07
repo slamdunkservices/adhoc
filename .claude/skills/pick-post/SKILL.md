@@ -1,6 +1,6 @@
 ---
 name: pick-post
-description: Turn a Slam Dunk Bets pick alert into a finished social post — the branded 1080×1350 card PNG plus Instagram caption, hashtag comment, and tweet. Use whenever the user pastes an alert line like `Jhostynxon Garcia 1+ (proj +873): +1200 br (0.7u)` or asks for a social card, pick card, branded Instagram post, caption, tweet, or hashtag comment for a home run, stolen base, total bases, RBI, run scored, WNBA first basket / first-basket-exact / first-three, NBA first basket, first basket by team, first three or first assist, NFL anytime touchdown (1+ / 2+), NFL first touchdown scorer, NFL first touchdown by team, or NHL anytime goalscorer play.
+description: Turn a Slam Dunk Bets pick alert into a finished social post — the branded 1080×1350 card PNG plus Instagram caption, hashtag comment, and tweet. By default the post is about the model's probability of the event (first basket, goal, touchdown, home run…) and the stats behind it, with no books, odds, stakes or edges anywhere — Instagram/Meta reject gambling content; the book-price version is odds mode, on request. Use whenever the user pastes an alert line like `Jhostynxon Garcia 1+ (proj +873): +1200 br (0.7u)` or asks for a social card, pick card, branded Instagram post, caption, tweet, or hashtag comment for a home run, stolen base, total bases, RBI, run scored, WNBA first basket / first-basket-exact / first-three, NBA first basket, first basket by team, first three or first assist, NFL anytime touchdown (1+ / 2+), NFL first touchdown scorer, NFL first touchdown by team, or NHL anytime goalscorer play.
 ---
 
 # Pick post
@@ -10,6 +10,23 @@ The repeated job in this repo: a pick alert goes in, a postable bundle comes out
 **Default deliverables** — card + Instagram caption + hashtag comment. Add a
 tweet only when the request names one ("and a tweet", "twitter post"). Produce
 what was asked; don't pad the set.
+
+**Default mode: probability, not betting.** Instagram and Meta reject
+gambling content, so by default nothing in the bundle — card, caption, hashtag
+comment, tweet — refers to betting. No sportsbooks, no prices or odds, no
+stakes or units, no edges, no "value", no "play" or "pick", no book hashtags,
+no responsible-gambling line. The post is about the **probability our model
+gives a player of doing the thing** — scoring the first basket, a goal, a
+touchdown or the first touchdown, hitting a home run, driving in a run — and
+the statistics behind that number. The edge is how a play gets *selected*
+(`find_plays.py` still reads the edge tables); it never appears in anything
+that gets posted. Hard rule 0 has the vocabulary list and the linter.
+
+The original betting bundle still exists as **odds mode**. Build it only when
+the request asks for it in words — "odds card", "the betting version", "with
+the book price" — by passing `--odds` to `build_card.py` or setting
+`"mode": "odds"` in the config. Rules below marked *(odds mode)* apply only
+then; everything else applies to both.
 
 Paths below are relative to the repo root.
 
@@ -44,35 +61,93 @@ paste a logo PNG onto a card, and don't change the lockup's text or colors.
 These are all things that were corrected after the fact. Get them right the
 first time.
 
-**1. The caption is about the player, not the bet.** This has been corrected
-more than any other single thing — *"make the caption more about season
-performance"*, *"not as much detail about the relative edge size"*, *"focus on
-player performance information not bet information"*. Recent requests now say
-it up front: *"use current season stats as focus, not the betting odds/difference."*
+**0. The default bundle carries no gambling vocabulary.** Set 2026-11-07,
+after Meta pushed back on betting content: *"the content and images should
+focus specifically on the probability of players to do things … and be
+centered around the statistics and probabilities, not edges vs sportsbooks.
+there shouldn't be any mention of edges at all."* In prob mode, none of these
+appear anywhere in the card, caption, hashtag comment or tweet:
 
-Lead with a real season number. Build the whole caption out of performance —
-form, splits, role, matchup. The model-vs-book gap is **not** the story and
-usually shouldn't be mentioned at all.
+- bet / bets / betting / wager / gamble, and `#…Bets` / `#SportsBetting` /
+  `#GamblingTwitter` / `#BettingPicks` / `#PropBets` / `#FreePicks` / `#…Picks`
+- odds, a price in American format (`+737`, `-110`), "line", "price"
+- any sportsbook or exchange by name or hashtag (DraftKings, FanDuel, BetMGM,
+  Caesars, bet365, Fanatics, BetRivers, Hard Rock, Kalshi, Novig, Polymarket…)
+- stake, units, `1.3u`, Kelly, bankroll, ROI
+- edge, +EV, value, fair value, mispriced, "the books"
+- prop / props (`#PlayerProps`, `#NBAProps`) — a prop is a bet
+- play / pick / tail / cash / ticket / lock / parlay / "Good luck"
+- `21+`, "Gamble responsibly", 1-800-GAMBLER
 
-**The caption carries no price and no closing tag block.** It used to end on
-two lines naming the play and the game; that was cut — *"no longer add that
-last 2 line piece at the bottom (the play and the game), ppl know that
-already."* The card is in the post with the market, the matchup, the book, the
-odds and the stake already on it, so those lines spent the closing beat of the
-copy on what the reader is looking at. End on performance and stop.
+The brand hashtag `#SlamDunkBets` contains the word too, so the default
+hashtag comment leaves it out; add it back only if asked. The lockup on the
+card (`SLAM DUNK [BETS]`) is the brand name and stays — the user owns that
+decision, not this skill.
+
+Run the linter over the copy file and the configs before handing anything
+over; it fails on the hard list and warns on the soft one:
+
+```bash
+python3 .claude/skills/pick-post/lint_copy.py brand/make_social_posts/out/posts-<date>.txt brand/make_social_posts/cards/<slug>.json
+```
+
+The vocabulary that replaces it: probability, chance, "our model gives him an
+11.9% chance", "about 1 in 8", projection, "the model has him at…", likely /
+unlikely, "opens the scoring", "finds the net", "gets in the end zone", and
+the stats themselves.
+
+**1. The caption is about the player and the probability, not the bet.** This
+has been corrected more than any other single thing — *"make the caption more
+about season performance"*, *"not as much detail about the relative edge
+size"*, *"focus on player performance information not bet information"*, and
+now rule 0.
+
+**Prob mode:** the first line states the probability as a plain sentence —
+*"Our model gives Ayo Dosunmu an 11.9% chance to score the first basket
+tonight, about 1 in 8."* — using the exact figure `build_card.py` printed when
+it rendered the card, so the image and the copy agree. Then build the rest out
+of performance — form, splits, role, matchup — the way the stats below
+describe, and end on the matchup. It is a statement about what the model
+thinks will happen, never about what to do with that: no "we like", no "we're
+on", no price.
+
+**Odds mode:** lead with a real season number and build the whole caption out
+of performance. The model-vs-book gap is **not** the story and usually
+shouldn't be mentioned at all.
+
+**The caption carries no price and no closing tag block** (both modes). It
+used to end on two lines naming the play and the game; that was cut — *"no
+longer add that last 2 line piece at the bottom (the play and the game), ppl
+know that already."* The card is in the post with the market and the matchup
+already on it, so those lines spent the closing beat of the copy on what the
+reader is looking at. End on the matchup or on performance and stop.
 
 **2. The photo must show the player on their current team.** Corrected twice
 (*"use a pic of him on the rangers please"*, *"ok got one in an As uniform,
 final answer"*). A stale-uniform shot gets rejected — verify the team against
 the roster before spending time tuning the crop.
 
-**3. Quote the model that actually grades the market.** Corrected on DeWanna
-Bonner: *"this market only cares about field goals not points, please remove
-the points number."* Exact-method markets (`fg2`/`fg3`) settle on a made field
-goal only → carry the FG number alone (`Model: +916`). Points-settled markets
-(plain first basket, first basket by team) can be won on a free throw → carry
-both, points first (`Model: +961 points · +888 FG`). README §"Market copy"
-has the full table.
+**3. Quote the model for *this* market, and only this market.** Corrected on
+DeWanna Bonner: *"this market only cares about field goals not points, please
+remove the points number."* Every market below has its own model column, and a
+card or caption quoting a neighbouring one is quoting a number that isn't about
+the event on the card. The paragraphs below say which column each market
+uses; `find_plays.py` and `player_brief.py` already pick the right one.
+
+**Prob mode carries one probability.** `build_card.py` derives it from the
+`proj` you pass (or an explicit `prob`), prints it (`11.9% · 1 in 8`), and
+that figure is the one the caption states. For the basketball first-basket
+markets the two settle rules (points vs field goal) are a sportsbook
+distinction that doesn't exist on a probability card: pass the **FG** price —
+a basket is a made field goal — and the card reads `FIRST BASKET · 11.7%`.
+The caption says "score the first basket" / "score Charlotte's first basket",
+not "first points".
+
+**Odds mode** keeps the settle-rule rule: exact-method markets (`fg2`/`fg3`)
+settle on a made field goal only → carry the FG number alone (`Model: +916`).
+Points-settled markets (plain first basket, first basket by team) can be won on
+a free throw → carry both, points first (`Model: +961 points · +888 FG`).
+README §"Market copy" has the full table.
 
 The MLB version of the same rule: home runs price off `p_hr_cal` and steals off
 `p_sb_cal`, two different columns of the same sim snapshot. A steal card that
@@ -115,7 +190,9 @@ Assist`; each carries one price. `player_brief.py --league nba` gives them as
 `model_price_<market>`. Don't quote a first-basket price on a first-three
 card — Jordan Walsh on 2026-10-20 was +1110 first basket and +688 first three.
 
-**4. The stake is the unit size the Discord alert recommends — always.**
+**4. *(odds mode)* The stake is the unit size the Discord alert recommends —
+always.** In prob mode there is no stake anywhere — not on the card, not in the
+copy — and the `units_std` column is read only to rank what's worth posting.
 Corrected on Bonner: *"use the recommended stake from our outputs, which for
 bonner is 0.9 for the +800 odds at dk."* That number is **standardized**, and
 the raw half-Kelly sitting in the tables is not it:
@@ -180,17 +257,21 @@ tweet and to the hashtag comment. Style guide §2 "Emoji lexicon" has the
 vocabulary if you do use one.
 
 **8. No stats or highlights on the card itself.** The only text the image
-carries: the player, the team, the matchup, the market, the odds, the model
-(projected) odds, the units, and the book(s). Stats, streaks, exit velos,
-"scored in 8 of her last 10" lines — all of that belongs in the caption, never
-in the PNG. In config terms:
+carries: the player, the team, the jersey, the matchup, the market, and the
+number block — in prob mode the probability (`11.9%` and `1 IN 8`), in odds
+mode the model odds, the book's odds, the units and the book. Stats, streaks,
+exit velos, "scored in 8 of her last 10" lines — all of that belongs in the
+caption, never in the PNG. In config terms:
 
-- `note` / `pick_sub` carries only the matchup, the model price, and a
-  book-count/availability tail (`vs CLE · Model: +618 · best of 7 books`). The
-  `base` frame has no `note` slot — `pick_sub` is its note line, and a `note`
-  set there renders nowhere.
-- `chip`, `pick_text` carry market copy per README §"Market copy" — nothing
-  about performance.
+- `note` / `pick_sub` carries the matchup — `@ NOP`, `vs BOS`, optionally the
+  tip time (`vs BOS · 7:30 PM ET`) — and in prob mode **nothing else**: no
+  `Model: +737`, no `best of 7 books`. In odds mode it adds the model price and
+  a book-count/availability tail (`vs CLE · Model: +618 · best of 7 books`).
+  The `base` frame has no `note` slot — `pick_sub` is its note line, and a
+  `note` set there renders nowhere.
+- `tag_sub`, `chip`, `pick_text` carry market copy per README §"Market copy" —
+  nothing about performance. In prob mode `tag_sub` drops the word `PROP`
+  (`FIRST BASKET`, `ANYTIME TD`, `HOME RUN`, not `FIRST BASKET PROP`).
 - No `kicker` or `pick_label` — the pick cards dropped the `TODAY'S PLAY` line
   and the `THE PICK — …` line above the market (2026-10-28). Leave both out of
   configs; the frames no longer render them.
@@ -211,7 +292,11 @@ by-team play read as plain "first basket" anywhere.
 
 **Default: find it yourself.** `find_plays.py` (next to this file) reads the
 live edge tables and prints the same alert-format lines the Discord feed posts,
-so nobody has to paste numbers:
+so nobody has to paste numbers. Those lines are in odds shape — `(proj +737)`,
+`+1000 fd (1.3u)` — because that is how plays are *found*. In prob mode only
+the `proj` carries forward, as the card's `proj` field; `build_card.py` turns
+it into the probability, and the books and units on the line are used to rank
+the night's candidates and then dropped.
 
 ```bash
 python3 .claude/skills/pick-post/find_plays.py
@@ -694,6 +779,20 @@ existing slug style (`kiah-stokes-first-basket-exact-2026-08-04`,
 first-touchdown-by-team markets, `goal`
 for NHL anytime goalscorer). `slug` matches the filename minus `.json`.
 
+**Prob-mode config** (the default): `slug`, `template`, `accent`, `photo`,
+`league`, `tag_sub` (market copy minus `PROP`), `name`, `team`, `jersey`,
+`chip`, `pick_text`, `proj` (the model price off the alert line — the builder
+converts it; or `prob` as `"11.9%"`), `note` (matchup only; `pick_sub` on
+`base`), `photo_preset`. **No `books`, `book`, `odds` or `stake`** — leave
+them out rather than carrying them silently; the linter warns if they're
+there. The builder prints the probability it rendered; carry that exact figure
+into the caption.
+
+**Odds-mode config** adds `"mode": "odds"` plus the `books[]` list (or
+`book`/`odds`/`stake`) and the odds-shaped `note`, as the configs built before
+2026-11-07 all do. A config with no `mode` renders as prob — re-rendering an
+old config without `--odds` gives you the probability version of it.
+
 Set `"photo_preset": "auto"` on a new config and the crop starts from a sane
 place for that frame and that photo's shape, instead of from the default. It
 only fills in what you leave unset — an explicit `photo_pos`/`photo_size`
@@ -703,6 +802,8 @@ decision away.
 ```bash
 cd brand/make_social_posts && python3 build_card.py cards/<slug>.json
 ```
+
+`--odds` forces odds mode for the whole batch; `--prob` forces prob mode.
 
 Building more than one? Add `--contact-sheet` and review them together in
 `out/_contact.png` instead of opening each PNG.
@@ -716,20 +817,41 @@ Delete any trial configs/photos you made along the way.
 
 ## Step 5 — Write the copy
 
-**Instagram caption.** Rule 1 governs. First line stands alone before the fold
-— a number or the player's name, never "we found value." Then a few short
-performance lines, then the matchup. That is the end of it — no price line and
-no closing tag block (rule 1). Let the line breaks and the numbers do the
+**Instagram caption.** Rules 0 and 1 govern. In prob mode the first line is
+the probability sentence — *"Our model gives Sam Colangelo a 16.0% chance to
+score tonight in Calgary, about 1 in 6."* — then three to five short
+performance lines, then the matchup and time. In odds mode the first line is a
+season number or the player's name, never "we found value." Either way that is
+the end of it — no price line and no closing tag block (rule 1), no "Good
+luck", no call to action. Let the line breaks and the numbers do the
 structuring that emoji used to — rule 7 caps the whole caption at one or two,
 and none is fine. No URLs in IG captions.
 
+Phrase the probability the way the market reads: "to score the first basket",
+"to score Charlotte's first basket", "to hit Boston's first three", "to find
+the end zone", "to score the Broncos' first touchdown", "to score a goal",
+"to go deep", "to drive in a run". One decimal, matching the card.
+
 **Tweet** (when asked). Same facts, X register — tighter, more inside-baseball,
-2–5 hashtags inline per style guide §2. Rule 7 applies here too.
+2–5 hashtags inline. In prob mode the hashtags come from the prob list below
+and the style guide's betting slang stays out. Rule 7 applies here too.
 
 **Hashtag comment.** A separate comment, not part of the caption — that's why
 these run 20–30 tags where style guide §4.2 caps in-caption tags at 5–10.
-Instagram's hard limit is 30; stay under it and say the count. Mix: league +
-market + team/community + player name + book + brand (`#SlamDunkBets`).
+Instagram's hard limit is 30; stay under it and say the count.
+
+*Prob mode* mix: league (`#NBA #NBATwitter #Hoops`), the market said plainly
+(`#FirstBasket #FirstBasketByTeam #FirstThree #AnytimeTD #FirstTouchdown
+#HomeRun #RBI #StolenBase #AnytimeGoal #Goalscorer`), player name, team and
+team-community tags (style guide §2), the matchup tag (`#MINvsNOP`), and the
+analytics side (`#SportsAnalytics #SportsData #DataScience #MachineLearning
+#Probability #Projections #NBAStats #NHLStats #NFLStats #MLBStats`). None of
+the tags in rule 0 — no `#…Bets`, `#…Picks`, `#…Props`, `#PlayerProps`,
+`#SportsBetting`, `#GamblingTwitter`, no book tags, and no `#SlamDunkBets`
+unless asked.
+
+*Odds mode* mix: league + market + team/community + player name + book + brand
+(`#SlamDunkBets`), as before.
 
 **Deliver all the copy as one plain-text block** — every post in the batch,
 in one fenced ```` ```text ```` block, so the whole night copies in a single
@@ -775,13 +897,24 @@ write all the captions together at the end. Two cards built in sequence take
 twice as long for no reason, and captions written in one pass don't
 accidentally rhyme with each other.
 
-**Re-check the price before posting.** Both leagues' tables move during the
-day. A card built at 11am can be wrong by 4pm — a book drops off, a better
-price appears, the model shifts. Re-run `find_plays.py --player` right before
-the post goes out, not just when the work starts.
+**Re-check the number before posting.** The tables move during the day — the
+model refreshes every 30 minutes, books drop off, better prices appear. A card
+built at 11am can be wrong by 4pm in either mode: the probability on a prob
+card is the model's, and it moves too. Re-run `find_plays.py --player` right
+before the post goes out, not just when the work starts.
 
 ## Before you hand it over
 
+- [ ] Prob mode (the default) unless the request asked for the odds card in
+      words — and `lint_copy.py` passes on the copy file and the configs (rule 0)?
+- [ ] Prob-mode caption opens on the probability sentence, with the exact
+      figure the builder printed; no price, stake, book, edge or "play"
+      anywhere in card, caption, tags or tweet (rules 0–1)?
+- [ ] Prob-mode hashtags: no `#…Bets` / `#…Picks` / `#…Props` / book tags /
+      `#SlamDunkBets` (rule 0)?
+- [ ] Prob-mode config has no `books` / `book` / `odds` / `stake`, `tag_sub`
+      has no `PROP`, `note` is the matchup only (rule 8)?
+- [ ] Basketball prob card quotes the FG price, one number (rule 3)?
 - [ ] Caption leads with performance, not the edge (rule 1)?
 - [ ] Every stat traced to a file you read (rule 6)?
 - [ ] Every `caveats` entry from `player_brief.py` either respected in the copy
@@ -797,16 +930,16 @@ the post goes out, not just when the work starts.
       calls last season's numbers last season's (`thin_sample`)?
 - [ ] NBA card gives each book its own stake, not the merged segment's?
 - [ ] NHL play passed the 8-minute TOI gate, and the opposing goalie named only if confirmed?
-- [ ] No stake compared across markets — each market's unit is its own (rule 4)?
+- [ ] *(odds)* No stake compared across markets — each market's unit is its own (rule 4)?
 - [ ] Right model quoted for this market (rule 3)?
-- [ ] Stake straight from `*_units` / `units_std`, never recomputed (rule 4)?
-- [ ] Price re-checked against the live table if the alert was hours old?
+- [ ] *(odds)* Stake straight from `*_units` / `units_std`, never recomputed (rule 4)?
+- [ ] Number re-checked against the live table if the alert was hours old?
 - [ ] Frame + accent different from the last few cards (rule 5)?
-- [ ] No stat/highlight text anywhere on the card — `note` matchup/model/books
-      only (rule 8)?
+- [ ] No stat/highlight text anywhere on the card — `note` is the matchup
+      (plus model/books in odds mode only) (rule 8)?
 - [ ] At most 1–2 emoji across the whole caption (rule 7)?
 - [ ] Caption ends on performance — no price line, no closing tag block (rule 1)?
-- [ ] Player name spelled right, card odds formatted `+1200` / `0.7u`?
+- [ ] Player name spelled right; *(odds)* card odds formatted `+1200` / `0.7u`?
 - [ ] Rendered PNG actually viewed?
 - [ ] All copy in ONE text block (and `out/posts-<date>.txt`), notes outside it?
 - [ ] Trial files cleaned up?

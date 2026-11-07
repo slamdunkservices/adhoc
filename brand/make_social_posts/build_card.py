@@ -9,6 +9,15 @@ Usage:
     python3 build_card.py cards/yordan-alvarez-2026-07-25.json
     python3 build_card.py cards/*.json          # batch
     python3 build_card.py cards/foo.json --open # reveal in Finder when done
+    python3 build_card.py cards/foo.json --odds # force the book/odds/stake card
+
+Two modes, picked by the config's `mode` (or --prob / --odds on the command
+line, which win):
+
+    prob  (default) the card carries the model's probability of the event —
+          "11.9%", "or about 1 in 8" — and nothing about books, prices, stakes
+          or edges. Built for Instagram/Meta, which reject gambling content.
+    odds  the original pick card: model price, the book's price, the stake.
 
 Output lands in out/<slug>.png. See README.md for the config field reference.
 """
@@ -30,6 +39,32 @@ CARD_W, CARD_H = 1080, 1350
 # Colorway for the pick/value elements. The brand lockup, the footer, and the
 # card frame stay neon green on every card — those aren't up for grabs.
 ACCENTS = ("green", "cyan", "pink")
+
+# What the number block on the card says. `prob` is the default because the
+# cards go to Instagram, and Meta's policy treats odds, books, stakes and edges
+# as gambling content; a probability card shows what the model thinks will
+# happen and nothing about how to wager on it. `odds` is the original
+# price-vs-book card, for places that allow it.
+MODES = ("prob", "odds")
+DEFAULT_MODE = "prob"
+
+# Per-mode wording for the slots every frame shares. A config can override any
+# of these; a template's own defaults sit on top of them (see TEMPLATES).
+MODE_DEFAULTS = {
+    "prob": {
+        "tag_sub": "MODEL PROBABILITY",
+        "footer_note": "MODEL PROJECTION · REFRESHED EVERY 30 MIN",
+        "prob_sub": "model projection",
+    },
+    "odds": {
+        "tag_sub": "PLAYER PROP",
+        "footer_note": "21+ · Gamble responsibly · 1-800-GAMBLER",
+        "prob_sub": "",
+    },
+}
+# What each mode needs on top of COMMON_REQUIRED. `prob` mode takes either a
+# probability or the model price it can be derived from.
+MODE_REQUIRED = {"prob": (), "odds": ("proj", "book", "odds", "stake")}
 
 # Shared by every template: photo framing / grading, tuned per photo.
 PHOTO_DEFAULTS = {
@@ -80,34 +115,43 @@ PHOTO_PRESETS = {
 COMMON_DEFAULTS = {
     "accent": "green",
     "league": "MLB",
-    "tag_sub": "PLAYER PROP",
     "chip": "",
     "note": "",
+    # Odds-mode slots, blank in prob mode so the hidden block still substitutes.
+    "proj": "",
+    "book": "",
+    "odds": "",
+    "stake": "",
 }
-COMMON_REQUIRED = ("slug", "photo", "name", "team", "jersey",
-                   "proj", "book", "odds", "stake")
+COMMON_REQUIRED = ("slug", "photo", "name", "team", "jersey")
 # A superset is fine — substituting a token a template doesn't use is a no-op.
 # The reverse (a token nothing substitutes) trips the drift guard in build().
-COMMON_FIELDS = ("accent", "league", "tag_sub", "name", "team",
+COMMON_FIELDS = ("mode", "accent", "league", "tag_sub", "name", "team",
                  "jersey", "chip_html", "pick_text", "note_html",
-                 "proj", "book", "odds", "stake")
+                 "proj", "book", "odds", "stake",
+                 "prob", "one_in", "prob_sub", "footer_note")
 
-# Every frame takes one expected price (`proj`) and one available price
-# (`odds`). They differ in how the photo is cropped and where the type sits.
+# Every frame renders the same number block — the probability in prob mode, the
+# expected price (`proj`) against the available price (`odds`) in odds mode.
+# They differ in how the photo is cropped and where the type sits. A frame's
+# `defaults` may nest a per-mode dict under "by_mode".
 TEMPLATES = {
     # Landscape photo band, name over it, three tiles across the bottom.
     "base": {
         "file": "card_base.html",
         "required": COMMON_REQUIRED,
         "defaults": {
-            "tag_sub": "HOME RUN PROP",
             "chip": "1+",
             "pick_text": "HOME RUN",
-            # Market-neutral on purpose. This frame has no NOTE slot — pick_sub
-            # IS its note line — so a market-specific default here lands on
-            # cards for other markets as a false claim about what the bet is.
-            "pick_sub": "book line beats our model = value",
             "stake_sub": "units",
+            # This frame has no NOTE slot — pick_sub IS its note line, so the
+            # default stays market-neutral: a market-specific line here lands
+            # on cards for other markets as a false claim.
+            "by_mode": {
+                "prob": {"tag_sub": "HOME RUN PROBABILITY", "pick_sub": ""},
+                "odds": {"tag_sub": "HOME RUN PROP",
+                         "pick_sub": "book line beats our model = value"},
+            },
         },
         "fields": COMMON_FIELDS + ("pick_sub", "stake_sub"),
     },
@@ -159,6 +203,7 @@ TEMPLATES = {
         "required": COMMON_REQUIRED + ("pick_text",),
         "defaults": {"accent": "cyan"},
         "fields": COMMON_FIELDS,
+        "modes": ("odds",),  # never got a probability block; it's retired
     },
 }
 
@@ -210,6 +255,43 @@ def to_decimal(odds, cfg_path):
             % (cfg_path, odds))
     num = float(m.group(2))
     return 100.0 / num + 1.0 if m.group(1) == "-" else num / 100.0 + 1.0
+
+
+def parse_prob(value, cfg_path):
+    """A probability from `prob`: "11.9%", "11.9", 11.9 or 0.119 -> 0.119."""
+    txt = str(value).strip()
+    pct = txt.endswith("%")
+    try:
+        v = float(txt.rstrip("%"))
+    except ValueError:
+        die("%s: prob %r is not a probability (e.g. \"11.9%%\" or 0.119)"
+            % (cfg_path, value))
+    if pct or v > 1.0:
+        v /= 100.0
+    if not 0.0 < v < 1.0:
+        die("%s: prob %r is outside (0, 1)" % (cfg_path, value))
+    return v
+
+
+def probability(cfg, cfg_path):
+    """The event probability a prob-mode card shows, from `prob` or `proj`."""
+    if cfg.get("prob") not in (None, ""):
+        return parse_prob(cfg["prob"], cfg_path)
+    if cfg.get("proj"):
+        return 1.0 / to_decimal(cfg["proj"], cfg_path)
+    die("%s: prob mode needs `prob` (e.g. \"11.9%%\") or the model price `proj` "
+        "to derive it from" % cfg_path)
+
+
+def fmt_prob(p):
+    """0.119 -> "11.9%". One decimal always, so a column of cards lines up."""
+    return "%.1f%%" % (p * 100.0)
+
+
+def fmt_one_in(p):
+    """0.119 -> "1 IN 8": the same number as a plain-language chance."""
+    n = max(2, int(round(1.0 / p)))
+    return "1 IN %d" % n
 
 
 def pick_best_book(books, cfg_path):
@@ -272,7 +354,7 @@ def resolve_preset(cfg, kind, photo_path, cfg_path):
     return dict(PHOTO_PRESETS[key])
 
 
-def build(cfg_path):
+def build(cfg_path, force_mode=None):
     with open(cfg_path) as fh:
         cfg = json.load(fh)
 
@@ -281,6 +363,15 @@ def build(cfg_path):
         die("%s: unknown template %r — pick one of %s"
             % (cfg_path, kind, ", ".join(sorted(TEMPLATES))))
     tpl = TEMPLATES[kind]
+    has_photo = tpl.get("photo", True)
+
+    mode = force_mode or cfg.get("mode") or DEFAULT_MODE
+    if mode not in MODES:
+        die("%s: unknown mode %r — pick one of %s" % (cfg_path, mode, ", ".join(MODES)))
+    if mode not in tpl.get("modes", MODES):
+        die("%s: template %r only renders in %s mode"
+            % (cfg_path, kind, " / ".join(tpl["modes"])))
+    cfg["mode"] = mode
 
     # Every frame renders one book. Hand it a shopped list and it takes the
     # best price, unless the card names a book/odds/stake explicitly.
@@ -288,11 +379,11 @@ def build(cfg_path):
         for key, val in pick_best_book(cfg["books"], cfg_path).items():
             cfg.setdefault(key, val)
 
-    missing = [k for k in tpl["required"] if not cfg.get(k)]
+    required = tpl["required"] + (MODE_REQUIRED[mode] if has_photo else ())
+    missing = [k for k in required if not cfg.get(k)]
     if missing:
         die("%s is missing required field(s): %s" % (cfg_path, ", ".join(missing)))
 
-    has_photo = tpl.get("photo", True)
     if has_photo:
         photo = os.path.join(ROOT, cfg["photo"])
         if not os.path.exists(photo):
@@ -300,7 +391,10 @@ def build(cfg_path):
 
     c = dict(PHOTO_DEFAULTS)
     c.update(COMMON_DEFAULTS)
-    c.update(tpl["defaults"])
+    c.update(MODE_DEFAULTS[mode])
+    tpl_defaults = dict(tpl["defaults"])
+    c.update(tpl_defaults.pop("by_mode", {}).get(mode, {}))
+    c.update(tpl_defaults)
     # Between the template's defaults and the config's own values: a preset can
     # only fill in what the config left unset.
     if has_photo:
@@ -313,6 +407,15 @@ def build(cfg_path):
 
     c["chip_html"] = wrap("chip", c["chip"])
     c["note_html"] = wrap("note", c["note"], "div")
+
+    # The probability block. Computed in both modes (the hidden block still has
+    # tokens to fill), but only required to be derivable in prob mode.
+    c.setdefault("prob", "")
+    c.setdefault("one_in", "")
+    if has_photo and (mode == "prob" or c.get("prob") or c.get("proj")):
+        p = probability(c, cfg_path)
+        c["prob"] = fmt_prob(p)
+        c["one_in"] = fmt_one_in(p)
 
     html_src = open(os.path.join(ROOT, tpl["file"])).read()
     html_src = html_src.replace("__FONTS__", open(FONTS).read())
@@ -372,7 +475,11 @@ def build(cfg_path):
         die("rendered %sx%s, expected %sx%s" % (w, h, CARD_W, CARD_H))
 
     os.remove(html_path)  # intermediate; the PNG is the deliverable
-    print("%s  (%dx%d)" % (os.path.relpath(png_path, ROOT), w, h))
+    # In prob mode, say what number went on the card so the caption can quote
+    # the same figure (SKILL.md rule 1).
+    tail = ("  ·  %s, or about %s" % (c["prob"], c["one_in"].lower())
+            if has_photo and mode == "prob" else "")
+    print("%s  (%dx%d)%s" % (os.path.relpath(png_path, ROOT), w, h, tail))
     return png_path
 
 
@@ -439,10 +546,13 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("-")]
     flags = sys.argv[1:]
     reveal = "--open" in flags
+    force_mode = "odds" if "--odds" in flags else "prob" if "--prob" in flags else None
+    if "--odds" in flags and "--prob" in flags:
+        die("--odds and --prob are mutually exclusive")
     if not args:
         sys.exit(__doc__.strip())
 
-    made = [build(a) for a in args]
+    made = [build(a, force_mode) for a in args]
     if "--contact-sheet" in flags:
         sheet = contact_sheet(made)
         if reveal and sheet:
