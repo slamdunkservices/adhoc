@@ -31,13 +31,22 @@ Five of them, picked with the `template` field. They all render one book; they
 differ in how the photo is cropped and where the type sits, so a week of posts
 doesn't read as one template on repeat.
 
+**The photo is the card** (set 2026-11-09, *"make the images take up more of
+the post space"*): every frame gave its photo window 15–25% more of the
+1080×1350, and the type under it got tighter to pay for it. The exact windows
+are in [Tuning the photo](#tuning-the-photo). In prob mode the number block is
+**one rectangle** on every frame but `poster` — the percentage, the
+plain-language `1 IN 4` and the `MODEL PROJECTION` label share a single box
+instead of two tiles / two rows / two stubs. `poster` keeps its two flanking
+columns, because the panel between them is the design.
+
 | `template` | Layout | Reach for it when |
 |---|---|---|
-| `base` (default) | Landscape photo band, name over it, three tiles across the bottom | The house look. Action shots with room on either side |
-| `fullbleed` | Photo edge to edge; name and pick stacked bottom left; one horizontal price bar | Tall or full-body shots that a landscape band would waste |
-| `split` | Type column on the left, photo column on the right cut on a diagonal; prices stacked, not tiled | Portrait crops, and when you want the copy to lead |
-| `ticket` | Circular photo medallion over a stub with a torn perforation | Junk backgrounds — the circle throws the background away |
-| `poster` | Photo *contained* in a 530×930 portrait panel, name over its lower edge, the two numbers flanking it left and right | Tall full-body shots the other frames would crop the head off — the panel matches the photo's own aspect instead of forcing 4:5 |
+| `base` (default) | 880px landscape photo band (790 in odds mode), name over it; prob mode puts the whole number in one wide bar, odds mode keeps three tiles | The house look. Action shots with room on either side |
+| `fullbleed` | Photo edge to edge, scrim only on the bottom half; name and pick stacked bottom left; one horizontal bar | Tall or full-body shots that a landscape band would waste |
+| `split` | Type column on the left, 660px photo column on the right cut on a diagonal; prob mode is one accent-edged block, odds mode stacks the two prices | Portrait crops, and when you want the copy to lead |
+| `ticket` | 640px circular photo medallion over a stub; prob mode is one slip row, percentage left and `1 IN N` right | Junk backgrounds — the circle throws the background away |
+| `poster` | Photo *contained* in a 610×990 portrait panel, name over its lower edge, the two numbers flanking it left and right | Tall full-body shots the other frames would crop the head off — the panel matches the photo's own aspect instead of forcing 4:5 |
 
 A sixth frame, `recap`, isn't a pick card at all — see [Recap cards](#recap-cards).
 
@@ -361,11 +370,11 @@ usually wrong for another:
 
 | Frame | Photo window | What to watch |
 |---|---|---|
-| `base` | ~1036×748 landscape band | Tall sources get cropped to a horizontal band. `photo_pos`'s **second** value picks it: `0%` is the top of the photo, `100%` the bottom |
-| `fullbleed` | the full 1080×1350 | Wide sources get cropped hard on the sides. `cover` is almost always right; the bottom 40% sits under the scrim so put the subject high |
-| `split` | ~592×1306 portrait column | Narrow. Keep the subject right of centre — the diagonal eats the lower-left corner of the photo, and the left edge is veiled dark |
-| `ticket` | 462×462 circle | Square crop. Aim the face at roughly `50% 15%`; everything outside the circle is gone, which is the point |
-| `poster` | 530×930 panel (aspect ≈0.57) | Sized for a tall portrait source, so `cover` crops almost nothing. Aim `photo_pos` near `50% 6%` and check the head clears the top edge; the bottom ~20% sits under the name scrim. Sides of the card show the same photo blurred, so a busy crowd still reads as texture, not detail |
+| `base` | ~1036×880 landscape band (×790 in odds mode) | Tall sources get cropped to a horizontal band. `photo_pos`'s **second** value picks it: `0%` is the top of the photo, `100%` the bottom. The band is 2:1-and-a-bit now, so a 3:2 action shot fits with `cover` and a nudge |
+| `fullbleed` | the full 1080×1350 | Wide sources get cropped hard on the sides. `cover` is almost always right; the bottom ~35% sits under the scrim so put the subject high |
+| `split` | ~660×1306 portrait column | Keep the subject right of centre — the diagonal eats the lower-left corner of the photo, and the left edge is veiled dark. On a landscape source `cover` + a `photo_pos` first value of 35–45% usually finds the player |
+| `ticket` | 640×640 circle | Square crop. Aim the face at roughly `50% 15%`; everything outside the circle is gone, which is the point. The NHL hero shot (1296×729) upscales a touch at this size — fine, but a bigger source is better |
+| `poster` | 610×990 panel (aspect ≈0.62) | Sized for a tall portrait source, so `cover` crops almost nothing. Aim `photo_pos` near `50% 6%` and check the head clears the top edge; the bottom ~20% sits under the name scrim. Sides of the card show the same photo blurred, so a busy crowd still reads as texture, not detail |
 
 General guidance, still true:
 
@@ -442,10 +451,10 @@ responsibly · 1-800-GAMBLER` in odds mode — keep both as they are.
 | Path | Purpose |
 |---|---|
 | `build_card.py` | The generator |
-| `card_base.html` | Default frame — `{{PLACEHOLDER}}` fields, plus `__FONTS__` / `__IMG__` injection points |
-| `card_fullbleed.html` | Edge-to-edge photo, one price bar |
-| `card_split.html` | Diagonal split, type left / photo right |
-| `card_ticket.html` | Circular medallion over a perforated stub |
+| `card_base.html` | Default frame — `{{PLACEHOLDER}}` fields, plus `__FONTS__` / `__IMG__` injection points; one `probbar` in prob mode |
+| `card_fullbleed.html` | Edge-to-edge photo, one bar |
+| `card_split.html` | Diagonal split, type left / photo right; one `probblock` in prob mode |
+| `card_ticket.html` | Circular medallion over a stub; one `row.prob` in prob mode |
 | `card_bigprice.html` | Price-as-hero over a graded backdrop — **retired**, see Frames |
 | `card_poster.html` | Contained portrait panel, prices flanking it left and right |
 | `card_recap.html` | Results recap — no photo; hero net units, tiles, breakdown rows |

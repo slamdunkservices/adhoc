@@ -72,9 +72,9 @@ html,body { background:#000; }
 .tag-sub{ display:block; margin-top:10px; font-weight:600; font-size:17px; letter-spacing:.30em; color:#c2c7cc; }
 
 /* ── circular medallion: a square face crop, background thrown away ── */
-.medal-wrap{ position:relative; width:462px; margin:30px auto 0; }
+.medal-wrap{ position:relative; width:640px; margin:24px auto 0; }
 .medal{
-  position:relative; width:462px; height:462px;
+  position:relative; width:640px; height:640px;
   border-radius:50%; overflow:hidden;
   box-shadow:
     0 0 0 4px var(--accent),
@@ -91,21 +91,21 @@ html,body { background:#000; }
 }
 .medal:after{ content:""; position:absolute; inset:0; box-shadow:inset 0 -70px 90px -30px rgba(0,0,0,.75); }
 .badge{
-  position:absolute; z-index:4; right:-10px; bottom:46px;
+  position:absolute; z-index:4; right:0px; bottom:70px;
   font-weight:800; font-size:30px; line-height:1; color:var(--accent-ink);
   background:var(--accent); border-radius:999px; padding:8px 18px 5px;
   box-shadow:0 0 26px rgba(var(--accent-rgb),.55);
 }
 
 /* ── name block, centred under the medallion ── */
-.who{ text-align:center; margin-top:26px; padding:0 60px; }
+.who{ text-align:center; margin-top:22px; padding:0 60px; }
 .name{
-  font-weight:800; font-size:92px; line-height:.86; letter-spacing:.005em;
+  font-weight:800; font-size:84px; line-height:.86; letter-spacing:.005em;
   color:#fff; text-shadow:0 3px 26px rgba(0,0,0,.85);
 }
 .meta{ margin-top:10px; font-weight:600; font-size:23px; letter-spacing:.16em; color:var(--cyan); }
 .meta b{ color:#e9ecef; font-weight:700; }
-.pick-row{ display:flex; align-items:center; justify-content:center; gap:14px; margin-top:22px; }
+.pick-row{ display:flex; align-items:center; justify-content:center; gap:14px; margin-top:18px; }
 .chip{
   font-weight:800; font-size:34px; line-height:1; color:var(--accent-ink);
   background:var(--accent); padding:8px 13px 5px; border-radius:9px;
@@ -116,7 +116,7 @@ html,body { background:#000; }
 
 /* ── the slip: numbers as a torn-off bet receipt ── */
 .slip{
-  margin:auto 66px 0; padding:4px 32px 8px;
+  margin:34px 66px 0; padding:4px 32px 8px;
   border:1.5px solid #232323; border-radius:18px;
   background:linear-gradient(180deg,#141414,#0a0a0a);
   box-shadow:0 20px 60px rgba(0,0,0,.55);
@@ -138,7 +138,7 @@ html,body { background:#000; }
 .row.stake .v{ font-size:34px; color:#c2c7cc; }
 
 /* ── footer ── */
-.footer{ display:flex; align-items:center; justify-content:space-between; padding:24px 44px 30px; }
+.footer{ display:flex; align-items:center; justify-content:space-between; padding:24px 44px 30px; margin-top:auto; }
 .site{ font-weight:800; font-size:28px; letter-spacing:.03em; color:var(--green); text-shadow:0 0 16px rgba(57,255,20,.4); }
 .disc{ font-family:system-ui,sans-serif; font-size:15px; letter-spacing:.02em; color:#6b7075; }
 
@@ -146,7 +146,17 @@ html,body { background:#000; }
    probability of the event and nothing about books, prices or stakes — Meta
    treats those as gambling content. odds is the original pick card. */
 .mode-prob .only-odds, .mode-odds .only-prob{ display:none !important; }
-.mode-prob .slip .row{ padding:30px 0 28px; }
+/* prob mode: a single row — percentage left, plain-language odds right —
+   so the number is one rectangle, not two stubs */
+.mode-prob .slip{ padding:6px 32px 8px; }
+.row.prob{ padding:28px 0 26px; align-items:center; }
+.row.prob .k{ color:var(--accent); }
+.row.prob .lead{ display:flex; align-items:baseline; gap:18px; }
+.row.prob .v{ font-size:84px; color:var(--accent); text-shadow:0 0 24px rgba(var(--accent-rgb),.45); }
+.row.prob .alt{ text-align:right; }
+.row.prob .alt .k{ display:block; color:var(--muted); font-size:16px; }
+.row.prob .alt .v{ display:block; font-size:44px; color:#fff; text-shadow:none; margin-top:6px; }
+.row.prob .alt .sub{ display:block; margin-top:6px; font-weight:600; font-size:13px; letter-spacing:.18em; color:#6b7075; text-transform:uppercase; }
 </style>
 
 <div class="card accent-{{ACCENT}} mode-{{MODE}}">
@@ -199,14 +209,13 @@ html,body { background:#000; }
       </div>
     </div>
     <div class="slip only-prob">
-      <div class="row price">
-        <span class="k">PROBABILITY</span>
-        <span class="v">{{PROB}}</span>
-      </div>
-      <div class="perf"></div>
-      <div class="row">
-        <span class="k">OR ABOUT</span>
-        <span class="v">{{ONE_IN}}</span>
+      <div class="row prob">
+        <span class="lead"><span class="k">PROBABILITY</span><span class="v">{{PROB}}</span></span>
+        <span class="alt">
+          <span class="k">OR ABOUT</span>
+          <span class="v">{{ONE_IN}}</span>
+          <span class="sub">{{PROB_SUB}}</span>
+        </span>
       </div>
     </div>
 

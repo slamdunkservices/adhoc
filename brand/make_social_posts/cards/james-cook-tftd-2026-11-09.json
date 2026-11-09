@@ -1,0 +1,18 @@
+{
+  "slug": "james-cook-tftd-2026-11-09",
+  "template": "base",
+  "accent": "green",
+  "photo": "photos/james-cook.jpg",
+  "league": "NFL",
+  "tag_sub": "TEAM FIRST TD",
+  "name": "JAMES COOK",
+  "team": "BUFFALO",
+  "jersey": "4",
+  "chip": "1ST",
+  "pick_text": "FIRST TOUCHDOWN",
+  "proj": "+255",
+  "pick_sub": "@ MIN · 8:15 PM ET",
+  "photo_preset": "auto",
+  "photo_pos": "62% 30%",
+  "photo_size": "cover"
+}

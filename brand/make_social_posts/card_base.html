@@ -72,7 +72,11 @@ html,body { background:#000; }
 .tag-sub{ display:block; margin-top:10px; font-weight:600; font-size:17px; letter-spacing:.30em; color:#c2c7cc; }
 
 /* ── hero photo ── */
-.hero{ position:relative; height:748px; margin-top:14px; }
+/* the hero is the card: 880px of the 1306 inside the frame in prob mode,
+   where one bar carries the number; odds mode keeps its three tiles and
+   gives back 90px for them */
+.hero{ position:relative; height:880px; margin-top:12px; }
+.mode-odds .hero{ height:790px; }
 .photo{
   position:absolute; inset:0;
   background-image:url("__IMG__");
@@ -108,18 +112,18 @@ html,body { background:#000; }
 .meta b{ color:#e9ecef; font-weight:700; }
 
 /* ── pick banner ── */
-.pick{ padding:26px 44px 8px; }
-.pick-row{ display:flex; align-items:center; gap:20px; }
+.pick{ padding:16px 44px 0; }
+.pick-row{ display:flex; align-items:center; gap:16px; }
 .chip{
-  font-weight:800; font-size:58px; line-height:1; color:var(--accent-ink);
-  background:var(--accent); padding:12px 20px 8px; border-radius:12px;
+  font-weight:800; font-size:46px; line-height:1; color:var(--accent-ink);
+  background:var(--accent); padding:10px 16px 7px; border-radius:10px;
   box-shadow:0 0 34px rgba(var(--accent-rgb),.5);
 }
-.pick-text{ font-weight:800; font-size:74px; line-height:.9; color:#fff; letter-spacing:.01em; }
-.pick-sub{ margin-top:14px; font-weight:500; font-size:24px; letter-spacing:.02em; color:var(--muted); }
+.pick-text{ font-weight:800; font-size:62px; line-height:.9; color:#fff; letter-spacing:.01em; }
+.pick-sub{ margin-top:8px; font-weight:500; font-size:22px; letter-spacing:.02em; color:var(--muted); }
 
 /* ── stats ── */
-.stats{ display:flex; gap:18px; padding:22px 44px 0; margin-top:auto; }
+.stats{ display:flex; gap:18px; padding:14px 44px 0; margin-top:auto; }
 .tile{
   flex:1; background:linear-gradient(180deg,#151515,#0c0c0c);
   border:1.5px solid #232323; border-radius:16px;
@@ -138,7 +142,24 @@ html,body { background:#000; }
 .tile.play .t-label{ color:var(--accent); }
 .tile.play .t-val{ color:var(--accent); text-shadow:0 0 22px rgba(var(--accent-rgb),.45); }
 .tile.play .t-sub{ color:var(--accent-soft); }
-.mode-prob .tile .t-val{ font-size:84px; }
+
+/* ── prob mode: ONE rectangle carries the whole number — the percentage, the
+      plain-language odds and the footer label, side by side ── */
+.probbar{
+  flex:1; display:flex; align-items:center; gap:26px; padding:18px 30px 16px;
+  border:2px solid var(--accent); border-radius:16px;
+  box-shadow:0 0 32px rgba(var(--accent-rgb),.30), inset 0 0 34px rgba(var(--accent-rgb),.06);
+  background:
+    linear-gradient(90deg, rgba(var(--accent-rgb),.12), rgba(var(--accent-rgb),.015) 55%),
+    linear-gradient(180deg,#101010,#080808);
+}
+.probbar .pb-k{ font-weight:700; font-size:18px; letter-spacing:.22em; color:var(--accent); white-space:nowrap; }
+.probbar .pb-v{ font-weight:800; font-size:92px; line-height:.9; color:var(--accent); text-shadow:0 0 22px rgba(var(--accent-rgb),.45); }
+.probbar .pb-sep{ font-weight:800; font-size:40px; color:var(--accent); opacity:.55; }
+.probbar .pb-alt{ display:flex; flex-direction:column; }
+.probbar .pb-alt .t-label{ font-weight:700; font-size:17px; letter-spacing:.20em; color:var(--muted); }
+.probbar .pb-alt .t-val{ font-weight:800; font-size:60px; line-height:.95; color:#fff; margin-top:4px; white-space:nowrap; }
+.probbar .pb-sub{ margin-left:auto; text-align:right; font-weight:600; font-size:15px; letter-spacing:.16em; color:var(--accent-soft); text-transform:uppercase; white-space:nowrap; }
 .ribbon{
   position:absolute; top:-13px; left:50%; transform:translateX(-50%);
   font-weight:800; font-size:15px; letter-spacing:.20em; color:var(--accent-ink);
@@ -147,7 +168,7 @@ html,body { background:#000; }
 }
 
 /* ── footer ── */
-.footer{ display:flex; align-items:center; justify-content:space-between; padding:20px 44px 30px; }
+.footer{ display:flex; align-items:center; justify-content:space-between; padding:16px 44px 26px; }
 .site{ font-weight:800; font-size:28px; letter-spacing:.03em; color:var(--green); text-shadow:0 0 16px rgba(57,255,20,.4); }
 .disc{ font-family:system-ui,sans-serif; font-size:15px; letter-spacing:.02em; color:#6b7075; }
 
@@ -210,15 +231,15 @@ html,body { background:#000; }
         <div class="t-val">{{STAKE}}</div>
         <div class="t-sub">{{STAKE_SUB}}</div>
       </div>
-      <div class="tile play only-prob">
-        <div class="t-label">PROBABILITY</div>
-        <div class="t-val">{{PROB}}</div>
-        <div class="t-sub">{{PROB_SUB}}</div>
-      </div>
-      <div class="tile only-prob">
-        <div class="t-label">OR ABOUT</div>
-        <div class="t-val">{{ONE_IN}}</div>
-        <div class="t-sub">chance</div>
+      <div class="probbar only-prob">
+        <span class="pb-k">PROBABILITY</span>
+        <span class="pb-v">{{PROB}}</span>
+        <span class="pb-sep">≈</span>
+        <span class="pb-alt">
+          <span class="t-label">OR ABOUT</span>
+          <span class="t-val">{{ONE_IN}}</span>
+        </span>
+        <span class="pb-sub">{{PROB_SUB}}</span>
       </div>
     </div>
 

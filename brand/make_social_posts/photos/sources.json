@@ -6,6 +6,13 @@
     "width": 2400,
     "height": 1350
   },
+  "ace-bailey": {
+    "file": "ace-bailey.jpg",
+    "url": "https://kutv.com/resources/media2/original/full/2400/center/90/0f036cd5-5971-41f9-bc39-92186adf2fca-AP26083088844870.jpg",
+    "resolver": "manual-url",
+    "width": 2400,
+    "height": 1601
+  },
   "adam-gaudette": {
     "file": "adam-gaudette.jpg",
     "url": "https://assets.nhle.com/mugs/actionshots/1296x729/8478874.jpg",
@@ -19,6 +26,13 @@
     "resolver": "manual-url",
     "width": 1024,
     "height": 577
+  },
+  "aj-dybantsa": {
+    "file": "aj-dybantsa.jpg",
+    "url": "https://wjla.com/resources/media2/4x3/2606/2400/0x542/90/ce5b1efa-57fa-4bed-8ffd-147c109f8c48-WizardsJazzSummerGettyImages2285441604.jpg",
+    "resolver": "manual-url+sinclair",
+    "width": 2400,
+    "height": 1800
   },
   "aja-wilson": {
     "file": "aja-wilson.jpg",
@@ -76,6 +90,13 @@
     "width": 1200,
     "height": 1800
   },
+  "andrew-nembhard": {
+    "file": "andrew-nembhard.jpg",
+    "url": "https://images2.minutemediacdn.com/image/upload/images/ReutersImages/mmsport/all_pacers/01m63y0a56vq69scv20c.jpg",
+    "resolver": "manual-url",
+    "width": 3040,
+    "height": 2024
+  },
   "angel-reese": {
     "file": "angel-reese.jpg",
     "url": null,
@@ -125,6 +146,13 @@
     "width": 1000,
     "height": 1502
   },
+  "ayo-dosunmu": {
+    "file": "ayo-dosunmu.jpg",
+    "url": "https://cdn.nba.com/manage/2026/04/GettyImages-2269978917-scaled-e1775520838196-1568x882.jpg",
+    "resolver": "manual-url",
+    "width": 1568,
+    "height": 882
+  },
   "ben-rice": {
     "file": "ben-rice.jpg",
     "url": null,
@@ -173,6 +201,13 @@
     "resolver": "unknown (manifest lost 2026-09-30)",
     "width": 1200,
     "height": 1800
+  },
+  "brayden-burries": {
+    "file": "brayden-burries.jpg",
+    "url": "https://platform.celticsblog.com/wp-content/uploads/sites/63/2026/11/gettyimages-2303981593.jpg?quality=90&strip=all",
+    "resolver": "manual-url",
+    "width": 7424,
+    "height": 4949
   },
   "brent-burns": {
     "file": "brent-burns.jpg",
@@ -293,6 +328,13 @@
     "width": 1296,
     "height": 729
   },
+  "coby-white": {
+    "file": "coby-white.jpg",
+    "url": "https://www.tsn.ca/resizer/v2/5RVZSRUZQJHX5BMVDFPHIRKCMA.jpg?smart=true&auth=d8fe59afa5422e01629c46c21ccb786c7d4a74398b92cce827af0b591d881c76&width=1600&height=899",
+    "resolver": "manual-url",
+    "width": 1600,
+    "height": 899
+  },
   "courtney-vandersloot": {
     "file": "courtney-vandersloot.jpg",
     "url": null,
@@ -362,6 +404,13 @@
     "resolver": "manual-url",
     "width": 2400,
     "height": 2157
+  },
+  "derrick-jones-jr": {
+    "file": "derrick-jones-jr.jpg",
+    "url": "https://www.tsn.ca/resizer/v2/CIYYSZ4NKPFKHPHUJ46OXNKJME.jpg?auth=130095d4d7424a60bd921984d91299d8b00dae06c3003750dcb5614c1917f2f4",
+    "resolver": "manual-url",
+    "width": 1400,
+    "height": 933
   },
   "devin-vassell": {
     "file": "devin-vassell.jpg",
@@ -461,6 +510,13 @@
     "width": 2400,
     "height": 1350
   },
+  "emeka-egbuka": {
+    "file": "emeka-egbuka.jpg",
+    "url": "https://static.clubs.nfl.com/image/upload/f_jpg,q_auto,w_2400/buccaneers/sre7dnsvjrxcgcxy5imr",
+    "resolver": "manual-url",
+    "width": 2400,
+    "height": 1600
+  },
   "emily-engstler": {
     "file": "emily-engstler.png",
     "url": null,
@@ -559,6 +615,13 @@
     "width": 800,
     "height": 533
   },
+  "hugo-gonzalez": {
+    "file": "hugo-gonzalez.jpg",
+    "url": "https://images.eurohoops.net/2026/10/048f30f5-hugo-gonzalez-reacts-boston-celtics-vs-philadelphia-76ers-preseason.jpg",
+    "resolver": "manual-url",
+    "width": 950,
+    "height": 500
+  },
   "hunter-feduccia": {
     "file": "hunter-feduccia.jpg",
     "url": null,
@@ -643,6 +706,13 @@
     "width": 1200,
     "height": 1800
   },
+  "james-cook": {
+    "file": "james-cook.jpg",
+    "url": "https://static.clubs.nfl.com/image/upload/f_jpg,q_auto,w_2400/bills/og9aqdhrdkhbidlu729s",
+    "resolver": "manual-url",
+    "width": 2400,
+    "height": 1600
+  },
   "james-wood": {
     "file": "james-wood.jpg",
     "url": null,
@@ -677,6 +747,13 @@
     "resolver": "unknown (manifest lost 2026-09-30)",
     "width": 2048,
     "height": 1152
+  },
+  "jeremiah-fears": {
+    "file": "jeremiah-fears.jpg",
+    "url": "https://gray-wala-prod.gtv-cdn.com/resizer/v2/32NMBJLBZ5F75JA3GVMX62NQ4I.jpg?auth=6929ff02a42039bf0c07282ed1da3a4966e1a7501e157f9f10538100277e97ec",
+    "resolver": "manual-url",
+    "width": 4815,
+    "height": 3210
   },
   "jhostynxon-garcia": {
     "file": "jhostynxon-garcia.jpg",
@@ -726,6 +803,13 @@
     "resolver": "mlb-cdn-action-vertical",
     "width": 1200,
     "height": 1800
+  },
+  "jonathan-kuminga": {
+    "file": "jonathan-kuminga.jpg",
+    "url": "https://www.tsn.ca/resizer/v2/YYWPUQWMH5FLPPERZWDCMTFCPU.jpg?auth=e69b59e246d93cb4bb7abc7552a9d803f404056b36b5e78583a20879a0bf3b36",
+    "resolver": "manual-url",
+    "width": 5000,
+    "height": 3334
   },
   "jorbit-vivas": {
     "file": "jorbit-vivas.jpg",
@@ -937,6 +1021,13 @@
     "width": 1200,
     "height": 1800
   },
+  "linus-karlsson": {
+    "file": "linus-karlsson.jpg",
+    "url": "https://assets.nhle.com/mugs/actionshots/1296x729/8481024.jpg",
+    "resolver": "nhl-cdn-action-hero",
+    "width": 1296,
+    "height": 729
+  },
   "lucas-raymond": {
     "file": "lucas-raymond.jpg",
     "url": "https://assets.nhle.com/mugs/actionshots/1296x729/8482078.jpg",
@@ -957,6 +1048,13 @@
     "resolver": "manual-url",
     "width": 1200,
     "height": 675
+  },
+  "luke-evangelista": {
+    "file": "luke-evangelista.jpg",
+    "url": "https://assets.nhle.com/mugs/actionshots/1296x729/8482146.jpg",
+    "resolver": "nhl-cdn-action-hero",
+    "width": 1296,
+    "height": 729
   },
   "luke-hughes": {
     "file": "luke-hughes.jpg",
@@ -1210,6 +1308,13 @@
     "width": 1296,
     "height": 729
   },
+  "neemias-queta": {
+    "file": "neemias-queta.png",
+    "url": "https://sportshub.cbsistatic.com/i/2026/03/03/ffa448cb-2f36-42a2-8af8-9a1f6b10774a/neemias-queta-getty.png",
+    "resolver": "manual-url",
+    "width": 1920,
+    "height": 1080
+  },
   "nick-fortes": {
     "file": "nick-fortes.jpg",
     "url": "https://img.mlbstatic.com/mlb-photos/image/upload/w_1200,q_auto:good,f_jpg/v1/people/663743/action/vertical/current",
@@ -1280,6 +1385,13 @@
     "width": 1600,
     "height": 900
   },
+  "pontus-holmberg": {
+    "file": "pontus-holmberg.jpg",
+    "url": "https://assets.nhle.com/mugs/actionshots/1296x729/8480995.jpg",
+    "resolver": "nhl-cdn-action-hero",
+    "width": 1296,
+    "height": 729
+  },
   "rae-burrell": {
     "file": "rae-burrell.jpg",
     "url": null,
@@ -1349,6 +1461,13 @@
     "resolver": "unknown (manifest lost 2026-09-30)",
     "width": 1200,
     "height": 1800
+  },
+  "sam-colangelo": {
+    "file": "sam-colangelo.jpg",
+    "url": "https://assets.nhle.com/mugs/actionshots/1296x729/8482118.jpg",
+    "resolver": "nhl-cdn-action-hero",
+    "width": 1296,
+    "height": 729
   },
   "sam-laporta": {
     "file": "sam-laporta.jpg",
@@ -1511,6 +1630,13 @@
     "width": 1296,
     "height": 729
   },
+  "victor-wembanyama": {
+    "file": "victor-wembanyama.jpg",
+    "url": "https://foxsanantonio.com/resources/media2/original/full/2400/center/90/c627995b-1a74-469c-ab0e-b4c43968387e-GettyImages2268065524.jpg",
+    "resolver": "manual-url",
+    "width": 2400,
+    "height": 1601
+  },
   "vladimir-guerrero-jr": {
     "file": "vladimir-guerrero-jr.jpg",
     "url": null,
@@ -1524,6 +1650,13 @@
     "resolver": "unknown (manifest lost 2026-09-30)",
     "width": 1763,
     "height": 1176
+  },
+  "walker-kessler": {
+    "file": "walker-kessler.jpg",
+    "url": "https://images2.minutemediacdn.com/image/upload/q_auto,f_jpg/images/GettyImages/mmsport/229/01m5jdhbmw28tcmn267w.jpg",
+    "resolver": "manual-url",
+    "width": 3169,
+    "height": 4754
   },
   "yandy-diaz": {
     "file": "yandy-diaz.jpg",

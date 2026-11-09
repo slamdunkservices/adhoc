@@ -1,5 +1,5 @@
 {
-  "_comment": "MLB jersey numbers, keyed by StatsAPI player_id (the `player_id` column in 02_curated/players/current.csv). The curated MLB data carries no jersey column anywhere, so each number costs one web lookup the first time; cache it here and it never costs one again. WNBA needs no entries — rosters/current.csv carries JERSEY_NUMBER directly. Only add a number you have actually looked up: a wrong jersey goes straight onto a card, and a missing entry is handled (player_brief.py reports `jersey: null` and tells you to look it up), whereas a confidently wrong one is not.",
+  "_comment": "MLB jersey numbers, keyed by StatsAPI player_id (the `player_id` column in 02_curated/players/current.csv). The curated MLB data carries no jersey column anywhere, so each number costs one web lookup the first time; cache it here and it never costs one again. WNBA needs no entries \u2014 rosters/current.csv carries JERSEY_NUMBER directly. Only add a number you have actually looked up: a wrong jersey goes straight onto a card, and a missing entry is handled (player_brief.py reports `jersey: null` and tells you to look it up), whereas a confidently wrong one is not.",
   "514888": "27",
   "521692": "13",
   "545361": "27",
@@ -86,5 +86,11 @@
   "nba:1627749": "5",
   "nba:1643509": "15",
   "nba:1629027": "3",
-  "nba:1642863": "10"
+  "nba:1642863": "10",
+  "nba:1629632": "3",
+  "nba:1630245": "13",
+  "nba:1643407": "4",
+  "nba:1631117": "14",
+  "nba:1630228": "24",
+  "nba:1643415": "0"
 }

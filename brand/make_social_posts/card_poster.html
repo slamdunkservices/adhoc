@@ -90,8 +90,8 @@ html,body { background:#000; }
 .stage{ position:relative; flex:1; }
 
 .panel{
-  position:absolute; top:10px; left:50%; transform:translateX(-50%);
-  width:530px; height:930px;
+  position:absolute; top:6px; left:50%; transform:translateX(-50%);
+  width:610px; height:990px;
   border-radius:18px; overflow:hidden;
   border:1.5px solid rgba(var(--accent-rgb),.55);
   box-shadow:0 0 0 1px rgba(0,0,0,.75), 0 0 46px rgba(var(--accent-rgb),.18),
@@ -112,36 +112,36 @@ html,body { background:#000; }
              transparent 52%, rgba(4,4,4,.86) 88%, rgba(4,4,4,.96) 100%);
 }
 .who{ position:absolute; left:0; right:0; bottom:26px; padding:0 24px; text-align:center; }
-.name{ font-weight:800; font-size:56px; line-height:.9; color:#fff; text-shadow:0 3px 22px rgba(0,0,0,.9); }
+.name{ font-weight:800; font-size:60px; line-height:.9; color:#fff; text-shadow:0 3px 22px rgba(0,0,0,.9); }
 .meta{ margin-top:8px; font-weight:600; font-size:20px; letter-spacing:.14em; color:var(--cyan); }
 .meta b{ color:#e9ecef; font-weight:700; }
 
 /* the flanking price columns — model on the left, what's on the board on the
    right, the panel between them doing the arguing */
 .side{
-  position:absolute; top:0; bottom:0; width:258px;
+  position:absolute; top:0; bottom:0; width:212px;
   display:flex; flex-direction:column; justify-content:center; text-align:center;
 }
 .side-l{ left:22px; }
 .side-r{ right:22px; }
 .side-k{ font-weight:700; font-size:16px; letter-spacing:.24em; color:var(--muted); }
-.side-v{ margin-top:6px; font-weight:800; font-size:64px; line-height:.92; color:#dfe3e7; }
+.side-v{ margin-top:6px; font-weight:800; font-size:58px; line-height:.92; color:#dfe3e7; }
 .side-r .side-k{ color:var(--accent-soft); }
 .side-r .side-v{
-  font-size:88px; color:var(--accent);
+  font-size:78px; color:var(--accent);
   text-shadow:0 0 22px rgba(var(--accent-rgb),.55), 0 0 70px rgba(var(--accent-rgb),.35);
 }
 .side-book{
-  display:inline-block; margin:0 auto 14px; font-weight:800; font-size:19px; letter-spacing:.20em;
+  display:inline-block; margin:0 auto 12px; font-weight:800; font-size:16px; letter-spacing:.18em;
   color:var(--accent); border:1.5px solid rgba(var(--accent-rgb),.6); border-radius:999px;
-  padding:7px 15px 5px; box-shadow:0 0 20px rgba(var(--accent-rgb),.20);
+  padding:6px 12px 4px; box-shadow:0 0 20px rgba(var(--accent-rgb),.20);
 }
 .side-rule{ width:64px; height:1.5px; margin:22px auto; background:#2a2a2a; }
 .side-stake-k{ font-weight:700; font-size:16px; letter-spacing:.24em; color:var(--muted); }
 .side-stake-v{ margin-top:5px; font-weight:800; font-size:44px; line-height:1; color:#e9ecef; }
 
 /* ── the pick, on its own band under the panel ── */
-.pick{ text-align:center; padding:0 60px; margin-top:6px; }
+.pick{ text-align:center; padding:0 60px; margin-top:4px; }
 .pick-line{ display:flex; align-items:center; justify-content:center; gap:16px; }
 .pick-text{ font-weight:800; font-size:58px; line-height:.92; color:#fff; letter-spacing:.02em; }
 .chip{
@@ -152,7 +152,7 @@ html,body { background:#000; }
 .note{ margin-top:10px; font-weight:500; font-size:21px; color:var(--muted); }
 
 /* ── footer ── */
-.footer{ display:flex; align-items:center; justify-content:space-between; padding:22px 44px 26px; }
+.footer{ display:flex; align-items:center; justify-content:space-between; padding:16px 44px 24px; }
 .site{ font-weight:800; font-size:28px; letter-spacing:.03em; color:var(--green); text-shadow:0 0 16px rgba(57,255,20,.4); }
 .disc{ font-family:system-ui,sans-serif; font-size:15px; letter-spacing:.02em; color:#6b7075; }
 

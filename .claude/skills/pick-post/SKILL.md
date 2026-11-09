@@ -239,6 +239,17 @@ frames and three accents exist so a week of posts doesn't read as one template
 on repeat. Frame choice is driven by the photo (README §"Tuning the photo"),
 but among workable frames, take the one used least recently.
 
+**The photo carries the card.** Set 2026-11-09 — *"make the images take up
+more of the post space"*. Every frame's photo window grew (base band 748→880,
+ticket circle 462→640, split column 592→660, poster panel 530×930→610×990,
+fullbleed's scrim pulled down to the bottom half) and the type under it got
+tighter. Pick the photo and the crop so the player fills that window: a tight
+action frame beats a wide one with the player small in it, and a crop that
+leaves dead photo above the head wastes the space this change bought. In prob
+mode the number is **one rectangle** on `base`, `fullbleed`, `split` and
+`ticket` — percentage, `1 IN N` and the model label together — so there is no
+second tile to balance against; `poster` keeps its two flanking columns.
+
 **`bigprice` is retired — never pick it.** The rotation is `base`,
 `fullbleed`, `split`, `ticket`, `poster`. Corrected on Tatis: *"the tatis frame
 was crappy... i don't like the 'GIANT NUMBER over faint image' design moving
@@ -813,8 +824,14 @@ Building more than one? Add `--contact-sheet` and review them together in
 
 Then **look at the render** and tune `photo_pos` / `photo_size` /
 `photo_filter` until the crop is right — head clear of the top edge, subject out
-from under the scrim, type legible over the photo. Don't hand over a card you
-haven't viewed.
+from under the scrim, type legible over the photo, and the player *filling* the
+photo window rather than floating small in it (rule 5). Don't hand over a card
+you haven't viewed.
+
+If Chrome hangs on the first card and the batch never prints a line, check for
+a stray headless Chrome from an earlier render (`pgrep -fl headless=new`) — two
+instances share one headless profile and the second waits on the first's
+lock. Kill the stray one and re-run.
 
 Delete any trial configs/photos you made along the way.
 
