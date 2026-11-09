@@ -14,6 +14,7 @@ Three subprojects, each with its own README:
 | `brand/eddm_mailer/` | `build_mailer.py` renders `mailer.json` into a print-ready two-sided 9×6.25 EDDM postcard PDF (USPS indicia + simplified address built in) plus 300-dpi proofs |
 | `brand/chatgpt_ad/` | `build_ad.py` renders `ad.json` into the square image, favicon and copy sheet for a ChatGPT chat-card ad |
 | `brand/whop_banner/` | `build_banner.py` renders `banner.json` into the 1200×630 PNG banner for the Whop storefront — the EDDM mailer's front, re-proportioned |
+| `brand/x_ad/` | `build_ad.py` renders `ad.json` into a basketball-themed X promoted ad — 1200×628 website card, 1200×1200 square, post copy — plus the X gambling-policy checklist |
 | `bet_tracking/` | R scripts over the tracked-bet spreadsheets in `NBA/` and `WNBA/` |
 
 ## Skills
@@ -83,6 +84,8 @@ has its own variables:
 `brand/chatgpt_ad/` likewise — `ad.json` in, `out/` out.
 
 `brand/whop_banner/` likewise — `banner.json` in, `out/` out.
+
+`brand/x_ad/` likewise — `ad.json` in, `out/` out.
 
 ### Brand assets
 

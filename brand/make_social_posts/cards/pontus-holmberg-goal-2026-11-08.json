@@ -1,0 +1,18 @@
+{
+  "slug": "pontus-holmberg-goal-2026-11-08",
+  "template": "ticket",
+  "accent": "green",
+  "photo": "photos/pontus-holmberg.jpg",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL",
+  "name": "PONTUS HOLMBERG",
+  "team": "TAMPA BAY",
+  "jersey": "29",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+471",
+  "note": "@ WPG \u00b7 6:00 PM ET",
+  "photo_preset": "auto",
+  "photo_size": "auto 160%",
+  "photo_pos": "62% 18%"
+}

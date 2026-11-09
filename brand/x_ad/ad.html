@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slam Dunk Bets — X ad</title>
+<link rel="stylesheet" href="../make_social_posts/fonts.css">
+<style>
+  /* One template, two frames. body.card = 1200 × 628 website card (type left,
+     photo right behind a diagonal); body.square = 1200 × 1200 (photo on top,
+     type below). Brand colors from ../social_style_guide.md §1. */
+  :root{
+    --green:#39ff14; --cyan:#00e5ff; --pink:#ff3ea5;
+    --ink:#0a0a0a; --white:#ffffff; --off:#f2f4f5; --muted:#b9c0c6;
+    --font:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  }
+  html,body{ margin:0; padding:0; background:var(--ink); }
+  body{ font-family:var(--font); color:var(--white); -webkit-font-smoothing:antialiased; }
+  .ad{ position:relative; width:{{W}}px; height:{{H}}px; overflow:hidden; background:var(--ink); }
+
+  .photo{ position:absolute; background-image:url("{{photo_url}}"); background-repeat:no-repeat;
+          filter:{{photo_filter}}; }
+  .veil{ position:absolute; pointer-events:none; }
+  .edge{ position:absolute; pointer-events:none; }
+
+  .logo svg{ height:100%; width:auto; display:block; }
+  .kicker{ font-weight:700; letter-spacing:.2em; color:var(--cyan); }
+  .headline{ font-weight:800; line-height:.88; letter-spacing:.005em; }
+  .headline span{ display:block; }
+  .headline .l2{ color:var(--green); }
+  .body{ margin:0; font-weight:500; color:var(--off); }
+  .cta{ display:inline-flex; align-items:center; gap:.5em; font-weight:800; letter-spacing:.08em;
+        color:var(--ink); background:var(--green); border-radius:999px; }
+  .cta .arrow{ font-weight:800; }
+  .foot{ position:absolute; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between;
+         border-top:1.5px solid rgba(255,255,255,.16); }
+  .url{ font-weight:800; letter-spacing:.02em; color:var(--white); }
+  .url b{ color:var(--green); font-weight:800; }
+  .handle{ font-weight:600; letter-spacing:.04em; color:var(--muted); }
+  .legal{ font-weight:600; letter-spacing:.06em; color:var(--white); }
+
+  /* ---------- 1200 × 628 website card ---------- */
+  body.card .photo{ top:0; bottom:0; right:0; width:600px;
+    background-size:auto 128%; background-position:44% 58%; }
+  body.card .veil{ top:0; bottom:0; right:0; width:600px;
+    background:linear-gradient(90deg, rgba(10,10,10,.55) 0%, rgba(10,10,10,0) 30%); }
+  body.card .edge{ top:0; bottom:0; left:540px; width:150px;
+    background:linear-gradient(to bottom right, var(--ink) 49.6%, transparent 50%); }
+  body.card .edge::after{ content:""; position:absolute; inset:0;
+    background:linear-gradient(to bottom right, transparent 49.4%, var(--green) 49.6%, var(--green) 50.2%, transparent 50.4%); }
+  body.card .logo{ position:absolute; left:30px; top:26px; height:116px; }
+  body.card .text{ position:absolute; left:52px; top:156px; width:600px; }
+  body.card .kicker{ font-size:17px; }
+  body.card .headline{ margin-top:8px; font-size:98px; }
+  body.card .body{ margin-top:14px; width:520px; font-size:22px; line-height:1.22; }
+  body.card .cta{ margin-top:20px; font-size:20px; padding:11px 22px; }
+  body.card .foot{ left:0; right:0; bottom:0; height:58px; padding:0 52px; background:var(--ink); }
+  body.card .url{ font-size:28px; }
+  body.card .handle{ font-size:18px; }
+  body.card .legal{ font-size:16px; }
+
+  /* ---------- 1200 × 1200 square ---------- */
+  body.square .photo{ left:0; right:0; top:0; height:740px;
+    background-size:cover; background-position:52% 60%; }
+  body.square .veil{ left:0; right:0; top:0; height:740px;
+    background:linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,0) 22%, rgba(10,10,10,0) 70%, rgba(10,10,10,1) 100%); }
+  body.square .edge{ left:0; right:0; top:640px; height:110px;
+    background:linear-gradient(to top right, var(--ink) 49.6%, transparent 50%); }
+  body.square .edge::after{ content:""; position:absolute; inset:0;
+    background:linear-gradient(to top right, transparent 49.3%, var(--green) 49.5%, var(--green) 50.1%, transparent 50.3%); }
+  body.square .logo{ position:absolute; left:28px; top:30px; height:160px; }
+  body.square .text{ position:absolute; left:64px; right:64px; top:748px; }
+  body.square .kicker{ font-size:22px; }
+  body.square .headline{ margin-top:8px; font-size:136px; white-space:nowrap; }
+  body.square .headline span{ display:inline; }
+  body.square .headline .l2{ margin-left:.18em; }
+  body.square .body{ margin-top:14px; width:1040px; font-size:30px; line-height:1.22; }
+  body.square .cta{ margin-top:22px; font-size:26px; padding:14px 30px; }
+  body.square .foot{ left:64px; right:64px; bottom:0; height:84px; }
+  body.square .url{ font-size:40px; }
+  body.square .handle{ font-size:24px; }
+  body.square .legal{ font-size:21px; }
+</style>
+</head>
+<body class="{{frame}}">
+<section class="ad">
+  <div class="photo"></div>
+  <div class="veil"></div>
+  <div class="edge"></div>
+  <div class="logo">{{logo_svg}}</div>
+  <div class="text">
+    <div class="kicker">{{kicker}}</div>
+    <div class="headline"><span class="l1">{{headline_1}}</span><span class="l2">{{headline_2}}</span></div>
+    <p class="body">{{body}}</p>
+    <div class="cta">{{cta}} <span class="arrow">→</span></div>
+  </div>
+  <div class="foot">
+    <div class="url">{{url_name}}<b>{{url_tld}}</b></div>
+    <div class="legal">{{legal}}</div>
+    <div class="handle">{{handle}}</div>
+  </div>
+</section>
+</body>
+</html>

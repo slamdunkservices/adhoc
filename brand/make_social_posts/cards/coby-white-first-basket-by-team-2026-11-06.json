@@ -1,0 +1,31 @@
+{
+  "slug": "coby-white-first-basket-by-team-2026-11-06",
+  "template": "split",
+  "accent": "pink",
+  "photo": "photos/coby-white.jpg",
+  "league": "NBA",
+  "tag_sub": "FIRST BASKET BY TEAM PROP",
+  "name": "COBY WHITE",
+  "team": "CHARLOTTE",
+  "jersey": "3",
+  "chip": "TEAM",
+  "pick_text": "FIRST BASKET BY TEAM",
+  "proj": "+355",
+  "note": "vs BOS · Model: +355 points · +360 FG · best of 2 books",
+  "books": [
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+475",
+      "stake": "1.4u",
+      "best": true
+    },
+    {
+      "book": "FANDUEL",
+      "odds": "+460",
+      "stake": "1.4u"
+    }
+  ],
+  "photo_preset": "auto",
+  "photo_size": "cover",
+  "photo_pos": "48% 40%"
+}

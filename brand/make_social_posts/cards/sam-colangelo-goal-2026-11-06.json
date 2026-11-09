@@ -1,0 +1,34 @@
+{
+  "slug": "sam-colangelo-goal-2026-11-06",
+  "template": "ticket",
+  "accent": "cyan",
+  "photo": "photos/sam-colangelo.jpg",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL PROP",
+  "name": "SAM COLANGELO",
+  "team": "ANAHEIM",
+  "jersey": "12",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+524",
+  "note": "@ CGY · Model: +524 · best of 3 books",
+  "books": [
+    {
+      "book": "FANDUEL",
+      "odds": "+700",
+      "stake": "0.9u",
+      "best": true
+    },
+    {
+      "book": "DRAFTKINGS",
+      "odds": "+650",
+      "stake": "0.7u"
+    },
+    {
+      "book": "FANATICS",
+      "odds": "+650",
+      "stake": "0.7u"
+    }
+  ],
+  "photo_preset": "auto"
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "sdb-x-ad-2026-fall",
+  "landing_url": "https://slamdunk.bet",
+  "_note": "X promoted ad. Sports picks/forecast sites are 'gambling content' under X policy: US-only, X gambling-ads certification first, disclaimer in every ad, landing page must not link to a sportsbook or let anyone place a bet. See README.",
+
+  "image": {
+    "kicker": "MACHINE-LEARNING BASKETBALL PROJECTIONS",
+    "headline_1": "WHO SCORES",
+    "headline_2": "FIRST?",
+    "body": "Our models put a number on every player's chance of scoring the first basket — every game, refreshed every 30 minutes.",
+    "cta": "SEE TONIGHT'S NUMBERS",
+    "url_name": "slamdunk",
+    "url_tld": ".bet",
+    "handle": "@slam_dunk_bets",
+    "legal": "21+ only. Gambling problem? Call 1-800-GAMBLER.",
+    "photo": "photos/hoop-blue-sky.jpg",
+    "photo_filter": "saturate(.85) brightness(.82) contrast(1.08)"
+  },
+
+  "sizes": [
+    {"id": "card", "w": 1200, "h": 628, "use": "Website card (1.91:1) — the format to run for clicks"},
+    {"id": "square", "w": 1200, "h": 1200, "use": "Square (1:1) — image ad or website card"}
+  ],
+
+  "card_headlines": [
+    "Who scores first? Our model has a number.",
+    "First-basket projections for every game",
+    "Basketball projections, refreshed every 30 min"
+  ],
+
+  "post_text": [
+    {
+      "id": "question",
+      "text": "Who scores first tonight? 🏀\n\nOur machine-learning models put a number on it for every player, every game — refreshed every 30 minutes.\n\n21+ only. Gambling problem? Call 1-800-GAMBLER."
+    },
+    {
+      "id": "nerds",
+      "text": "We're data scientists who got a little obsessed with the first basket. 🏀\n\nNow our models project it for every player in every game, and every pick is tracked and graded in public.\n\n21+ only. Gambling problem? Call 1-800-GAMBLER."
+    }
+  ]
+}

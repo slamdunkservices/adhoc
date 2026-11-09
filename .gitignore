@@ -27,3 +27,7 @@ brand/chatgpt_ad/out/
 
 # Rendered Whop storefront banner — rebuildable from banner.json via build_banner.py.
 brand/whop_banner/out/
+
+# Rendered X ad — rebuildable from ad.json via build_ad.py. The source photo in
+# photos/ is CC0 and small, so it IS committed.
+brand/x_ad/out/
