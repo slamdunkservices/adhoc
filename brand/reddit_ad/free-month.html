@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>free-month</title>
+<link rel="stylesheet" href="ads.css">
+<style>
+  .copy { top: 170px; text-align: center; }
+  .copy .tag { margin: 0; }
+  .ticket { position: absolute; z-index: 3; left: 50%; top: 262px; width: 980px; height: 560px; margin-left: -490px; transform: rotate(-5deg);
+            filter: drop-shadow(0 0 26px rgba(57, 255, 20, 0.55)); }
+  .ticket > svg { position: absolute; inset: 0; }
+  .main { position: absolute; left: 56px; top: 0; bottom: 0; width: 650px; display: flex; flex-direction: column; justify-content: center; }
+  .main .k { font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 0.28em; text-transform: uppercase; color: #c3ccc0; margin: 0 0 14px; }
+  .main .a { font-size: 150px; }
+  .main .b { font-size: 300px; margin-top: 4px; }
+  .stub { position: absolute; right: 0; top: 0; bottom: 0; width: 236px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+  .after { position: absolute; z-index: 4; left: 60px; right: 60px; bottom: 124px; margin: 0; text-align: center; font-size: 42px; font-weight: 600; color: #e8e8e8; }
+</style></head>
+<body><div class="ad">
+  <div class="top">
+    <div class="brand">Slam Dunk <span class="pill">Bets</span></div>
+    <div class="badge">30 days free</div>
+  </div>
+  <div class="copy"><p class="tag">NBA · NFL · NHL prop picks in Discord</p></div>
+  <div class="ticket">
+    <!-- Ticket outline with a notch above and below the perforation at x=744. -->
+    <svg width="980" height="560" viewBox="0 0 980 560" aria-hidden="true">
+      <defs><linearGradient id="tk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#143a0d"></stop><stop offset="1" stop-color="#0a1408"></stop></linearGradient></defs>
+      <path d="M36 6H712A32 32 0 0 0 776 6H944A30 30 0 0 1 974 36V524A30 30 0 0 1 944 554H776A32 32 0 0 0 712 554H36A30 30 0 0 1 6 524V36A30 30 0 0 1 36 6Z" fill="url(#tk)" stroke="#39ff14" stroke-width="8" stroke-linejoin="round"></path>
+      <path d="M744 58V502" stroke="#39ff14" stroke-width="6" stroke-dasharray="4 20" stroke-linecap="round"></path>
+    </svg>
+    <div class="main">
+      <p class="k">Admit one</p>
+      <p class="display a" data-fit="630">First month</p>
+      <p class="display b green" data-fit="630">Free</p>
+    </div>
+    <div class="stub">
+      <svg width="120" height="120" viewBox="-17 -17 34 34"><g class="neon" stroke-width="1.8"><circle r="14"></circle><path d="M0 -14V14M-14 0H14M-9.9 -9.9C-3.5 -3.5 -3.5 3.5 -9.9 9.9M9.9 -9.9C3.5 -3.5 3.5 3.5 9.9 9.9"></path></g></svg>
+      <svg width="120" height="120" viewBox="-17 -17 34 34"><g class="neon" stroke-width="1.8" transform="rotate(-32)"><ellipse rx="16" ry="9.5"></ellipse><path d="M-5.5 0H5.5M-3.3 -2.4V2.4M0 -2.4V2.4M3.3 -2.4V2.4"></path><path d="M-12.5 -4.5Q-10.5 0 -12.5 4.5M12.5 -4.5Q10.5 0 12.5 4.5"></path></g></svg>
+      <svg width="120" height="100" viewBox="-17 -14 34 28"><g class="neon" stroke-width="1.8"><ellipse cy="-4.5" rx="14" ry="5"></ellipse><path d="M-14 -4.5V4.5A14 5 0 0 0 14 4.5V-4.5"></path></g></svg>
+    </div>
+  </div>
+  <p class="after">Then from $19.99 a week. Cancel anytime.</p>
+  <div class="foot"><b>slamdunk.bet</b><span>21+ · Picks, not a sportsbook</span></div>
+</div><script src="fit.js"></script>
+</body></html>

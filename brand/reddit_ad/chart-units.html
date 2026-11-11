@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>chart-units</title>
+<link rel="stylesheet" href="ads.css">
+<style>
+  .copy .big { font-size: 262px; }
+  .copy .mid { font-size: 124px; margin-top: 8px; }
+  .copy .small { max-width: 560px; }
+  #chart { position: absolute; z-index: 2; left: 0; top: 0; }
+  .grid line { stroke: #ffffff; stroke-opacity: 0.07; stroke-width: 2; }
+  .grid text { fill: #7d857b; font: 600 26px system-ui, sans-serif; }
+</style></head>
+<body><div class="ad no-shade">
+  <div class="top">
+    <div class="brand">Slam Dunk <span class="pill">Bets</span></div>
+    <div class="badge">First month free</div>
+  </div>
+  <div class="copy">
+    <p class="display big green">8,000+</p>
+    <p class="display mid">Net units</p>
+    <p class="small">Every pick graded and tracked since 2021</p>
+  </div>
+  <svg id="chart" width="1080" height="1080" viewBox="0 0 1080 1080" aria-hidden="true">
+    <defs>
+      <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#39ff14" stop-opacity="0.34"></stop>
+        <stop offset="1" stop-color="#39ff14" stop-opacity="0"></stop>
+      </linearGradient>
+      <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="9" result="b"></feGaussianBlur>
+        <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+      </filter>
+    </defs>
+    <g class="grid" id="grid"></g>
+    <path id="fill" fill="url(#area)"></path>
+    <path id="line" class="neon" stroke-width="9" filter="url(#glow)"></path>
+    <g id="end"></g>
+  </svg>
+  <div class="foot"><b>slamdunk.bet</b><span>21+ · Picks, not a sportsbook</span></div>
+</div>
+<script src="units-series.js"></script>
+<script>
+  // Plot area: x 0..1020 (the line starts at the left edge), y 320 (latest total) down to 950 (zero).
+  const pts = window.UNITS_SERIES, last = pts[pts.length - 1];
+  const X0 = 0, X1 = 1012, Y0 = 940, Y1 = 300;
+  const x = (d) => X0 + (d / last[0]) * (X1 - X0), y = (u) => Y0 - (u / last[1]) * (Y0 - Y1);
+  const d = pts.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1)).join("");
+  document.getElementById("line").setAttribute("d", d);
+  document.getElementById("fill").setAttribute("d", d + `L${X1} ${Y0 + 40}L${X0} ${Y0 + 40}Z`);
+  // Year ticks at each January 1.
+  const start = new Date(window.UNITS_START + "T00:00:00Z");
+  let g = "";
+  for (let yr = 2022; yr <= 2026; yr++) {
+    const days = (Date.UTC(yr, 0, 1) - start) / 864e5, px = x(days);
+    g += `<line x1="${px}" y1="${Y0 - 70}" x2="${px}" y2="${Y0 + 12}"></line><text x="${px + 10}" y="${Y0 + 44}">${yr}</text>`;
+  }
+  document.getElementById("grid").innerHTML = g;
+  const ex = x(last[0]), ey = y(last[1]);
+  document.getElementById("end").innerHTML =
+    `<circle cx="${ex}" cy="${ey}" r="34" fill="#39ff14" opacity="0.16"></circle>` +
+    `<circle cx="${ex}" cy="${ey}" r="20" fill="#39ff14" opacity="0.3"></circle>` +
+    `<circle cx="${ex}" cy="${ey}" r="11" fill="#eaffea" filter="url(#glow)"></circle>`;
+</script>
+</body></html>

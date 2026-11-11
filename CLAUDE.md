@@ -15,6 +15,7 @@ Three subprojects, each with its own README:
 | `brand/chatgpt_ad/` | `build_ad.py` renders `ad.json` into the square image, favicon and copy sheet for a ChatGPT chat-card ad |
 | `brand/whop_banner/` | `build_banner.py` renders `banner.json` into the 1200×630 PNG banner for the Whop storefront — the EDDM mailer's front, re-proportioned |
 | `brand/x_ad/` | `build_ad.py` renders `ad.json` into a basketball-themed X promoted ad — 1200×628 website card, 1200×1200 square, post copy — plus the X gambling-policy checklist |
+| `brand/reddit_ad/` | `build.py` renders each `<slug>.html` into a 1080×1080 Reddit ad image (NBA, NFL, NHL, free month, units chart). Copy and numbers must match the site repo's FAQ and `free-trial.qmd` |
 | `bet_tracking/` | R scripts over the tracked-bet spreadsheets in `NBA/` and `WNBA/` |
 
 ## Skills
@@ -86,6 +87,8 @@ has its own variables:
 `brand/whop_banner/` likewise — `banner.json` in, `out/` out.
 
 `brand/x_ad/` likewise — `ad.json` in, `out/` out.
+
+`brand/reddit_ad/` likewise — `<slug>.html` in, `out/` out.
 
 ### Brand assets
 

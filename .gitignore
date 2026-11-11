@@ -31,3 +31,6 @@ brand/whop_banner/out/
 # Rendered X ad — rebuildable from ad.json via build_ad.py. The source photo in
 # photos/ is CC0 and small, so it IS committed.
 brand/x_ad/out/
+
+# Rendered Reddit ads — rebuildable from the <slug>.html pages via build.py.
+brand/reddit_ad/out/

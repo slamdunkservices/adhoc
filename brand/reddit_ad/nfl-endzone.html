@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>nfl-endzone</title>
+<link rel="stylesheet" href="ads.css">
+<style>
+  .copy .big { font-size: 250px; }
+  .copy .mid { font-size: 128px; margin-top: 10px; }
+  .arc { position: absolute; z-index: 3; left: 0; top: 0; }
+  .hero { left: 50%; margin-left: -120px; bottom: 320px; }
+  .ez { font: 800 150px "Avenir Next Condensed", "Arial Narrow", sans-serif; letter-spacing: 0.22em; fill: #39ff14; opacity: 0.85; }
+  .num { font: 800 120px "Avenir Next Condensed", "Arial Narrow", sans-serif; letter-spacing: 0.3em; fill: #39ff14; opacity: 0.6; }
+</style></head>
+<body><div class="ad" style="--stage: 580px">
+  <div class="top">
+    <div class="brand">Slam Dunk <span class="pill">Bets</span></div>
+    <div class="badge">First month free</div>
+  </div>
+  <div class="copy">
+    <p class="tag">NFL touchdown scorer picks</p>
+    <p class="display big green" data-fit="960">Anytime TD</p>
+    <p class="display mid" data-fit="960">+ first TD picks</p>
+  </div>
+  <div class="stage"><div class="floor">
+    <!-- Goal-line end of a football field from above at 24px per yard: end zone at the top, a line every 5 yards. -->
+    <svg viewBox="0 0 1600 1200" aria-hidden="true">
+      <rect x="160" y="60" width="1280" height="240" fill="#39ff14" opacity="0.13"></rect>
+      <text class="ez" x="800" y="232" text-anchor="middle">SLAM DUNK</text>
+      <g class="neon" stroke-width="7">
+        <path d="M160 1200V60H1440V1200"></path>
+        <path d="M160 300H1440" stroke-width="12"></path>
+        <path d="M160 420H1440M160 540H1440M160 660H1440M160 780H1440M160 900H1440M160 1020H1440M160 1140H1440"></path>
+      </g>
+      <g fill="none" stroke="#39ff14" stroke-width="22" stroke-dasharray="5 19" opacity="0.9">
+        <path d="M726 318V1200M874 318V1200M178 318V1200M1422 318V1200"></path>
+      </g>
+      <text class="num" x="330" y="582" text-anchor="middle">10</text>
+      <text class="num" x="1270" y="582" text-anchor="middle">10</text>
+      <text class="num" x="330" y="822" text-anchor="middle">20</text>
+      <text class="num" x="1270" y="822" text-anchor="middle">20</text>
+    </svg>
+  </div></div>
+  <div class="fade"></div>
+  <svg class="arc" width="1080" height="1080" viewBox="0 0 1080 1080" aria-hidden="true"><path d="M40 1010Q230 470 452 640" fill="none" stroke="#39ff14" stroke-width="7" stroke-dasharray="4 26" stroke-linecap="round" opacity="0.9"></path></svg>
+  <svg class="hero" width="240" height="240" viewBox="-19 -19 38 38" aria-hidden="true">
+    <g transform="rotate(-32)">
+      <ellipse rx="16" ry="9.5" fill="#0a0a0a"></ellipse>
+      <g class="neon" stroke-width="1.5"><ellipse rx="16" ry="9.5"></ellipse><path d="M-5.5 0H5.5M-3.3 -2.4V2.4M0 -2.4V2.4M3.3 -2.4V2.4"></path><path d="M-12.5 -4.5Q-10.5 0 -12.5 4.5M12.5 -4.5Q10.5 0 12.5 4.5"></path></g>
+    </g>
+  </svg>
+  <div class="foot"><b>slamdunk.bet</b><span>21+ · Picks, not a sportsbook</span></div>
+</div><script src="fit.js"></script>
+</body></html>
