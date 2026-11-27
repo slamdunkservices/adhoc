@@ -1,0 +1,18 @@
+{
+  "slug": "josh-giddey-first-three-2026-11-16",
+  "template": "poster",
+  "accent": "green",
+  "photo": "photos/josh-giddey.jpg",
+  "league": "NBA",
+  "tag_sub": "FIRST THREE",
+  "name": "JOSH GIDDEY",
+  "team": "CHICAGO",
+  "jersey": "3",
+  "chip": "1ST 3",
+  "pick_text": "FIRST THREE",
+  "proj": "+1008",
+  "note": "@ CLE · 7:00 PM ET",
+  "photo_preset": "auto",
+  "photo_size": "auto 118%",
+  "photo_pos": "48% 10%"
+}

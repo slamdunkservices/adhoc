@@ -1,0 +1,18 @@
+{
+  "slug": "jericho-sims-first-dunk-2026-11-18",
+  "template": "poster",
+  "accent": "pink",
+  "photo": "photos/jericho-sims.jpg",
+  "league": "NBA",
+  "tag_sub": "FIRST DUNK",
+  "name": "JERICHO SIMS",
+  "team": "MILWAUKEE",
+  "jersey": "00",
+  "chip": "DUNK",
+  "pick_text": "FIRST DUNK",
+  "proj": "+212",
+  "note": "@ MIA · 7:00 PM ET",
+  "photo_preset": "auto",
+  "photo_size": "auto 112%",
+  "photo_pos": "36% 0%"
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "matt-boldy-goal-2026-11-27",
+  "template": "ticket",
+  "accent": "cyan",
+  "photo": "photos/matt-boldy.jpg",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL",
+  "name": "MATT BOLDY",
+  "team": "MINNESOTA",
+  "jersey": "12",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+145",
+  "note": "vs COL · 4:00 PM ET",
+  "photo_preset": "auto",
+  "photo_size": "auto 128%",
+  "photo_pos": "62% 30%"
+}

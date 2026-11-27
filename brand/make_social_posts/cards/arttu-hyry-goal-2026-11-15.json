@@ -1,0 +1,18 @@
+{
+  "slug": "arttu-hyry-goal-2026-11-15",
+  "template": "ticket",
+  "accent": "pink",
+  "photo": "photos/arttu-hyry.png",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL",
+  "name": "ARTTU HYRY",
+  "team": "DALLAS",
+  "jersey": "25",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+487",
+  "note": "vs FLA · 8:00 PM ET",
+  "photo_preset": "auto",
+  "photo_size": "auto 165%",
+  "photo_pos": "46% 3%"
+}

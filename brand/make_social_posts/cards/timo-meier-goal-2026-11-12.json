@@ -1,0 +1,16 @@
+{
+  "slug": "timo-meier-goal-2026-11-12",
+  "template": "base",
+  "accent": "cyan",
+  "photo": "photos/timo-meier.jpg",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL",
+  "name": "TIMO MEIER",
+  "team": "NEW JERSEY",
+  "jersey": "28",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+216",
+  "pick_sub": "vs WSH · 7:00 PM ET",
+  "photo_preset": "auto"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "karlo-matkovic-first-basket-by-team-2026-11-11",
+  "template": "ticket",
+  "accent": "cyan",
+  "photo": "photos/karlo-matkovic.jpg",
+  "league": "NBA",
+  "tag_sub": "FIRST BASKET BY TEAM",
+  "name": "KARLO MATKOVIĆ",
+  "team": "NEW ORLEANS",
+  "jersey": "17",
+  "chip": "TEAM",
+  "pick_text": "FIRST BASKET BY TEAM",
+  "proj": "+467",
+  "note": "vs BKN · 8:00 PM ET",
+  "photo_preset": "auto"
+}

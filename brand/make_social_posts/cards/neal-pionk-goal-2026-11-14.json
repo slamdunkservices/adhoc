@@ -1,0 +1,18 @@
+{
+  "slug": "neal-pionk-goal-2026-11-14",
+  "template": "ticket",
+  "accent": "cyan",
+  "photo": "photos/neal-pionk.jpg",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL",
+  "name": "NEAL PIONK",
+  "team": "WINNIPEG",
+  "jersey": "4",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+580",
+  "note": "@ CHI · 3:30 PM ET",
+  "photo_preset": "auto",
+  "photo_size": "auto 108%",
+  "photo_pos": "66% 40%"
+}

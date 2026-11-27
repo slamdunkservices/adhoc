@@ -1,0 +1,16 @@
+{
+  "slug": "mitch-marner-goal-2026-11-13",
+  "template": "base",
+  "accent": "pink",
+  "photo": "photos/mitch-marner.jpg",
+  "league": "NHL",
+  "tag_sub": "ANYTIME GOAL",
+  "name": "MITCH MARNER",
+  "team": "VEGAS",
+  "jersey": "93",
+  "chip": "AGS",
+  "pick_text": "GOAL",
+  "proj": "+216",
+  "pick_sub": "vs NSH · 10:00 PM ET",
+  "photo_preset": "auto"
+}

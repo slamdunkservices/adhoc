@@ -1,0 +1,16 @@
+{
+  "slug": "matas-buzelis-first-dunk-2026-11-20",
+  "template": "base",
+  "accent": "pink",
+  "photo": "photos/matas-buzelis.jpg",
+  "league": "NBA",
+  "tag_sub": "FIRST DUNK",
+  "name": "MATAS BUZELIS",
+  "team": "CHICAGO",
+  "jersey": "14",
+  "chip": "DUNK",
+  "pick_text": "FIRST DUNK",
+  "proj": "+421",
+  "pick_sub": "vs WAS · 8:00 PM ET",
+  "photo_preset": "auto"
+}
