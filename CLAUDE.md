@@ -14,7 +14,8 @@ Three subprojects, each with its own README:
 | `brand/eddm_mailer/` | `build_mailer.py` renders `mailer.json` into a print-ready two-sided 9×6.25 EDDM postcard PDF (USPS indicia + simplified address built in) plus 300-dpi proofs |
 | `brand/chatgpt_ad/` | `build_ad.py` renders `ad.json` into the square image, favicon and copy sheet for a ChatGPT chat-card ad |
 | `brand/whop_banner/` | `build_banner.py` renders `banner.json` into the 1200×630 PNG banner for the Whop storefront — the EDDM mailer's front, re-proportioned |
-| `brand/x_ad/` | `build_ad.py` renders `ad.json` into a basketball-themed X promoted ad — 1200×628 website card, 1200×1200 square, post copy — plus the X gambling-policy checklist |
+| `brand/whop_ad/` | `build_ad.py` renders each `ads/*.json` into Whop Ads creative (NBA, NFL, NHL, receipts) — 1080×1080 base, 1080×1920 vertical, 1200×628 horizontal, copy sheet with the `POST /ads` body — plus Whop's ad rules. Reuses `x_ad`'s photos and helpers |
+| `brand/x_ad/` | `build_ad.py` renders each `ads/*.json` into an X promoted ad (NBA, NFL, NHL, MLB) — 1200×628 website card, 1200×1200 square, post copy — plus the X gambling-policy checklist |
 | `brand/reddit_ad/` | `build.py` renders each `<slug>.html` into a 1080×1080 Reddit ad image (NBA, NFL, NHL, free month, units chart). Copy and numbers must match the site repo's FAQ and `free-trial.qmd` |
 | `bet_tracking/` | R scripts over the tracked-bet spreadsheets in `NBA/` and `WNBA/` |
 
@@ -86,7 +87,9 @@ has its own variables:
 
 `brand/whop_banner/` likewise — `banner.json` in, `out/` out.
 
-`brand/x_ad/` likewise — `ad.json` in, `out/` out.
+`brand/x_ad/` likewise — `ads/*.json` in, `out/` out.
+
+`brand/whop_ad/` likewise — `ads/*.json` in, `out/` out.
 
 `brand/reddit_ad/` likewise — `<slug>.html` in, `out/` out.
 

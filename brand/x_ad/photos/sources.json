@@ -5,8 +5,84 @@
     "page": "https://commons.wikimedia.org/wiki/File:Freestanding_basketball_net_(Unsplash).jpg",
     "original": "https://unsplash.com/photos/B85A8-GHjoI",
     "artist": "Andy Hu (unsplash.com/@humadethis)",
-    "license": "CC0 1.0 — public domain dedication; commercial use OK, no attribution required",
+    "license": "CC0 1.0 \u2014 public domain dedication; commercial use OK, no attribution required",
     "width": 1920,
     "height": 1276
+  },
+  "ballpark-aerial": {
+    "file": "ballpark-aerial.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Wisconsin_Rapids_baseball_field_for_Northwoods_League.jpg/1920px-Wisconsin_Rapids_baseball_field_for_Northwoods_League.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Wisconsin_Rapids_baseball_field_for_Northwoods_League.jpg",
+    "original": "",
+    "artist": "Wikideas1",
+    "license": "CC0",
+    "width": 1920,
+    "height": 1223
+  },
+  "hockey-goal-sunset": {
+    "file": "hockey-goal-sunset.jpg",
+    "url": "https://images.unsplash.com/photo-1610988609411-1b35eb36b39f?w=2400&q=85&fm=jpg",
+    "page": "https://unsplash.com/photos/red-and-white-net-on-white-metal-fence-during-sunset-PQBWeHKJSJI",
+    "original": "https://unsplash.com/photos/PQBWeHKJSJI",
+    "artist": "Mike Cox (unsplash.com/@iprefermike)",
+    "license": "Unsplash License \u2014 free for commercial use, no attribution required (no selling unaltered copies, no competing image service)",
+    "width": 2400,
+    "height": 1600
+  },
+  "football-uprights": {
+    "file": "football-uprights.jpg",
+    "url": "https://images.unsplash.com/photo-1550881111-7cfde14b8073?w=2400&q=85&fm=jpg",
+    "page": "https://unsplash.com/photos/football-field-during-daytime-9HsRmdogZsU",
+    "original": "https://unsplash.com/photos/9HsRmdogZsU",
+    "artist": "Alek Kalinowski (unsplash.com/@alekversusworld)",
+    "license": "Unsplash License \u2014 free for commercial use, no attribution required (no selling unaltered copies, no competing image service)",
+    "width": 2400,
+    "height": 1600
+  },
+  "tipoff-jump-ball": {
+    "file": "tipoff-jump-ball.jpg",
+    "url": "",
+    "page": "",
+    "original": "",
+    "artist": "UNKNOWN",
+    "license": "UNKNOWN \u2014 supplied in chat 2026-11-17; confirm commercial-use rights before running. Shows identifiable NBA players and a team uniform",
+    "width": 1333,
+    "height": 2000
+  },
+  "goalie-dive-vintage": {
+    "file": "goalie-dive-vintage.jpg",
+    "url": "",
+    "page": "",
+    "original": "",
+    "artist": "UNKNOWN",
+    "license": "Creative Commons per Jim \u2014 supplied in chat 2026-11-19, modification allowed. Exact license and source not recorded: if it is CC BY or BY-SA, attribution is required somewhere (e.g. the post text). Vintage newspaper photo of a goaltender; partial team name on the sweater",
+    "width": 960,
+    "height": 635
+  },
+  "football-run-vintage": {
+    "file": "football-run-vintage.jpg",
+    "url": "",
+    "page": "",
+    "original": "",
+    "artist": "UNKNOWN",
+    "license": "Creative Commons per Jim \u2014 supplied in chat 2026-11-19 (as .webp, converted to JPEG). Exact license and source not recorded: if it is CC BY or BY-SA, attribution is required somewhere. Vintage photo of a ball carrier breaking into the open; jersey numbers and a scoreboard are readable",
+    "width": 919,
+    "height": 695
+  },
+  "football-run-outlined": {
+    "file": "football-run-outlined.jpg",
+    "derived_from": "football-run-vintage.jpg",
+    "how": "swift photos/outline.swift photos/football-run-vintage.jpg photos/football-run-outlined.jpg main 39ff14",
+    "license": "same as football-run-vintage",
+    "width": 1838,
+    "height": 1390
+  },
+  "football-run-outlined-pink": {
+    "file": "football-run-outlined-pink.jpg",
+    "derived_from": "football-run-vintage.jpg",
+    "how": "swift photos/outline.swift photos/football-run-vintage.jpg photos/football-run-outlined-pink.jpg main ff3ea5",
+    "license": "same as football-run-vintage",
+    "width": 1838,
+    "height": 1390
   }
 }

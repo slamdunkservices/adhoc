@@ -10,7 +10,7 @@
      type below). Brand colors from ../social_style_guide.md §1. */
   :root{
     --green:#39ff14; --cyan:#00e5ff; --pink:#ff3ea5;
-    --ink:#0a0a0a; --white:#ffffff; --off:#f2f4f5; --muted:#b9c0c6;
+    --accent:var(--green); --ink:#0a0a0a; --white:#ffffff; --off:#f2f4f5; --muted:#b9c0c6;
     --font:'Barlow Condensed', 'Arial Narrow', sans-serif;
   }
   html,body{ margin:0; padding:0; background:var(--ink); }
@@ -26,7 +26,7 @@
   .kicker{ font-weight:700; letter-spacing:.2em; color:var(--cyan); }
   .headline{ font-weight:800; line-height:.88; letter-spacing:.005em; }
   .headline span{ display:block; }
-  .headline .l2{ color:var(--green); }
+  .headline .l2{ color:var(--accent); }
   .body{ margin:0; font-weight:500; color:var(--off); }
   .cta{ display:inline-flex; align-items:center; gap:.5em; font-weight:800; letter-spacing:.08em;
         color:var(--ink); background:var(--green); border-radius:999px; }
@@ -38,15 +38,24 @@
   .handle{ font-weight:600; letter-spacing:.04em; color:var(--muted); }
   .legal{ font-weight:600; letter-spacing:.06em; color:var(--white); }
 
+  /* optional pieces: an empty "kicker" drops the line; "logo": false drops the logo */
+  .kicker:empty{ display:none; }
+  .kicker:empty + .headline{ margin-top:0 !important; }
+  body.nologo .logo{ display:none; }
+  body.card.nologo .text{ top:50%; margin-top:-29px; transform:translateY(-50%); }
+  body.square.nologo .kicker:empty ~ .headline{ margin-top:30px !important; }
+  body.square.nologo .veil{ background:linear-gradient(180deg, rgba(10,10,10,0) 70%, rgba(10,10,10,1) 100%); }
+
+  body.nocta .cta{ display:none; }
   /* ---------- 1200 × 628 website card ---------- */
   body.card .photo{ top:0; bottom:0; right:0; width:600px;
     background-size:auto 128%; background-position:44% 58%; }
   body.card .veil{ top:0; bottom:0; right:0; width:600px;
-    background:linear-gradient(90deg, rgba(10,10,10,.55) 0%, rgba(10,10,10,0) 30%); }
+    background:linear-gradient(90deg, rgba(10,10,10,.5) 0%, rgba(10,10,10,.3) 12%, rgba(10,10,10,.12) 28%, rgba(10,10,10,0) 48%); }
   body.card .edge{ top:0; bottom:0; left:540px; width:150px;
     background:linear-gradient(to bottom right, var(--ink) 49.6%, transparent 50%); }
   body.card .edge::after{ content:""; position:absolute; inset:0;
-    background:linear-gradient(to bottom right, transparent 49.4%, var(--green) 49.6%, var(--green) 50.2%, transparent 50.4%); }
+    background:linear-gradient(to bottom right, transparent 49.4%, var(--accent) 49.6%, var(--accent) 50.2%, transparent 50.4%); }
   body.card .logo{ position:absolute; left:30px; top:26px; height:116px; }
   body.card .text{ position:absolute; left:52px; top:156px; width:600px; }
   body.card .kicker{ font-size:17px; }
@@ -58,15 +67,29 @@
   body.card .handle{ font-size:18px; }
   body.card .legal{ font-size:16px; }
 
+  /* .narrow ("card_narrow": true): the type stacks in a column under a third
+     of the card and the photo gets the other two thirds, clear of the footer. */
+  body.card.narrow .photo, body.card.narrow .veil{ left:352px; width:auto; bottom:58px; }
+  body.card.narrow .photo{ background-size:cover; background-position:50% 50%; }
+  body.card.narrow .edge{ left:352px; width:40px; bottom:58px; }
+  body.card.narrow .text{ left:30px; width:330px; }
+  body.card.narrow .headline{ font-size:104px; }
+  body.card.narrow .body{ margin-top:18px; width:312px; font-size:29px; line-height:1.18; }
+
   /* ---------- 1200 × 1200 square ---------- */
   body.square .photo{ left:0; right:0; top:0; height:740px;
     background-size:cover; background-position:52% 60%; }
   body.square .veil{ left:0; right:0; top:0; height:740px;
-    background:linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,0) 22%, rgba(10,10,10,0) 70%, rgba(10,10,10,1) 100%); }
+    background:
+      radial-gradient(ellipse 560px 300px at 0 0, rgba(10,10,10,.72) 0%, rgba(10,10,10,.35) 55%, rgba(10,10,10,0) 100%),
+      linear-gradient(180deg, rgba(10,10,10,0) 70%, rgba(10,10,10,1) 100%); }
+  body.square.duo .veil{ background:
+      radial-gradient(ellipse 640px 340px at 0 0, rgba(10,10,10,.94) 0%, rgba(10,10,10,.8) 50%, rgba(10,10,10,0) 100%),
+      linear-gradient(180deg, rgba(10,10,10,0) 70%, rgba(10,10,10,1) 100%); }
   body.square .edge{ left:0; right:0; top:640px; height:110px;
     background:linear-gradient(to top right, var(--ink) 49.6%, transparent 50%); }
   body.square .edge::after{ content:""; position:absolute; inset:0;
-    background:linear-gradient(to top right, transparent 49.3%, var(--green) 49.5%, var(--green) 50.1%, transparent 50.3%); }
+    background:linear-gradient(to top right, transparent 49.3%, var(--accent) 49.5%, var(--accent) 50.1%, transparent 50.3%); }
   body.square .logo{ position:absolute; left:28px; top:30px; height:160px; }
   body.square .text{ position:absolute; left:64px; right:64px; top:748px; }
   body.square .kicker{ font-size:22px; }
@@ -76,12 +99,31 @@
   body.square .body{ margin-top:14px; width:1040px; font-size:30px; line-height:1.22; }
   body.square .cta{ margin-top:22px; font-size:26px; padding:14px 30px; }
   body.square .foot{ left:64px; right:64px; bottom:0; height:84px; }
+  /* .long: headline too wide for one line at 136px, so it takes two and the
+     photo gives up 100px to make room. build_ad.py sets it by length. */
+  body.square.long .photo, body.square.long .veil{ height:640px; }
+  body.square.long .edge{ top:540px; }
+  body.square.long .text{ top:648px; }
+  body.square.long .headline{ font-size:124px; }
+  body.square.long .headline span{ display:block; }
+  body.square.long .headline .l2{ margin-left:0; }
+  body.square.nocta .text{ top:770px; }
+  body.square.long.nocta .text{ top:690px; }
+  body.square.nocta .body{ margin-top:20px; font-size:44px; line-height:1.18; text-wrap:balance; }
+  /* .big ("big": true): larger type everywhere; the square headline always takes two lines */
+  body.card.big .headline{ font-size:128px; }
+  body.card.big .body{ margin-top:18px; width:500px; font-size:30px; line-height:1.2; }
+  body.square.long.big .text{ top:640px; }
+  body.square.long.big .headline{ font-size:160px; }
   body.square .url{ font-size:40px; }
   body.square .handle{ font-size:24px; }
   body.square .legal{ font-size:21px; }
 </style>
+<style>/* per-ad crop overrides from the config's "crop" block */
+{{crop_css}}</style>
 </head>
 <body class="{{frame}}">
+{{photo_defs}}
 <section class="ad">
   <div class="photo"></div>
   <div class="veil"></div>

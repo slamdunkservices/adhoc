@@ -1,0 +1,31 @@
+{
+  "slug": "sdb-whop-receipts",
+  "title": "Brand — every pick graded in public",
+  "landing_url": "https://whop.com/slam-dunk-bets",
+  "_note": "All sports, no photo: the ledger backdrop. Runs year-round.",
+  "image": {
+    "kicker": "MACHINE-LEARNING SPORTS PROJECTIONS",
+    "headline_1": "EVERY PICK.",
+    "headline_2": "EVERY RESULT.",
+    "body": "Projections for basketball, football and hockey. Every pick is tracked, every result is posted — the hits and the misses.",
+    "cta": "SEE HOW IT WORKS",
+    "url_name": "slamdunk",
+    "url_tld": ".bet",
+    "handle": "@slam_dunk_bets",
+    "legal": "21+ only. Gambling problem? Call 1-800-GAMBLER."
+  },
+  "copy": {
+    "primary_texts": [
+      "We post every result, the hits and the misses. Player projections from data scientists. 21+. Call 1-800-GAMBLER.",
+      "No hype. Just models, numbers and a public record of every pick we make. 21+. Call 1-800-GAMBLER."
+    ],
+    "headlines": [
+      "Every pick, graded in public",
+      "Sports picks from data scientists"
+    ],
+    "descriptions": [
+      "The hits and the misses"
+    ],
+    "call_to_action": "learn_more"
+  }
+}

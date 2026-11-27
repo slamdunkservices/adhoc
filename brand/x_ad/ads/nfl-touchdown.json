@@ -1,0 +1,43 @@
+{
+  "slug": "sdb-x-nfl-touchdown",
+  "landing_url": "https://slamdunk.bet",
+  "_note": "Football. In season Sep-Feb.",
+  "image": {
+    "kicker": "MACHINE-LEARNING FOOTBALL PROJECTIONS",
+    "headline_1": "WHO FINDS",
+    "headline_2": "PAYDIRT?",
+    "body": "Our models put a number on every player's chance of scoring a touchdown — every game, refreshed every 30 minutes.",
+    "cta": "SEE THIS WEEK'S NUMBERS",
+    "url_name": "slamdunk",
+    "url_tld": ".bet",
+    "handle": "@slam_dunk_bets",
+    "legal": "21+ only. Gambling problem? Call 1-800-GAMBLER.",
+    "photo": "photos/football-uprights.jpg",
+    "photo_filter": "saturate(.95) brightness(.85) contrast(1.06)"
+  },
+  "crop": {
+    "card": {
+      "size": "cover",
+      "pos": "52% 50%"
+    },
+    "square": {
+      "size": "cover",
+      "pos": "50% 25%"
+    }
+  },
+  "card_headlines": [
+    "Who finds paydirt? Our model has a number.",
+    "Touchdown projections for every player, every game",
+    "Football projections, refreshed every 30 min"
+  ],
+  "post_text": [
+    {
+      "id": "question",
+      "text": "Who finds paydirt this week? 🏈\n\nOur machine-learning models put a number on every player's chance of scoring a touchdown, every game — refreshed every 30 minutes.\n\n21+ only. Gambling problem? Call 1-800-GAMBLER."
+    },
+    {
+      "id": "every",
+      "text": "Every player. Every game. A touchdown probability for each one. 🏈\n\nBuilt by data scientists, refreshed every 30 minutes, and every pick tracked and graded in public.\n\n21+ only. Gambling problem? Call 1-800-GAMBLER."
+    }
+  ]
+}

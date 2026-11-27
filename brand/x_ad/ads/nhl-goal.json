@@ -1,0 +1,43 @@
+{
+  "slug": "sdb-x-nhl-goal",
+  "landing_url": "https://slamdunk.bet",
+  "_note": "Hockey. In season Oct-Jun.",
+  "image": {
+    "kicker": "MACHINE-LEARNING HOCKEY PROJECTIONS",
+    "headline_1": "WHO LIGHTS",
+    "headline_2": "THE LAMP?",
+    "body": "Our models put a number on every skater's chance of scoring a goal — every game, refreshed every 30 minutes.",
+    "cta": "SEE TONIGHT'S NUMBERS",
+    "url_name": "slamdunk",
+    "url_tld": ".bet",
+    "handle": "@slam_dunk_bets",
+    "legal": "21+ only. Gambling problem? Call 1-800-GAMBLER.",
+    "photo": "photos/hockey-goal-sunset.jpg",
+    "photo_filter": "saturate(.95) brightness(.85) contrast(1.06)"
+  },
+  "crop": {
+    "card": {
+      "size": "cover",
+      "pos": "62% 50%"
+    },
+    "square": {
+      "size": "cover",
+      "pos": "60% 55%"
+    }
+  },
+  "card_headlines": [
+    "Who lights the lamp? Our model has a number.",
+    "Goal projections for every skater, every game",
+    "Hockey projections, refreshed every 30 min"
+  ],
+  "post_text": [
+    {
+      "id": "question",
+      "text": "Who lights the lamp tonight? 🏒\n\nOur machine-learning models put a number on every skater's chance of scoring a goal, every game — refreshed every 30 minutes.\n\n21+ only. Gambling problem? Call 1-800-GAMBLER."
+    },
+    {
+      "id": "every",
+      "text": "Every skater. Every game. A goal-scoring probability for each one. 🏒\n\nBuilt by data scientists, refreshed every 30 minutes, and every pick tracked and graded in public.\n\n21+ only. Gambling problem? Call 1-800-GAMBLER."
+    }
+  ]
+}

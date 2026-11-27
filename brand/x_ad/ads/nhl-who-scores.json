@@ -1,0 +1,54 @@
+{
+  "slug": "sdb-x-nhl-who-scores",
+  "landing_url": "https://slamdunk.bet",
+  "_note": "Hockey. In season Oct-Jun. Vintage goalie photo, recolored to brand cyan (photo_duotone). Shows a person, by request 2026-11-19 — breaks the README's no-people rule; he is plainly an adult. Photo supplied in chat as Creative Commons: fill in the source and license in photos/sources.json before running. Body says 'odds' by request 2026-11-19 (lint_allow) — the README lists it as a rejection risk.",
+  "image": {
+    "kicker": "",
+    "logo": false,
+    "headline_1": "WHO SCORES",
+    "headline_2": "A GOAL?",
+    "body": "Our machine learning models estimate the odds for every skater in every game!",
+    "cta": "",
+    "url_name": "slamdunk",
+    "url_tld": ".bet",
+    "handle": "@slam_dunk_bets",
+    "legal": "21+ only. Gambling problem? Call 1-800-GAMBLER.",
+    "photo": "photos/goalie-dive-vintage.jpg",
+    "photo_duotone": [
+      "#0a0a0a",
+      "#00a9c4",
+      "#00e5ff",
+      "#eaffff"
+    ],
+    "photo_filter": "contrast(1.08) brightness(.92)",
+    "card_narrow": true
+  },
+  "crop": {
+    "card": {
+      "size": "cover",
+      "pos": "50% 50%"
+    },
+    "square": {
+      "size": "cover",
+      "pos": "50% 40%"
+    }
+  },
+  "card_headlines": [
+    "Who scores a goal? Our model has a number.",
+    "Goal projections for every skater, every game",
+    "Hockey projections, refreshed every 30 min"
+  ],
+  "post_text": [
+    {
+      "id": "question",
+      "text": "Who scores a goal tonight? 🏒\n\nOur machine learning models estimate the odds for every skater in every game — refreshed every 30 minutes.\n\n21+ only. Gambling problem? Call 1-800-GAMBLER."
+    },
+    {
+      "id": "goalie",
+      "text": "The goalie has to guess. You don't. 🏒\n\nOur models give every skater in every game a goal-scoring probability, refreshed every 30 minutes — and every pick is tracked and graded in public.\n\n21+ only. Gambling problem? Call 1-800-GAMBLER."
+    }
+  ],
+  "lint_allow": [
+    "odds"
+  ]
+}

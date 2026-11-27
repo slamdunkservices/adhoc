@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slam Dunk Bets — Whop ad</title>
+<link rel="stylesheet" href="../make_social_posts/fonts.css">
+<style>
+  /* One template, three frames, one per Whop creative format:
+       body.square      1200 × 1200 design, output 1080 × 1080 (the base asset)
+       body.vertical    1080 × 1920 (9:16; key content inside the Stories/Reels safe zone)
+       body.horizontal  1200 × 628  (1.91:1)
+     square and horizontal are ../x_ad's two frames; vertical is new here.
+     body.nophoto swaps the photo for a brand backdrop and shows the ledger.
+     Brand colors from ../social_style_guide.md §1. */
+  :root{
+    --green:#39ff14; --cyan:#00e5ff; --pink:#ff3ea5;
+    --ink:#0a0a0a; --white:#ffffff; --off:#f2f4f5; --muted:#b9c0c6;
+    --font:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  }
+  html,body{ margin:0; padding:0; background:var(--ink); }
+  body{ font-family:var(--font); color:var(--white); -webkit-font-smoothing:antialiased; }
+  .ad{ position:relative; width:{{W}}px; height:{{H}}px; overflow:hidden; background:var(--ink); }
+
+  .photo{ position:absolute; background-image:{{photo_image}}; background-repeat:no-repeat;
+          background-size:cover; background-position:50% 50%; filter:{{photo_filter}}; }
+  body.nophoto .photo{
+    background-image:
+      radial-gradient(ellipse 70% 60% at 85% 10%, rgba(57,255,20,.20), rgba(57,255,20,0) 70%),
+      radial-gradient(ellipse 60% 60% at 10% 90%, rgba(0,229,255,.14), rgba(0,229,255,0) 70%),
+      linear-gradient(#101314, #0a0a0a);
+    background-size:auto; }
+  .veil{ position:absolute; pointer-events:none; }
+  .edge{ position:absolute; pointer-events:none; }
+
+  /* The ledger: graded rows with no data in them — hits and misses both. */
+  .ledger{ position:absolute; display:none; flex-direction:column;
+           -webkit-mask-image:linear-gradient(180deg, #000 62%, transparent 100%); }
+  body.nophoto .ledger{ display:flex; }
+  .row{ display:flex; align-items:center; border:1.5px solid rgba(255,255,255,.12);
+        background:rgba(255,255,255,.04); border-radius:14px; }
+  .row .mark{ flex:none; display:flex; align-items:center; justify-content:center; border-radius:50%;
+              font-weight:800; color:var(--ink); background:var(--green); }
+  .row.miss .mark{ background:var(--pink); }
+  .row .bar{ border-radius:999px; background:rgba(255,255,255,.22); }
+  .row .bar.b{ background:rgba(255,255,255,.10); }
+  .row .tag{ margin-left:auto; font-weight:800; letter-spacing:.14em; color:var(--green); }
+  .row.miss .tag{ color:var(--pink); }
+
+  .logo svg{ height:100%; width:auto; display:block; }
+  .kicker{ font-weight:700; letter-spacing:.2em; color:var(--cyan); }
+  .headline{ font-weight:800; line-height:.88; letter-spacing:.005em; }
+  .headline span{ display:block; }
+  .headline .l2{ color:var(--green); }
+  .body{ margin:0; font-weight:500; color:var(--off); }
+  .cta{ display:inline-flex; align-items:center; gap:.5em; font-weight:800; letter-spacing:.08em;
+        color:var(--ink); background:var(--green); border-radius:999px; }
+  .foot{ position:absolute; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between;
+         border-top:1.5px solid rgba(255,255,255,.16); }
+  .url{ font-weight:800; letter-spacing:.02em; color:var(--white); }
+  .url b{ color:var(--green); font-weight:800; }
+  .handle{ font-weight:600; letter-spacing:.04em; color:var(--muted); }
+  .legal{ font-weight:600; letter-spacing:.06em; color:var(--white); }
+
+  /* ---------- horizontal, 1200 × 628 ---------- */
+  body.horizontal .photo{ top:0; bottom:0; right:0; width:600px; }
+  body.horizontal .veil{ top:0; bottom:0; right:0; width:600px;
+    background:linear-gradient(90deg, rgba(10,10,10,.5) 0%, rgba(10,10,10,.3) 12%, rgba(10,10,10,.12) 28%, rgba(10,10,10,0) 48%); }
+  body.horizontal .edge{ top:0; bottom:0; left:540px; width:150px;
+    background:linear-gradient(to bottom right, var(--ink) 49.6%, transparent 50%); }
+  body.horizontal .edge::after{ content:""; position:absolute; inset:0;
+    background:linear-gradient(to bottom right, transparent 49.4%, var(--green) 49.6%, var(--green) 50.2%, transparent 50.4%); }
+  body.horizontal .logo{ position:absolute; left:30px; top:26px; height:116px; }
+  body.horizontal .text{ position:absolute; left:52px; top:156px; width:600px; }
+  body.horizontal .kicker{ font-size:17px; }
+  body.horizontal .headline{ margin-top:8px; font-size:98px; }
+  body.horizontal .body{ margin-top:14px; width:520px; font-size:22px; line-height:1.22; }
+  body.horizontal .cta{ margin-top:20px; font-size:20px; padding:11px 22px; }
+  body.horizontal .foot{ left:0; right:0; bottom:0; height:58px; padding:0 52px; background:var(--ink); }
+  body.horizontal .url{ font-size:28px; }
+  body.horizontal .handle{ font-size:18px; }
+  body.horizontal .legal{ font-size:16px; }
+  body.horizontal .ledger{ left:720px; right:44px; top:44px; height:500px; gap:12px; }
+  body.horizontal .row{ height:54px; padding:0 16px; gap:14px; }
+  body.horizontal .row .mark{ width:30px; height:30px; font-size:20px; }
+  body.horizontal .row .bar{ height:12px; }
+  body.horizontal .row .tag{ font-size:15px; }
+
+  /* ---------- square, 1200 × 1200 design ---------- */
+  body.square .photo{ left:0; right:0; top:0; height:740px; }
+  body.square .veil{ left:0; right:0; top:0; height:740px;
+    background:
+      radial-gradient(ellipse 560px 300px at 0 0, rgba(10,10,10,.72) 0%, rgba(10,10,10,.35) 55%, rgba(10,10,10,0) 100%),
+      linear-gradient(180deg, rgba(10,10,10,0) 70%, rgba(10,10,10,1) 100%); }
+  body.square .edge{ left:0; right:0; top:640px; height:110px;
+    background:linear-gradient(to top right, var(--ink) 49.6%, transparent 50%); }
+  body.square .edge::after{ content:""; position:absolute; inset:0;
+    background:linear-gradient(to top right, transparent 49.3%, var(--green) 49.5%, var(--green) 50.1%, transparent 50.3%); }
+  body.square .logo{ position:absolute; left:28px; top:30px; height:160px; }
+  body.square .text{ position:absolute; left:64px; right:64px; top:748px; }
+  body.square .kicker{ font-size:22px; }
+  body.square .headline{ margin-top:8px; font-size:136px; white-space:nowrap; }
+  body.square .headline span{ display:inline; }
+  body.square .headline .l2{ margin-left:.18em; }
+  body.square .body{ margin-top:14px; width:1040px; font-size:30px; line-height:1.22; }
+  body.square .cta{ margin-top:22px; font-size:26px; padding:14px 30px; }
+  body.square .foot{ left:64px; right:64px; bottom:0; height:84px; }
+  /* .long: headline too wide for one line at 136px, so it takes two and the
+     photo gives up 100px. build_ad.py sets it by length. */
+  body.square.long .photo, body.square.long .veil{ height:640px; }
+  body.square.long .edge{ top:540px; }
+  body.square.long .text{ top:648px; }
+  body.square.long .headline{ font-size:124px; }
+  body.square.long .headline span{ display:block; }
+  body.square.long .headline .l2{ margin-left:0; }
+  body.square .url{ font-size:40px; }
+  body.square .handle{ font-size:24px; }
+  body.square .legal{ font-size:21px; }
+  body.square .ledger{ left:500px; right:64px; top:56px; height:560px; gap:16px; }
+  body.square .row{ height:70px; padding:0 22px; gap:18px; }
+  body.square .row .mark{ width:38px; height:38px; font-size:26px; }
+  body.square .row .bar{ height:14px; }
+  body.square .row .tag{ font-size:19px; }
+
+  /* ---------- vertical, 1080 × 1920 ----------
+     Stories and Reels cover roughly the top 14% and bottom 20% with their own
+     UI, so the logo starts at 280 and the footer ends by 1560. The band below
+     that is deliberately empty. */
+  body.vertical .photo{ left:0; right:0; top:0; height:968px; }
+  body.vertical .veil{ left:0; right:0; top:0; height:970px;
+    background:
+      linear-gradient(180deg, rgba(10,10,10,.7) 0%, rgba(10,10,10,.45) 28%, rgba(10,10,10,0) 52%),
+      linear-gradient(180deg, rgba(10,10,10,0) 76%, rgba(10,10,10,1) 100%); }
+  body.vertical .edge{ left:0; right:0; top:860px; height:110px;
+    background:linear-gradient(to top right, var(--ink) 49.6%, transparent 50%); }
+  body.vertical .edge::after{ content:""; position:absolute; inset:0;
+    background:linear-gradient(to top right, transparent 49.3%, var(--green) 49.5%, var(--green) 50.1%, transparent 50.3%); }
+  body.vertical .logo{ position:absolute; left:30px; top:270px; height:170px; }
+  body.vertical .text{ position:absolute; left:64px; right:64px; top:968px; }
+  body.vertical .kicker{ font-size:24px; }
+  body.vertical .headline{ margin-top:10px; font-size:150px; }
+  body.vertical .body{ margin-top:18px; font-size:34px; line-height:1.22; }
+  body.vertical .cta{ margin-top:24px; font-size:28px; padding:15px 32px; }
+  body.vertical .foot{ left:64px; right:64px; top:1478px; height:82px; }
+  body.vertical .url{ font-size:40px; }
+  body.vertical .handle{ font-size:23px; }
+  body.vertical .legal{ font-size:20px; }
+  body.vertical .ledger{ left:64px; right:64px; top:480px; height:400px; gap:16px; }
+  body.vertical .row{ height:70px; padding:0 22px; gap:18px; }
+  body.vertical .row .mark{ width:38px; height:38px; font-size:26px; }
+  body.vertical .row .bar{ height:14px; }
+  body.vertical .row .tag{ font-size:19px; }
+</style>
+<style>/* per-ad crop overrides from the config's "crop" block */
+{{crop_css}}</style>
+</head>
+<body class="{{frame}}">
+<section class="ad">
+  <div class="photo"></div>
+  <div class="veil"></div>
+  <div class="ledger">{{ledger_html}}</div>
+  <div class="edge"></div>
+  <div class="logo">{{logo_svg}}</div>
+  <div class="text">
+    <div class="kicker">{{kicker}}</div>
+    <div class="headline"><span class="l1">{{headline_1}}</span><span class="l2">{{headline_2}}</span></div>
+    <p class="body">{{body}}</p>
+    <div class="cta">{{cta}} <span class="arrow">→</span></div>
+  </div>
+  <div class="foot">
+    <div class="url">{{url_name}}<b>{{url_tld}}</b></div>
+    <div class="legal">{{legal}}</div>
+    <div class="handle">{{handle}}</div>
+  </div>
+</section>
+</body>
+</html>

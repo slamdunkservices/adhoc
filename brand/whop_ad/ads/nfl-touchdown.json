@@ -1,0 +1,44 @@
+{
+  "slug": "sdb-whop-nfl-touchdown",
+  "title": "NFL touchdowns — who finds paydirt",
+  "landing_url": "https://whop.com/slam-dunk-bets",
+  "_note": "Football. In season Sep-Feb.",
+  "image": {
+    "kicker": "MACHINE-LEARNING FOOTBALL PROJECTIONS",
+    "headline_1": "WHO FINDS",
+    "headline_2": "PAYDIRT?",
+    "body": "Our models put a number on every player's chance of scoring a touchdown — every game, refreshed every 30 minutes.",
+    "cta": "SEE THIS WEEK'S NUMBERS",
+    "photo": "../x_ad/photos/football-uprights.jpg",
+    "photo_filter": "saturate(.95) brightness(.85) contrast(1.06)",
+    "url_name": "slamdunk",
+    "url_tld": ".bet",
+    "handle": "@slam_dunk_bets",
+    "legal": "21+ only. Gambling problem? Call 1-800-GAMBLER."
+  },
+  "crop": {
+    "square": {
+      "pos": "50% 25%"
+    },
+    "vertical": {
+      "pos": "50% 25%"
+    },
+    "horizontal": {
+      "pos": "52% 50%"
+    }
+  },
+  "copy": {
+    "primary_texts": [
+      "Who finds paydirt this week? A touchdown probability for every player, every game. 21+. Call 1-800-GAMBLER.",
+      "Every player. Every game. Built by data scientists, graded in public. 21+. Call 1-800-GAMBLER."
+    ],
+    "headlines": [
+      "Who finds paydirt? We have a number.",
+      "Touchdown projections, every game"
+    ],
+    "descriptions": [
+      "Refreshed every 30 minutes"
+    ],
+    "call_to_action": "learn_more"
+  }
+}

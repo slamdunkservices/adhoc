@@ -1,0 +1,55 @@
+{
+  "slug": "sdb-x-nfl-gonna-score",
+  "landing_url": "https://slamdunk.bet",
+  "_note": "Football. In season Sep-Feb. Vintage ball-carrier photo, black and white with a pink outline around the ball carrier (photos/outline.swift; green and magenta duotones were both tried and dropped). By request 2026-11-19 it breaks README rules: shows people, says 'odds' (lint_allow), and names the NFL in the image. The photo looks like a college game (jersey numbers and a scoreboard are readable). Photo supplied in chat as Creative Commons: fill in the source and license in photos/sources.json before running.",
+  "image": {
+    "kicker": "",
+    "logo": false,
+    "headline_1": "WHO IS GONNA",
+    "headline_2": "SCORE?",
+    "body": "Our models estimate the odds for every skill player to score a touchdown in every NFL game!",
+    "cta": "",
+    "url_name": "slamdunk",
+    "url_tld": ".bet",
+    "handle": "@slam_dunk_bets",
+    "legal": "21+ only. Gambling problem? Call 1-800-GAMBLER.",
+    "photo": "photos/football-run-outlined-pink.jpg",
+    "photo_filter": "brightness(.9) contrast(1.05)",
+    "card_narrow": true,
+    "card_headline_px": [
+      60,
+      114
+    ],
+    "square_two_lines": false,
+    "square_headline_px": 124,
+    "accent": "#ff3ea5"
+  },
+  "crop": {
+    "card": {
+      "size": "cover",
+      "pos": "50% 45%"
+    },
+    "square": {
+      "size": "cover",
+      "pos": "50% 22%"
+    }
+  },
+  "card_headlines": [
+    "Who is gonna score? Our model has a number.",
+    "Touchdown estimates for every skill player, every game",
+    "Football projections, refreshed every 30 min"
+  ],
+  "post_text": [
+    {
+      "id": "question",
+      "text": "Who is gonna score this week? 🏈\n\nOur models estimate the odds for every skill player to score a touchdown in every NFL game — refreshed every 30 minutes.\n\n21+ only. Gambling problem? Call 1-800-GAMBLER."
+    },
+    {
+      "id": "every",
+      "text": "Every skill player. Every game. A touchdown probability for each one. 🏈\n\nBuilt by data scientists, refreshed every 30 minutes, and every pick tracked and graded in public.\n\n21+ only. Gambling problem? Call 1-800-GAMBLER."
+    }
+  ],
+  "lint_allow": [
+    "odds"
+  ]
+}

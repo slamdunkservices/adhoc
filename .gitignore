@@ -34,3 +34,6 @@ brand/x_ad/out/
 
 # Rendered Reddit ads — rebuildable from the <slug>.html pages via build.py.
 brand/reddit_ad/out/
+
+# Rendered Whop ads — rebuildable from ads/*.json via build_ad.py.
+brand/whop_ad/out/

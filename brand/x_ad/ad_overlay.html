@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slam Dunk Bets — X ad (copy over photo)</title>
+<link rel="stylesheet" href="../make_social_posts/fonts.css">
+<style>
+  /* Full-bleed photo, copy set on it. For photos with a dark side to carry
+     the type (e.g. the tip-off: crowd in shadow right of the jump). Picked by
+     "template": "ad_overlay.html" in an ads/*.json. body.card = 1200 × 628,
+     body.square = 1200 × 1200, both with the subject left and copy right. Brand colors from ../social_style_guide.md §1. */
+  :root{
+    --green:#39ff14; --cyan:#00e5ff;
+    --ink:#0a0a0a; --white:#ffffff; --off:#f2f4f5; --muted:#b9c0c6;
+    --font:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  }
+  html,body{ margin:0; padding:0; background:var(--ink); }
+  body{ font-family:var(--font); color:var(--white); -webkit-font-smoothing:antialiased; }
+  .ad{ position:relative; width:{{W}}px; height:{{H}}px; overflow:hidden; background:var(--ink); }
+
+  .photo{ position:absolute; inset:0; background-image:url("{{photo_url}}"); background-repeat:no-repeat;
+          filter:{{photo_filter}}; }
+  .veil{ position:absolute; inset:0; pointer-events:none; }
+
+  .headline{ margin:0; font-weight:800; line-height:.9; letter-spacing:.005em; text-transform:uppercase;
+             text-shadow:0 2px 18px rgba(0,0,0,.55); }
+  .headline span{ display:block; }
+  .headline .l2{ color:var(--green); }
+  .rule{ background:var(--green); }
+  .body{ margin:0; text-wrap:balance; font-weight:500; color:var(--off); text-shadow:0 1px 10px rgba(0,0,0,.7); }
+  .foot{ position:absolute; box-sizing:border-box; display:flex; align-items:center; justify-content:center;
+         border-top:1.5px solid rgba(255,255,255,.16); background:var(--ink); }
+  .legal{ font-weight:600; letter-spacing:.06em; color:var(--white); }
+
+  /* ---------- 1200 × 628 website card: jump on the left, copy right ---------- */
+  body.card .veil{ background:
+      linear-gradient(90deg, rgba(10,10,10,0) 38%, rgba(10,10,10,.55) 52%, rgba(10,10,10,.82) 66%, rgba(10,10,10,.9) 100%),
+      linear-gradient(180deg, rgba(10,10,10,0) 70%, rgba(10,10,10,.85) 100%); }
+  body.card .text{ position:absolute; left:568px; right:44px; top:84px; }
+  body.card .headline{ font-size:84px; max-width:500px; }
+  body.card .rule{ width:84px; height:5px; margin:20px 0 16px; }
+  body.card .body{ font-size:26px; line-height:1.22; }
+  body.card .foot{ left:0; right:0; bottom:0; height:58px; padding:0 44px; }
+  body.card .legal{ font-size:16px; }
+
+  /* ---------- 1200 × 1200 square: jump on the left, copy right, centered ---------- */
+  body.square .veil{ background:
+      linear-gradient(90deg, rgba(10,10,10,0) 40%, rgba(10,10,10,.55) 52%, rgba(10,10,10,.84) 64%, rgba(10,10,10,.9) 100%),
+      linear-gradient(180deg, rgba(10,10,10,0) 76%, rgba(10,10,10,.9) 92%); }
+  body.square .text{ position:absolute; left:604px; right:52px; top:50%; transform:translateY(-56%); }
+  body.square .headline{ font-size:106px; }
+  body.square .rule{ width:110px; height:6px; margin:28px 0 22px; }
+  body.square .body{ font-size:34px; line-height:1.24; }
+  body.square .foot{ left:0; right:0; bottom:0; height:84px; }
+  body.square .legal{ font-size:21px; }
+</style>
+<style>/* per-ad crop overrides from the config's "crop" block */
+{{crop_css}}</style>
+</head>
+<body class="{{frame}}">
+{{photo_defs}}
+<section class="ad">
+  <div class="photo"></div>
+  <div class="veil"></div>
+  <div class="text">
+    <h1 class="headline"><span class="l1">{{headline_1}}</span><span class="l2">{{headline_2}}</span></h1>
+    <div class="rule"></div>
+    <p class="body">{{body}}</p>
+  </div>
+  <div class="foot">
+    <div class="legal">{{legal}}</div>
+  </div>
+</section>
+</body>
+</html>

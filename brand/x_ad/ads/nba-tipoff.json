@@ -1,0 +1,43 @@
+{
+  "slug": "sdb-x-nba-tipoff",
+  "landing_url": "https://slamdunk.bet",
+  "_note": "Basketball, NBA Oct-Jun. Copy on the photo (ad_overlay.html). Breaks two README rules on purpose, by request 2026-11-17: the photo shows people (a real NBA tip-off), and the body says 'odds' (lint_allow). Confirm the photo's license before running.",
+  "template": "ad_overlay.html",
+  "lint_allow": ["odds"],
+  "image": {
+    "headline_1": "Who is going to score",
+    "headline_2": "the first basket?",
+    "body": "Our models estimate the odds for every player in every game, so you can find value plays!",
+    "url_name": "slamdunk",
+    "url_tld": ".bet",
+    "handle": "@slam_dunk_bets",
+    "legal": "21+ only. Gambling problem? Call 1-800-GAMBLER.",
+    "photo": "photos/tipoff-jump-ball.jpg",
+    "photo_filter": "saturate(.95) contrast(1.05)"
+  },
+  "card_headlines": [
+    "Who is going to score the first basket?",
+    "First-basket estimates for every player, every game",
+    "Find value plays before tip-off"
+  ],
+  "post_text": [
+    {
+      "id": "question",
+      "text": "Who is going to score the first basket tonight? 🏀\n\nOur models estimate the odds for every player in every game, so you can find value plays before tip-off.\n\n21+ only. Gambling problem? Call 1-800-GAMBLER."
+    },
+    {
+      "id": "tipoff",
+      "text": "The jump ball takes a second. Our models did the homework hours ago. 🏀\n\nFirst-basket estimates for every player in every game, refreshed every 30 minutes, so you can spot value plays.\n\n21+ only. Gambling problem? Call 1-800-GAMBLER."
+    }
+  ],
+  "crop": {
+    "card": {
+      "size": "1666px auto",
+      "pos": "-440px -4px"
+    },
+    "square": {
+      "size": "2400px auto",
+      "pos": "-740px -6px"
+    }
+  }
+}

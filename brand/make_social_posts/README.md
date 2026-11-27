@@ -248,6 +248,20 @@ the WNBA rows; NBA adds a game-wide first three, first two-pointer and first ass
 | First three (whole game) | `FIRST THREE PROP` | `1ST 3` | `FIRST THREE` |
 | First two-pointer (whole game) | `FIRST 2-POINTER PROP` | `2PT` | `FIRST 2-POINTER` |
 | First assist (whole game) | `FIRST ASSIST PROP` | `1ST` | `FIRST ASSIST` |
+| First three by team | `FIRST THREE BY TEAM PROP` | `TEAM 3` | `FIRST THREE BY TEAM` |
+| First basket **exact** (whole game) | `FIRST BASKET EXACT` | `2PT` / `3PT` / `LAYUP` / `DUNK` / `FT` | `FIRST BASKET` |
+| First basket by team **exact** | `FIRST BASKET BY TEAM EXACT` | `2PT` / `3PT` / `LAYUP` / `DUNK` | `FIRST BASKET BY TEAM` |
+| First dunk (whole game) | `FIRST DUNK PROP` | `DUNK` | `FIRST DUNK` |
+| First free throw (whole game) | `FIRST FREE THROW PROP` | `FT` | `FIRST FREE THROW` |
+| First rebound (whole game) | `FIRST REBOUND PROP` | `REB` | `FIRST REBOUND` |
+| First block (whole game) | `FIRST BLOCK PROP` | `BLK` | `FIRST BLOCK` |
+| First steal (whole game) | `FIRST STEAL PROP` | `STL` | `FIRST STEAL` |
+| Not first basket | `NOT FIRST BASKET PROP` | `NOT 1ST` | `NOT FIRST BASKET` |
+
+Those are every player-level market the NBA tracker prices. On the exact rows
+the `chip` is the method, as on the WNBA exact cards. Not-first-basket is
+listed for completeness — it is alerted, but a ~90% card says little; build it
+only on request.
 
 **"By team" is a different bet and the card must say so.** First basket by team
 (a.k.a. first team basket) is the first score by *his team*; plain first basket
@@ -257,7 +271,9 @@ alone — `tag_sub`, `pick_text` and the caption all carry "by team".
 Set `league` to `NBA`. The `note` carries the model that grades the book on the card —
 `Model: +373 points · +399 FG` for first basket and first basket by team (some
 books settle on any point, others on a made field goal), the single price for
-first three, first two-pointer and first assist.
+every other row: first three (and by team), first two-pointer, dunk, free
+throw, assist, rebound, block, steal, and the exact markets (the price for the
+method on the card).
 
 And the NFL touchdown scorer markets:
 

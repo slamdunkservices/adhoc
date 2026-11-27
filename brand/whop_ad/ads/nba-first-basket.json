@@ -1,0 +1,45 @@
+{
+  "slug": "sdb-whop-nba-first-basket",
+  "title": "NBA first basket — who scores first",
+  "landing_url": "https://whop.com/slam-dunk-bets",
+  "_note": "Basketball. In season Oct-Jun (NBA) and May-Oct (WNBA).",
+  "image": {
+    "kicker": "MACHINE-LEARNING BASKETBALL PROJECTIONS",
+    "headline_1": "WHO SCORES",
+    "headline_2": "FIRST?",
+    "body": "Our models put a number on every player's chance of scoring the first basket — every game, refreshed every 30 minutes.",
+    "cta": "SEE TONIGHT'S NUMBERS",
+    "photo": "../x_ad/photos/hoop-blue-sky.jpg",
+    "photo_filter": "saturate(.85) brightness(.82) contrast(1.08)",
+    "url_name": "slamdunk",
+    "url_tld": ".bet",
+    "handle": "@slam_dunk_bets",
+    "legal": "21+ only. Gambling problem? Call 1-800-GAMBLER."
+  },
+  "crop": {
+    "square": {
+      "pos": "52% 60%"
+    },
+    "vertical": {
+      "pos": "62% 60%"
+    },
+    "horizontal": {
+      "size": "auto 128%",
+      "pos": "44% 58%"
+    }
+  },
+  "copy": {
+    "primary_texts": [
+      "Who scores first tonight? Our models put a number on every player in every game. 21+. Call 1-800-GAMBLER.",
+      "Data scientists who got obsessed with the first basket. Every pick tracked and graded. 21+. Call 1-800-GAMBLER."
+    ],
+    "headlines": [
+      "Who scores first? We have a number.",
+      "First-basket projections, every game"
+    ],
+    "descriptions": [
+      "Refreshed every 30 minutes"
+    ],
+    "call_to_action": "learn_more"
+  }
+}

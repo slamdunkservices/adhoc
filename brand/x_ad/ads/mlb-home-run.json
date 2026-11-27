@@ -1,0 +1,43 @@
+{
+  "slug": "sdb-x-mlb-home-run",
+  "landing_url": "https://slamdunk.bet",
+  "_note": "Baseball. Off-season until Opening Day (late March) — don't run this one before then.",
+  "image": {
+    "kicker": "MACHINE-LEARNING BASEBALL PROJECTIONS",
+    "headline_1": "WHO GOES",
+    "headline_2": "DEEP?",
+    "body": "Our models put a number on every hitter's chance of hitting a home run — every game, refreshed every 30 minutes.",
+    "cta": "SEE TODAY'S NUMBERS",
+    "url_name": "slamdunk",
+    "url_tld": ".bet",
+    "handle": "@slam_dunk_bets",
+    "legal": "21+ only. Gambling problem? Call 1-800-GAMBLER.",
+    "photo": "photos/ballpark-aerial.jpg",
+    "photo_filter": "saturate(.9) brightness(.82) contrast(1.06)"
+  },
+  "crop": {
+    "card": {
+      "size": "cover",
+      "pos": "31% 50%"
+    },
+    "square": {
+      "size": "cover",
+      "pos": "50% 42%"
+    }
+  },
+  "card_headlines": [
+    "Who goes deep? Our model has a number.",
+    "Home run projections for every hitter, every game",
+    "Baseball projections, refreshed every 30 min"
+  ],
+  "post_text": [
+    {
+      "id": "question",
+      "text": "Who goes deep today? ⚾\n\nOur machine-learning models put a number on every hitter's chance of hitting a home run, every game — refreshed every 30 minutes.\n\n21+ only. Gambling problem? Call 1-800-GAMBLER."
+    },
+    {
+      "id": "every",
+      "text": "Every hitter. Every game. A home run probability for each one. ⚾\n\nBuilt by data scientists, refreshed every 30 minutes, and every pick tracked and graded in public.\n\n21+ only. Gambling problem? Call 1-800-GAMBLER."
+    }
+  ]
+}

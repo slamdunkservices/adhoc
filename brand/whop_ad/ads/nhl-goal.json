@@ -1,0 +1,44 @@
+{
+  "slug": "sdb-whop-nhl-goal",
+  "title": "NHL goals — who lights the lamp",
+  "landing_url": "https://whop.com/slam-dunk-bets",
+  "_note": "Hockey. In season Oct-Jun.",
+  "image": {
+    "kicker": "MACHINE-LEARNING HOCKEY PROJECTIONS",
+    "headline_1": "WHO LIGHTS",
+    "headline_2": "THE LAMP?",
+    "body": "Our models put a number on every skater's chance of scoring a goal — every game, refreshed every 30 minutes.",
+    "cta": "SEE TONIGHT'S NUMBERS",
+    "photo": "../x_ad/photos/hockey-goal-sunset.jpg",
+    "photo_filter": "saturate(.95) brightness(.85) contrast(1.06)",
+    "url_name": "slamdunk",
+    "url_tld": ".bet",
+    "handle": "@slam_dunk_bets",
+    "legal": "21+ only. Gambling problem? Call 1-800-GAMBLER."
+  },
+  "crop": {
+    "square": {
+      "pos": "60% 55%"
+    },
+    "vertical": {
+      "pos": "60% 55%"
+    },
+    "horizontal": {
+      "pos": "62% 50%"
+    }
+  },
+  "copy": {
+    "primary_texts": [
+      "Who lights the lamp tonight? A goal probability for every skater, every game. 21+. Call 1-800-GAMBLER.",
+      "Every skater. Every game. Built by data scientists, graded in public. 21+. Call 1-800-GAMBLER."
+    ],
+    "headlines": [
+      "Who lights the lamp? We have a number.",
+      "Goal projections for every skater"
+    ],
+    "descriptions": [
+      "Refreshed every 30 minutes"
+    ],
+    "call_to_action": "learn_more"
+  }
+}

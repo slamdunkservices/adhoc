@@ -1,0 +1,45 @@
+{
+  "slug": "sdb-x-nba-data",
+  "landing_url": "https://slamdunk.bet",
+  "_note": "Basketball, NBA Oct-Jun. The data pitch, by request 2026-11-19: no logo, no kicker, no button, big type. Names the NBA in the image, which the README's 'no league names in the image' rule advises against — by request.",
+  "image": {
+    "kicker": "",
+    "headline_1": "THE BEST",
+    "headline_2": "NBA DATA",
+    "body": "Parsed directly from the NBA play-by-play, including statistics for first baskets, first assists, first dunks, and more!",
+    "cta": "",
+    "logo": false,
+    "big": true,
+    "url_name": "slamdunk",
+    "url_tld": ".bet",
+    "handle": "@slam_dunk_bets",
+    "legal": "21+ only. Gambling problem? Call 1-800-GAMBLER.",
+    "photo": "photos/hoop-blue-sky.jpg",
+    "photo_filter": "saturate(.85) brightness(.82) contrast(1.08)"
+  },
+  "card_headlines": [
+    "The best NBA data, straight from the play-by-play",
+    "First baskets, first assists, first dunks, and more",
+    "NBA first-event stats, parsed from the play-by-play"
+  ],
+  "post_text": [
+    {
+      "id": "verbatim",
+      "text": "We have the best NBA data, parsed directly from the NBA play-by-play, including statistics for first baskets, first assists, first dunks, and more! 🏀\n\n21+ only. Gambling problem? Call 1-800-GAMBLER."
+    },
+    {
+      "id": "list",
+      "text": "First baskets. First assists. First dunks. And more. 🏀\n\nWe have the best NBA data, parsed directly from the NBA play-by-play.\n\n21+ only. Gambling problem? Call 1-800-GAMBLER."
+    }
+  ],
+  "crop": {
+    "card": {
+      "size": "auto 128%",
+      "pos": "44% 58%"
+    },
+    "square": {
+      "size": "cover",
+      "pos": "52% 60%"
+    }
+  }
+}
