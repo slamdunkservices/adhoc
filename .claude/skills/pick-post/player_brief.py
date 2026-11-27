@@ -776,10 +776,23 @@ def _wnba_caveats(o):
 NBA_FIRST_EVENTS = {
     "first_basket":         (("points", "game"), ("fgm", "game")),
     "first_basket_by_team": (("points", "team"), ("fgm", "team")),
-    "first_three":          (("fgm_three", "game"), ("fgm_three", "team")),
+    "first_three":          (("fgm_three", "game"),),
+    "first_three_by_team":  (("fgm_three", "team"),),
     "first_two":            (("fgm_two", "game"), ("fgm_two", "team")),
+    "first_dunk":           (("fgm_dunk", "game"), ("fgm_dunk", "team")),
+    "first_free_throw":     (("ftm", "game"), ("ftm", "team")),
     "first_assist":         (("assist", "game"), ("assist", "team")),
+    "first_rebound":        (("reb", "game"), ("reb", "team")),
+    "first_block":          (("block", "game"), ("block", "team")),
+    "first_steal":          (("steal", "game"), ("steal", "team")),
+    # Priced tonight but counted off the first-basket rows above: the exact
+    # markets are first basket x method (see *_first_points_by_shot), and
+    # not-first-basket is the complement of points_game.
+    "first_basket_exact":         (),
+    "first_basket_by_team_exact": (),
+    "not_first_basket":           (),
 }
+NBA_EXACT_MARKETS = ("first_basket_exact", "first_basket_by_team_exact")
 NBA_GAME_TYPES = {"Regular Season": "REG", "PlayIn": "PLAY-IN", "Playoffs": "PO"}
 NBA_THIN_GAMES = 5
 NBA_SETTLE_TAGS = {"First Points": "points", "First FGM": "fg"}
@@ -921,6 +934,11 @@ def _nba_first_events(cur, pid, mine, started, seasons):
                   & (rows["shot_type"] != "overall")].drop_duplicates("gid")
         if not fb.empty:
             block["team_first_points_by_shot"] = {k: int(v) for k, v in fb["shot_type"].value_counts().items()}
+        # Same split for the game's first points — what first_basket_exact settles on.
+        gb = rows[(rows["event"] == "points") & (rows["group"] == "game")
+                  & (rows["shot_type"] != "overall")].drop_duplicates("gid")
+        if not gb.empty:
+            block["game_first_points_by_shot"] = {k: int(v) for k, v in gb["shot_type"].value_counts().items()}
         out[yr] = block
     return out
 
@@ -959,6 +977,17 @@ def _nba_tonight(cur, pid, date):
         return None
     out = {"event": e["event"].iloc[0], "start_utc": e["start_utc"].iloc[0]}
     for m, g in e.groupby("market"):
+        if m in NBA_EXACT_MARKETS:
+            # One price per method: "two point field goal +503 fg; dunk +877 points".
+            parts = []
+            for (shot, rule), gg in g.groupby(["shot_type", "settle_rule"]):
+                v = pd.to_numeric(gg["fair_american_odds"], errors="coerce")
+                v = v[v.abs() < 1e6]
+                if not v.empty:
+                    parts.append(("%s %s %s" % (shot, fmt_american(v.iloc[0]),
+                                                NBA_SETTLE_TAGS.get(rule, ""))).strip())
+            out["model_price_%s" % m] = "; ".join(parts)
+            continue
         prices = []
         for rule, gg in g.groupby("settle_rule"):
             # A zero-probability selection carries an infinite fair price.

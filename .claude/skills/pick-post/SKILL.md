@@ -1,6 +1,6 @@
 ---
 name: pick-post
-description: Turn a Slam Dunk Bets pick alert into a finished social post — the branded 1080×1350 card PNG plus Instagram caption, hashtag comment, and tweet. By default the post is about the model's probability of the event (first basket, goal, touchdown, home run…) and the stats behind it, with no books, odds, stakes or edges anywhere — Instagram/Meta reject gambling content; the book-price version is odds mode, on request. Use whenever the user pastes an alert line like `Jhostynxon Garcia 1+ (proj +873): +1200 br (0.7u)` or asks for a social card, pick card, branded Instagram post, caption, tweet, or hashtag comment for a home run, stolen base, total bases, RBI, run scored, WNBA first basket / first-basket-exact / first-three, NBA first basket, first basket by team, first three or first assist, NFL anytime touchdown (1+ / 2+), NFL first touchdown scorer, NFL first touchdown by team, or NHL anytime goalscorer play.
+description: Turn a Slam Dunk Bets pick alert into a finished social post — the branded 1080×1350 card PNG plus Instagram caption, hashtag comment, and tweet. By default the post is about the model's probability of the event (first basket, goal, touchdown, home run…) and the stats behind it, with no books, odds, stakes or edges anywhere — Instagram/Meta reject gambling content; the book-price version is odds mode, on request. Use whenever the user pastes an alert line like `Jhostynxon Garcia 1+ (proj +873): +1200 br (0.7u)` or asks for a social card, pick card, branded Instagram post, caption, tweet, or hashtag comment for a home run, stolen base, total bases, RBI, run scored, WNBA first basket / first-basket-exact / first-three, any NBA player-level first-event market (first basket, first basket by team, first basket exact, first basket by team exact, not first basket, first three, first three by team, first two-pointer, first dunk, first free throw, first assist, first rebound, first block, first steal), NFL anytime touchdown (1+ / 2+), NFL first touchdown scorer, NFL first touchdown by team, or NHL anytime goalscorer play.
 ---
 
 # Pick post
@@ -187,9 +187,18 @@ a model price per row in `fair_american_odds`, tagged by the book's
 `First Points` books (FanDuel, Caesars) can be won on a free throw, `First
 FGM` books (DraftKings, Fanatics) can't — so the card carries both, points
 first (`Model: +373 points · +399 FG`), exactly as the WNBA rule above. First
-three settles on `First Three` (`fg3m`), first two-pointer on `First Two`
-(`fg2m`, free throws and threes don't count) and first assist on `First
-Assist`; each carries one price. `player_brief.py --league nba` gives them as
+three and first three by team settle on `First Three` (`fg3m`), first
+two-pointer on `First Two` (`fg2m`, free throws and threes don't count), and
+first dunk, first free throw, first assist, first rebound, first block and
+first steal each on their own rule (`First Dunk`, `First Rebound`…); each
+carries one price. The two **exact** markets are a player × a method
+(`shot_type`: two point field goal, three point field goal, layup, dunk, free
+throw, other) — one price per method, and the card quotes the one for the
+method on the card. First basket by team exact settles `First FGM`; first
+basket exact settles `First Points`, which is why it has a free-throw rung.
+Not first basket is the complement of first basket, priced as its own row.
+By-team is always its own row at about half the price of the game-wide one —
+Kingston Flemings on 2026-11-13 was +344 first three by team. `player_brief.py --league nba` gives them as
 `model_price_<market>`. Don't quote a first-basket price on a first-three
 card — Jordan Walsh on 2026-10-20 was +1110 first basket and +688 first three.
 
@@ -297,8 +306,31 @@ team is the first score by *his team* — a different, shorter-priced bet. On a
 by-team card the `tag_sub`, `pick_text`, the caption, the tweet and the `====`
 header all say "by team" (`FIRST BASKET BY TEAM`, "Brooklyn's first basket",
 `#FirstBasketByTeam #FirstTeamBasket`, not `#FirstBasket #FirstBasketScorer`).
-Same for first three by team and NFL first touchdown by team. Never let a
+Same for first three by team (`FIRST THREE BY TEAM`, "Atlanta's first three",
+`#FirstThreeByTeam`), first basket by team exact, and NFL first touchdown by
+team. Never let a
 by-team play read as plain "first basket" anywhere.
+
+**10. Spread the posts: fresh players, different games.** Set 2026-11-27 —
+*"intentionally select players who we haven't posted about recently, and … if
+there's 2 nba posts, please don't make them be in the same game"*. When you
+choose the play yourself, choose it with `find_plays.py --pick N` (Step 1), not
+by taking the top of the list. Its order, per league:
+
+1. **A game nobody has posted today.** Cards already in `cards/` dated today
+   count — if the morning NBA card was MEM @ MIN, the evening one is from
+   another game. Two posts share a game only when every game on the slate is
+   already used.
+2. **A player not posted in the last 14 days** (`--recent-days`). The card
+   configs are the post log: a player with a card in that window is recent,
+   whatever market it was for. A recent player is picked only when no fresh
+   player is left in an open game, and the older of two recent ones first.
+3. **Then units**, the same ranking as before.
+
+A player is never picked twice in one day. The pick line says when it had to
+break rule 1 or 2 (`REPEATS A GAME`, `RECENT PLAYER`) — tell the user when it
+does. A play the user names themselves overrides all of this; build it, and
+mention it if the player is recent or the game is already posted today.
 
 ---
 
@@ -315,6 +347,29 @@ the night's candidates and then dropped.
 ```bash
 python3 .claude/skills/pick-post/find_plays.py
 ```
+
+**Choosing what to post** — rule 10. `--pick N` picks N plays per league,
+spread across games not yet posted today and players not posted recently:
+
+```bash
+python3 .claude/skills/pick-post/find_plays.py --league nba --pick 2
+```
+
+```
+## NBA
+already posted today: JONATHAN KUMINGA (22600069)
+* Yves Missi first dunk (proj +272): +330 dk (1.7u)
+    NOP @ LAC · never posted
+* Giannis Antetokounmpo first rebound (proj +431): +550 dk (1.6u)
+    MIA @ NYK · never posted
+```
+
+Without `--pick`, every line still carries `posted Nd ago` (`(recent)` inside
+the window) or nothing for a player never posted. `--json` adds
+`last_posted` / `days_since_post` / `game_key` to each play, and a `picks`
+block with `--pick`. Building a batch — say, three cards for tonight — take
+`--pick 3` once rather than three separate top-of-list reads, so the picks see
+each other.
 
 ```
 python3 .claude/skills/pick-post/find_plays.py --player "Kiah Stokes"
@@ -370,12 +425,29 @@ dropped, preseason games (game id `001…`) dropped, rows the tracker flagged
 `lineup_incomplete` dropped, and an edge floor of 1.5%
 (`NBA_FIRST_EVENTS_ALERT_MIN_EDGE`, with per-market overrides from
 `NBA_FIRST_EVENTS_ALERT_MIN_EDGE_BY_MARKET` — the note line prints what was
-applied). Five markets are listed: `first_basket`, `first_basket_by_team`,
-`first_three` (whole game), `first_two` (first two-point field goal, whole
-game — "first player to score a 2 pointer") and `first_assist` (whole game), each its own
-`NBA <MARKET> UPDATES` channel. The table prices more (block, rebound, dunk,
-first-three-by-team…); there are no copy rules for those yet — ask before
-building one. Lines carry the team city off `nba_player_index`; jersey comes
+applied). **Every player-level market the tracker models is listed** — fourteen, each
+its own `NBA <MARKET> UPDATES` channel:
+
+| `--market` | What settles it |
+|---|---|
+| `first_basket` | the game's first score |
+| `first_basket_by_team` | his team's first score |
+| `first_basket_exact` | the game's first score, by him, by a named method |
+| `first_basket_by_team_exact` | his team's first field goal, by a named method |
+| `not_first_basket` | he does *not* score the game's first basket |
+| `first_three` / `first_three_by_team` | the game's / his team's first made three |
+| `first_two` | the game's first two-point field goal ("first player to score a 2 pointer") |
+| `first_dunk` | the game's first dunk |
+| `first_free_throw` | the game's first made free throw |
+| `first_assist` / `first_rebound` / `first_block` / `first_steal` | the game's first of each |
+
+A market only shows on a night some book posts it — first block, first steal,
+first free throw and not-first-basket are often absent from the table
+altogether. Exact-market lines carry the method after a dash (`first basket
+exact — dunk`), one line per player × method. The team- and game-level markets
+in the same table (`first_team`, `first_team_exact`, `first_basket_type`,
+`first_basket_type_by_team`, `win_tipoff`) have no player and are not listed —
+there is no player card to make from them; ask before inventing one. Lines carry the team city off `nba_player_index`; jersey comes
 from `player_brief.py`, which is careful about it (see below).
 
 Same-price books merge on one segment at the **higher** book's stake, as the
@@ -415,7 +487,8 @@ TEX (Eovaldi, proj) @ HOU (Brown, proj) · 8:15 pm ET · 73°F, roof closed
   MLB lines never carry that parenthetical. Confirm with
   `find_plays.py --league nhl --player`.
 - An `NBA FIRST BASKET UPDATES` (or `FIRST BASKET BY TEAM`, `FIRST THREE`,
-  `FIRST ASSIST`) header, or an NBA player's name → NBA. The NBA feeds print a
+  `FIRST THREE BY TEAM`, `FIRST DUNK`, `FIRST REBOUND`, `FIRST ASSIST`… any
+  `NBA <MARKET> UPDATES`) header, or an NBA player's name → NBA. The NBA feeds print a
   bare `Name (proj +1133 points, +1109 fg): ...` with no market on the line,
   so without the header check every NBA market with `--player`. WNBA runs
   May–October and NBA October–June; in October both can be live — confirm
@@ -578,15 +651,17 @@ and needs the volume underneath it. NHL caveats:
 this season's and last season's regular-season lines (with games started),
 the current preseason line, the last ten real games (playoffs tagged `PO`), a
 `## First events` block, tonight's RotoWire lineup, and the model price for
-each of the four markets. Team, position and height come off
+every market he is priced in tonight. Team, position and height come off
 `nba_player_index` (the current season).
 
 `## First events` is the block a first-event caption is built from. Per
 regular season it counts the games he produced each first event — `points_team`
 (his team's first points: the first-basket-by-team bet), `points_game` (the
-game's: first basket), `fgm_three_game`, `assist_game` — over games played,
-with the in-starts count in parens, plus the shot types of his team-first
-baskets. Those counts are the caption's lead: *"OKC's first points in 7 of his
+game's: first basket), `fgm_three_game` / `fgm_three_team`, `fgm_two_game`,
+`fgm_dunk_game`, `ftm_game`, `assist_game`, `reb_game`, `block_game`,
+`steal_game` (each with a `_team` twin) — over games played, with the
+in-starts count in parens, plus the shot types of his game-first and
+team-first baskets (`game_first_points_by_shot`, `team_first_points_by_shot`). Those counts are the caption's lead: *"OKC's first points in 7 of his
 46 starts last season, four of them dunks."* Pair a by-team count with his
 **starts**, not the team's 82 — he can't open the scoring from the bench.
 
@@ -600,7 +675,38 @@ The markets lean on different roles:
 - **First two-pointer** — a starting big or rim-attacker who gets the first
   touches inside the arc; `fgm_two_game` is the count. A non-shooter's free
   throws don't help here, and neither do threes.
+- **First three by team** — the same case against a smaller field: his share
+  of *his team's* threes. `fgm_three_team` is the count; never quote
+  `fgm_three_game` on this card (rule 9).
+- **First basket exact / by team exact** — first basket *by a method*. The
+  count is the matching bucket of `game_first_points_by_shot` (exact) or
+  `team_first_points_by_shot` (by team exact): `layup`, `dunk`, `three_point`,
+  `free_throw`, `other_fg`; a "two point field goal" is layup + dunk +
+  other_fg. Say the method in the copy — "on a dunk", "with a two" — because
+  it is a narrower event than his plain first basket and the probability is
+  smaller for that reason alone.
+- **First dunk** — a rim-running big or a lob target; `fgm_dunk_game`, and how
+  many of his team-first baskets were dunks.
+- **First free throw** — who gets fouled early: free-throw attempts per game
+  (`FTA`) and `ftm_game`. It needs a *make*, so the percentage matters.
 - **First assist** — assists per game and who brings it up; `assist_game`.
+- **First rebound** — the starting center, usually; rebounds per game and
+  `reb_game`. The opening tip matters (a jump-ball winner's team shoots first,
+  so the *other* team's bigs get the first defensive board) but nothing in the
+  brief says who wins it — don't claim it.
+- **First block / first steal** — per-game blocks and steals are small
+  numbers, so lean on the counts (`block_game`, `steal_game`) and the role (rim
+  protector; point-of-attack defender). `_wnba_line` carries STL per game;
+  there is no BLK per game in the brief, so a block caption is built from the
+  first-event counts alone.
+- **Not first basket** — the first-basket card upside down: a ~90% number that
+  says little. `find_plays.py` lists it because it is alerted; don't build a
+  post from it unless asked, and if asked pass `prob` explicitly and phrase it
+  as "someone else opens the scoring".
+
+Counts for the rarer events are small by construction — two first rebounds in
+twelve games is the whole sample in November. Quote them as counts, pair them
+with last season's (called last season's), and never turn them into a rate.
 
 NBA caveats:
 
@@ -788,7 +894,8 @@ Still true, and still your judgment:
 Config at `cards/<player-slug>-<market>-<YYYY-MM-DD>.json`, matching the
 existing slug style (`kiah-stokes-first-basket-exact-2026-08-04`,
 `jhostynxon-garcia-hr-2026-08-04` — `hr` for home runs, `sb` for steals, `tb` /
-`rbi` / `runs` for the batter props, spelled-out market for basketball, `td` /
+`rbi` / `runs` for the batter props, spelled-out market for basketball (`first-three-by-team`, `first-dunk`,
+`first-rebound`, `first-basket-exact`, `first-basket-by-team-exact`…), `td` /
 `td2` / `ftd` / `tftd` for the NFL anytime 1+, 2+, first-touchdown and
 first-touchdown-by-team markets, `goal`
 for NHL anytime goalscorer). `slug` matches the filename minus `.json`.
@@ -848,7 +955,11 @@ structuring that emoji used to — rule 7 caps the whole caption at one or two,
 and none is fine. No URLs in IG captions.
 
 Phrase the probability the way the market reads: "to score the first basket",
-"to score Charlotte's first basket", "to hit Boston's first three", "to find
+"to score Charlotte's first basket", "to hit the game's first three", "to hit
+Boston's first three" (by team), "to score the first basket on a dunk", "to
+throw down the game's first dunk", "to hit the first free throw", "to hand out
+the first assist", "to grab the first rebound", "to record the first block /
+steal", "to find
 the end zone", "to score the Broncos' first touchdown", "to score a goal",
 "to go deep", "to drive in a run". One decimal, matching the card.
 
@@ -861,7 +972,8 @@ these run 20–30 tags where style guide §4.2 caps in-caption tags at 5–10.
 Instagram's hard limit is 30; stay under it and say the count.
 
 *Prob mode* mix: league (`#NBA #NBATwitter #Hoops`), the market said plainly
-(`#FirstBasket #FirstBasketByTeam #FirstThree #AnytimeTD #FirstTouchdown
+(`#FirstBasket #FirstBasketByTeam #FirstThree #FirstThreeByTeam #FirstDunk
+#FirstAssist #FirstRebound #FirstBlock #FirstSteal #AnytimeTD #FirstTouchdown
 #HomeRun #RBI #StolenBase #AnytimeGoal #Goalscorer`), player name, team and
 team-community tags (style guide §2), the matchup tag (`#MINvsNOP`), and the
 analytics side (`#SportsAnalytics #SportsData #DataScience #MachineLearning
@@ -948,6 +1060,8 @@ before the post goes out, not just when the work starts.
 - [ ] NHL goal caption built from shot volume, PP time and role, not a short goal streak; `thin_sample` respected?
 - [ ] NBA caption built from the `## First events` counts over starts, and
       calls last season's numbers last season's (`thin_sample`)?
+- [ ] NBA card and caption quote *this* market's row — by-team vs game-wide,
+      and on an exact card the price and the count for the method on the card?
 - [ ] NBA card gives each book its own stake, not the merged segment's?
 - [ ] NHL play passed the 8-minute TOI gate, and the opposing goalie named only if confirmed?
 - [ ] *(odds)* No stake compared across markets — each market's unit is its own (rule 4)?
@@ -955,6 +1069,7 @@ before the post goes out, not just when the work starts.
 - [ ] *(odds)* Stake straight from `*_units` / `units_std`, never recomputed (rule 4)?
 - [ ] Number re-checked against the live table if the alert was hours old?
 - [ ] Frame + accent different from the last few cards (rule 5)?
+- [ ] Self-chosen play from `--pick`: new game today, player not posted in 14 days — or the user told why not (rule 10)?
 - [ ] No stat/highlight text anywhere on the card — `note` is the matchup
       (plus model/books in odds mode only) (rule 8)?
 - [ ] At most 1–2 emoji across the whole caption (rule 7)?

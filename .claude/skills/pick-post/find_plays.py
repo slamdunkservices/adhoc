@@ -18,11 +18,17 @@ Usage:
     python3 find_plays.py --market ftd        # NFL first touchdown scorer only
     python3 find_plays.py --market tftd       # NFL first touchdown by team only
     python3 find_plays.py --league nhl        # NHL anytime goalscorer
-    python3 find_plays.py --league nba        # NBA first basket / by team / three / two / assist
+    python3 find_plays.py --league nba        # every NBA player-level first-event market
     python3 find_plays.py --market first_three
     python3 find_plays.py --player "Kiah Stokes"
     python3 find_plays.py --date 2026-08-03
     python3 find_plays.py --json             # machine-readable
+    python3 find_plays.py --league nba --pick 2   # 2 posts: new games, fresh players
+
+Every line is tagged with when the player was last posted (from the card
+configs in brand/make_social_posts/cards/). --pick N chooses N per league:
+a game not posted today first, then a player not posted in --recent-days
+(14), then units. It reads the cards directory; it still writes nothing.
 
 READ-ONLY. This script opens data files and writes nothing, anywhere.
 
@@ -36,14 +42,15 @@ Data roots come from ~/.<league>_jobs.env. Those files also hold webhooks and
 tokens — only *_DATA_ROOT is ever read out of them, and nothing is echoed.
 
 Covers MLB home runs, stolen bases, total bases 2+, rbi 1+ and run scored 1+,
-the WNBA first-event markets, the NBA first-event markets (first basket, first
-basket by team, first three, first assist), the NFL touchdown scorer markets
+the WNBA first-event markets, every NBA player-level first-event market (first
+basket and its by-team / exact / not variants, first three and by team, first
+two-pointer, dunk, free throw, assist, rebound, block, steal), the NFL touchdown scorer markets
 (anytime TD 1+ / 2+ and first touchdown), and NHL anytime goalscorer. PGA and F1 also
 publish edge tables (``02_curated/edges/{pga,f1}_edges_current.csv``) and would
 slot in as another ``*_plays()`` function; NHL first goalscorer shares the
-goals edge table and is one more NHL_PRODUCTS entry away; the other NBA
-first-event markets (block, rebound, dunk, ...) are one more NBA_MARKETS entry
-away each.
+goals edge table and is one more NHL_PRODUCTS entry away; the NBA team- and
+game-level markets (first team, basket type, win tipoff) have no player and
+are left out on purpose.
 
 NFL is the one league whose default isn't "today": a slate runs Thursday
 through Monday and the edge table holds the whole upcoming week, so with no
@@ -786,13 +793,29 @@ def wnba_plays(root, date, player):
 # "First FGM" book can't, so first basket carries two prices (rule 3).
 NBA_MIN_EDGE = 0.015
 NBA_PRESEASON_PREFIX = "001"
+# Every player-level market the tracker models (the models repo's
+# first_event_edge_attach_for_market: "player" and "exact_player"). The team /
+# game-level ones (first_team, first_team_exact, first_basket_type,
+# first_basket_type_by_team, win_tipoff) have no player to put on a card.
 NBA_MARKETS = {
-    "first_basket":         "first basket",
-    "first_basket_by_team": "first basket by team",
-    "first_three":          "first three",
-    "first_two":            "first two-pointer",
-    "first_assist":         "first assist",
+    "first_basket":               "first basket",
+    "not_first_basket":           "not first basket",
+    "first_basket_by_team":       "first basket by team",
+    "first_basket_by_team_exact": "first basket by team exact",
+    "first_basket_exact":         "first basket exact",
+    "first_three":                "first three",
+    "first_three_by_team":        "first three by team",
+    "first_two":                  "first two-pointer",
+    "first_dunk":                 "first dunk",
+    "first_free_throw":           "first free throw",
+    "first_assist":               "first assist",
+    "first_rebound":              "first rebound",
+    "first_block":                "first block",
+    "first_steal":                "first steal",
 }
+# Exact markets are a player x a method: one play per selection_key, and the
+# method (`shot_type`) rides on the label the way the feed prints the selection.
+NBA_EXACT_MARKETS = ("first_basket_exact", "first_basket_by_team_exact")
 NBA_SETTLE_TAGS = {"First Points": "points", "First FGM": "fg"}
 
 
@@ -849,7 +872,11 @@ def nba_plays(root, date, player, market=None):
     qualifying = df[df["edge"] >= df["market"].map(lambda m: over.get(m, base))]
 
     out = []
-    for (name, mkt, game), rows in qualifying.groupby(["player", "market", "event"], sort=False):
+    for (name, mkt, game, _sel), rows in qualifying.groupby(
+            ["player", "market", "event", "selection_key"], sort=False):
+        method = ""
+        if mkt in NBA_EXACT_MARKETS and pd.notna(rows.iloc[0].get("shot_type")):
+            method = str(rows.iloc[0]["shot_type"])
         groups = {}
         for _, r in rows.iterrows():
             # The feed rounds before it drops: a stored 0.04 is a 0.0u segment.
@@ -872,7 +899,8 @@ def nba_plays(root, date, player, market=None):
         # One model price per settle rule, points first — the feed's proj label.
         proj = {}
         for _, r in rows.iterrows():
-            if pd.notna(r.get("fair_american_odds")):
+            fair = pd.to_numeric(r.get("fair_american_odds"), errors="coerce")
+            if pd.notna(fair) and abs(fair) < 1e6:  # zero-probability rows carry inf
                 tag = NBA_SETTLE_TAGS.get(str(r.get("settle_rule")), "")
                 proj.setdefault(tag, fmt_american(r["fair_american_odds"]))
         proj = sorted(proj.items(), key=lambda kv: ("points", "fg", "").index(kv[0])
@@ -884,7 +912,8 @@ def nba_plays(root, date, player, market=None):
             "product": mkt,
             "player": name,
             "market": mkt,
-            "market_label": NBA_MARKETS[mkt],
+            "market_label": NBA_MARKETS[mkt] + (" — %s" % method if method else ""),
+            "method": method,
             "team": team,
             "matchup": event,
             "game_id": str(first.get("game_id", "")),
@@ -934,6 +963,144 @@ def nba_roster(root, name):
     return {}
 
 
+# ------------------------------------------------------- post history / picker
+#
+# The card configs in brand/make_social_posts/cards/ are the record of what has
+# been posted: one JSON per card, slug ending in the date it ran. Two rules ride
+# on them (set 2026-11-27):
+#   1. Prefer players we haven't posted recently — a feed that shows the same
+#      dunk guy three times a week reads as one post on repeat.
+#   2. Several posts in one league on one day go to as many different games as
+#      possible — two NBA cards never share a game while another game is open.
+
+CARDS_DIR = os.path.join(REPO, "brand", "make_social_posts", "cards")
+RECENT_DAYS = 14
+_SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "v"}
+
+
+def name_key(s):
+    """'DEEBO SAMUEL SR.' and 'Deebo Samuel' -> 'deebosamuel'; 'J.K.' -> 'jk'."""
+    words = re.sub(r"[^a-z0-9 ]", "", fold(s).replace("-", " ")).split()
+    while len(words) > 1 and words[-1] in _SUFFIXES:
+        words.pop()
+    return "".join(words)
+
+
+def post_history(cards_dir=CARDS_DIR):
+    """Every pick card on disk: [{key, name, league, date, team, note, slug}]."""
+    out = []
+    if not os.path.isdir(cards_dir):
+        return out
+    for fn in os.listdir(cards_dir):
+        if not fn.endswith(".json") or fn.startswith("recap"):
+            continue
+        m = re.search(r"(\d{4}-\d{2}-\d{2})", fn)
+        if not m:
+            continue
+        try:
+            with open(os.path.join(cards_dir, fn)) as fh:
+                cfg = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        if not cfg.get("name"):
+            continue
+        out.append({"key": name_key(cfg["name"]), "name": cfg["name"],
+                    "league": str(cfg.get("league", "")).upper(),
+                    "date": m.group(1), "team": cfg.get("team", ""),
+                    "note": cfg.get("note") or "", "slug": fn[:-5]})
+    return out
+
+
+def game_key(play):
+    return str(play.get("game_id") or play.get("matchup") or "")
+
+
+def annotate_history(plays, history, date):
+    """Add last_posted / days_since_post / recent to each play."""
+    d0 = datetime.strptime(date, "%Y-%m-%d").date()
+    last = {}
+    for h in history:  # a card dated ahead of `date` still counts as posted
+        if h["key"] not in last or h["date"] > last[h["key"]]:
+            last[h["key"]] = h["date"]
+    for p in plays:
+        lp = last.get(name_key(p["player"]))
+        p["last_posted"] = lp
+        p["days_since_post"] = ((d0 - datetime.strptime(lp, "%Y-%m-%d").date()).days
+                                if lp else None)
+
+
+def games_posted_on(league, date, history, plays):
+    """Game keys already used by cards for this league dated `date`.
+
+    Resolved by player name against the night's plays (any market); a posted
+    player whose play has since dropped off falls back to the card's note
+    ('vs MEM · 8:30 PM ET') matched to a game with that team in it.
+    """
+    used, unresolved = {}, []
+    rows = [p for p in plays if p["league"] == league]
+    for h in history:
+        if h["league"] != league or h["date"] != date:
+            continue
+        hit = next((p for p in rows if name_key(p["player"]) == h["key"]), None)
+        if not hit:
+            opp = re.search(r"(?:vs\.?|@)\s+([A-Z]{2,3})\b", h["note"])
+            city = fold(h["team"])
+            if opp:
+                hit = next((p for p in rows
+                            if opp.group(1) in re.split(r"\W+", p.get("matchup", ""))
+                            and (not city or fold(p.get("team_city", "")) == city
+                                 or p.get("team") != opp.group(1))), None)
+        if hit:
+            used[game_key(hit)] = h["name"]
+        else:
+            unresolved.append(h["name"])
+    return used, unresolved
+
+
+def pick_slate(plays, n, history, date, recent_days=RECENT_DAYS):
+    """Choose n plays for one league: new games first, then fresh players, then units.
+
+    Returns (picks, {game_key: player} already posted today, [unresolved names]).
+
+    Greedy, one at a time. Each pick minimises
+        (game already used today, player posted within recent_days, -best_units)
+    so a recent player is only chosen when every fresh one would repeat a game
+    — and a game repeats only when no open game is left. A player is never
+    picked twice.
+    """
+    if not plays:
+        return [], {}, []
+    league = plays[0]["league"]
+    posted, unresolved = games_posted_on(league, date, history, plays)
+    used = dict(posted)
+    taken = {h["key"] for h in history if h["league"] == league and h["date"] == date}
+    picks = []
+    pool = list(plays)
+    for _ in range(n):
+        pool = [p for p in pool if name_key(p["player"]) not in taken]
+        if not pool:
+            break
+        def cost(p):
+            ds = p.get("days_since_post")
+            recent = ds is not None and ds < recent_days
+            return (game_key(p) in used, recent, -(ds if recent else 0),
+                    -p["best_units"])
+        best = min(pool, key=cost)
+        picks.append(best)
+        used[game_key(best)] = best["player"]
+        taken.add(name_key(best["player"]))
+    return picks, posted, unresolved
+
+
+def history_tag(p, recent_days=RECENT_DAYS):
+    ds = p.get("days_since_post")
+    if ds is None:
+        return ""
+    if ds <= 0:
+        return "posted today" if ds == 0 else "card dated %s" % p["last_posted"]
+    return "posted %dd ago%s" % (ds, " (recent)" if ds < recent_days else "")
+
+
 def render(play):
     proj = ", ".join(("%s %s" % (v, t)).strip() for v, t in play["proj"])
     who = play["player"]
@@ -954,12 +1121,19 @@ def main():
                     help="restrict to one product — MLB: hr, steal, tb (total "
                          "bases 2+), rbi, runs; NFL: td (anytime 1+/2+), ftd "
                          "(first touchdown), tftd (first touchdown by team); NHL: goal (anytime goalscorer); "
-                         "NBA: first_basket, first_basket_by_team, first_three, first_two, first_assist. "
+                         "NBA: any player-level first-event market (first_basket, first_three_by_team, first_dunk, first_rebound, ...). "
                          "Implies the league")
     ap.add_argument("--date", default=None,
                     help="YYYY-MM-DD (default: today ET; NFL: the whole priced slate)")
     ap.add_argument("--player", default=None, help="substring match on player name")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
+    ap.add_argument("--pick", type=int, default=None, metavar="N",
+                    help="choose N plays per league for today's posts: a game "
+                         "not yet posted today first, then a player not posted "
+                         "in the last --recent-days, then units")
+    ap.add_argument("--recent-days", type=int, default=RECENT_DAYS,
+                    help="a player posted within this many days counts as "
+                         "recent (default %d)" % RECENT_DAYS)
     args = ap.parse_args()
 
     date = args.date or datetime.now(ET).strftime("%Y-%m-%d")
@@ -1015,8 +1189,60 @@ def main():
             if note:
                 notes.append("%s: %s" % (lg.upper(), note))
 
+    history = post_history()
+    if date < datetime.now(ET).strftime("%Y-%m-%d"):
+        # A past --date sees only the cards that existed by then.
+        history = [h for h in history if h["date"] <= date]
+    annotate_history(everything, history, date)
+    for p in everything:
+        p["game_key"] = game_key(p)
+
+    slates = {}
+    if args.pick:
+        for lg in leagues:
+            rows = sorted((p for p in everything if p["league"] == lg.upper()),
+                          key=lambda x: x["best_units"], reverse=True)
+            if rows:
+                slates[lg.upper()] = pick_slate(rows, args.pick, history, date,
+                                                args.recent_days)
+
     if args.json:
-        print(json.dumps({"date": date, "plays": everything, "notes": notes}, indent=2))
+        out = {"date": date, "plays": everything, "notes": notes}
+        if args.pick:
+            out["picks"] = {lg: {"plays": picks, "games_posted_today": used,
+                                 "unresolved_today": unres}
+                            for lg, (picks, used, unres) in slates.items()}
+        print(json.dumps(out, indent=2))
+        return
+
+    if args.pick:
+        print("Picks for %s — %d per league (new game > fresh player > units)\n"
+              % (date, args.pick))
+        for lg, (picks, used, unres) in slates.items():
+            before = used
+            print("## %s" % lg)
+            if before:
+                print("already posted today: %s" % ", ".join(
+                    "%s (%s)" % (v, k) for k, v in before.items()))
+            if unres:
+                print("posted today, game not resolved: %s" % ", ".join(unres))
+            seen = set(before)
+            for p in picks:
+                why = []
+                if p["game_key"] in seen:
+                    why.append("REPEATS A GAME — no open game left")
+                ds = p.get("days_since_post")
+                if ds is not None and ds < args.recent_days:
+                    why.append("RECENT PLAYER — no fresh one left")
+                seen.add(p["game_key"])
+                print(render(p))
+                print("    %s" % " · ".join(x for x in (
+                    p["matchup"], history_tag(p, args.recent_days) or "never posted",
+                    *why) if x))
+            print()
+        for n in notes:
+            print("note: %s" % n)
+        print("\nNumbers move. Re-run before posting, and see SKILL.md rules 3 and 4.")
         return
 
     print("Plays for %s\n" % date)
@@ -1046,6 +1272,7 @@ def main():
                                      if p.get("toi_roll5") is not None else "",
                                      ("team says %s" % p["team"])
                                      if p.get("matchup_ok") is False else "",
+                                     history_tag(p, args.recent_days),
                                      p.get("stamp", "")) if x]
                 if extra:
                     print("    %s" % " · ".join(extra))
