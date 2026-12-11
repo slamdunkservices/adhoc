@@ -9,7 +9,7 @@ Produces, in out/:
   <slug>-back.png
   <slug>-*-guides.png   same proofs with trim (pink) and safe (cyan) lines drawn.
 
-Same approach as ../make_social_posts/build_card.py: a JSON config is
+A JSON config is
 substituted into an HTML/CSS template and rendered by headless Chrome. The
 mailer is vector PDF rather than a screenshot so type stays crisp at any
 print resolution.

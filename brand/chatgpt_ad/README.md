@@ -1,7 +1,7 @@
 # Slam Dunk Bets — ChatGPT ad
 
 Assets for a ChatGPT **chat card** ad (the sponsored card OpenAI shows under
-responses to free and Go users). Same approach as `../make_social_posts`:
+responses to free and Go users). Same approach as `../eddm_mailer`:
 copy in `ad.json`, design in `ad.html`, headless Chrome renders it.
 
 ```bash

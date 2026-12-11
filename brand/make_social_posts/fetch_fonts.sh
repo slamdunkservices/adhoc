@@ -2,7 +2,7 @@
 # Regenerate fonts.css — Barlow Condensed, latin subset, base64-embedded.
 #
 # You only need this to add/change weights. fonts.css is committed and
-# self-contained, so normal card rendering never touches the network.
+# self-contained, so the brand builders never touch the network.
 #
 # Usage: ./fetch_fonts.sh [weights]   (default: 500;600;700;800)
 set -euo pipefail

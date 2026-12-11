@@ -58,4 +58,3 @@ sips -s format jpeg -s formatOptions 92 x-header.png --out x-header.jpg
 |---|---|
 | `../eddm_mailer/build_mailer.py` | `logo-horizontal-dark.svg`, `logo-horizontal-light.svg` (inlined, background rect stripped) |
 | `../chatgpt_ad/build_ad.py` | `favicon-128.svg` |
-| `../make_social_posts/card_*.html` | none — the card lockup is typeset to match the square logo, not embedded. See that README's "Brand" |

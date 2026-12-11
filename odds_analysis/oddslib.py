@@ -11,7 +11,6 @@ normalizer, the event/outcome keys that let one outcome be tracked across
 books and time, no-vig fair prices, and the parquet lake reader.
 """
 import datetime as dt
-import json
 import os
 import re
 import sys
@@ -112,26 +111,6 @@ OVER_UNDER = ("over", "under")
 # Game day is the ET calendar date — the day a bettor would call the game.
 ET = dt.timezone(dt.timedelta(hours=-4))  # see et_date(); DST-aware below
 
-# Card copy per market, for the build_card.py bridge in line_shop.py.
-# market -> (tag_sub, pick_text, chip)
-MARKET_CARD = {
-    "home run 1+": ("HOME RUN PROP", "HOME RUN", "1+"),
-    "home run 2+": ("HOME RUN PROP", "2+ HOME RUNS", "2+"),
-    "home run 3+": ("HOME RUN PROP", "3+ HOME RUNS", "3+"),
-    "first basket": ("FIRST BASKET PROP", "FIRST BASKET", "1ST"),
-    "first basket exact": ("FIRST BASKET PROP", "FIRST BASKET", "1ST"),
-    "first basket by team": ("FIRST BASKET PROP", "FIRST BASKET", "1ST"),
-    "first three": ("FIRST THREE PROP", "FIRST THREE", "3PT"),
-    "first dunk": ("FIRST DUNK PROP", "FIRST DUNK", "DUNK"),
-    "moneyline": ("GAME PICK", "MONEYLINE", ""),
-    "spread": ("GAME PICK", "SPREAD", ""),
-    "total": ("GAME PICK", "TOTAL", ""),
-    "YRFI": ("FIRST INNING", "YES RUN 1ST INN", "YRFI"),
-    "NRFI": ("FIRST INNING", "NO RUN 1ST INN", "NRFI"),
-    "tournament winner": ("GOLF FUTURE", "OUTRIGHT", ""),
-    "race winner": ("F1 FUTURE", "RACE WINNER", ""),
-}
-
 LEAGUE_TZ = {"nba": "America/New_York", "wnba": "America/New_York",
              "nfl": "America/New_York", "mlb": "America/New_York",
              "pga": "America/New_York", "f1": "America/New_York"}
@@ -174,7 +153,7 @@ def prob_to_american(p):
 
 
 def fmt_american(a):
-    """American odds as the string a card wants: "+323", "-110", "" if unknown."""
+    """American odds as a display string: "+323", "-110", "" if unknown."""
     if a is None or a != a:
         return ""
     a = int(round(float(a)))
@@ -853,22 +832,6 @@ def best_price(board):
     return d.merge(winner, on="outcome_key", how="left")
 
 
-def books_json(rows, stake="1.0u"):
-    """The `books` array build_card.py expects, longest price first.
-
-    Every entry needs a stake or pick_best_book() refuses the card, so a
-    placeholder goes in and the real sizing is the user's call.
-    """
-    out = []
-    for _, r in rows.sort_values("decimal", ascending=False).iterrows():
-        out.append({"book": str(r["book"]).upper(),
-                    "odds": fmt_american(r["american"]),
-                    "stake": stake})
-    if out:
-        out[0]["best"] = True
-    return out
-
-
 # --- output ---------------------------------------------------------------
 
 def md_table(df, cols=None, floatfmt="%.4g"):
@@ -908,17 +871,6 @@ def write_outputs(frames, digest, stem, out_dir=None):
     print("\nwrote %s" % ", ".join(
         os.path.relpath(p, ROOT) for p in written + [md_path]))
     return md_path
-
-
-def write_card(card, out_dir=None):
-    """Drop a build_card.py config into out/cards/."""
-    out_dir = out_dir or os.path.join(OUT_DIR, "cards")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, card["slug"] + ".json")
-    with open(path, "w") as fh:
-        json.dump(card, fh, indent=2)
-        fh.write("\n")
-    return path
 
 
 def freshness_line(league, lake=None):
@@ -1193,11 +1145,6 @@ def _self_test():
     bp = best_price(board)
     ok &= _check("best_price picks the longest", bp["best_book"].iloc[0],
                  "betrivers")
-    bj = books_json(board)
-    ok &= _check("books_json is best-first", bj[0],
-                 {"book": "BETRIVERS", "odds": "+800", "stake": "1.0u",
-                  "best": True})
-    ok &= _check("books_json keeps every book", len(bj), 3)
 
     print("\n%s" % ("all checks passed" if ok else "SELF-TEST FAILED"))
     return 0 if ok else 1

@@ -42,7 +42,7 @@ Ads API reference). Re-check before buying.
   Meta, TikTok and Google. Each ad's `content_review` says which networks it is
   recommended for and which rules it breaks; a network can still reject it
   afterwards, which shows up in the ad's `issues`. So the creative is built to
-  Meta's standard, the same one the pick cards follow: probabilities and
+  Meta's standard: probabilities and
   projections, nothing about books, prices or stakes.
 - **No results numbers.** Unit totals and ROI are the kind of claim a reviewer
   reads as an income claim. The `receipts` ad makes the point without a figure:

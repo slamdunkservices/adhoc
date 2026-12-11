@@ -1,7 +1,7 @@
 # Slam Dunk Bets — EDDM mailer
 
 A two-sided **9 × 6.25 in** postcard for a USPS Every Door Direct Mail
-(EDDM Retail) drop. Same idea as `../make_social_posts`: copy and layout live
+(EDDM Retail) drop. Copy and layout live
 in a JSON config, the design in an HTML/CSS template, and headless Chrome
 renders it. The deliverable is a vector PDF, not a screenshot.
 
@@ -88,4 +88,4 @@ What you still do at drop time:
 | `mailer.html` | The template, both sides. Print geometry is in CSS inches; `@page` sets the sheet |
 | `build_mailer.py` | JSON → HTML → PDF + PNG proofs. Inlines `logo-horizontal-dark.svg` (front) and `-light.svg` (back) from `../brand_images` so the embedded Barlow Condensed applies to them, dropping each SVG's full-canvas background rect so the page color shows through |
 | `qrcode.min.js` | qrcodejs 1.0.0, vendored so renders work offline. The template uses its model synchronously and draws the SVG itself |
-| `../make_social_posts/fonts.css` | Barlow Condensed, base64-embedded; shared with the pick cards |
+| `../make_social_posts/fonts.css` | Barlow Condensed, base64-embedded; shared by every brand builder |

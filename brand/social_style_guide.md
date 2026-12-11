@@ -32,8 +32,7 @@ automatically; every recommended bet is tracked and ROI receipts post daily.
 five-sport *lineup*: `SLAM DUNK`, a dashed green rule carrying basketball /
 football / baseball / puck icons, `BETS`, the league line. Logo files, the
 profile avatar and the X header live in `brand/brand_images/` (mirrored from
-the site repo — see its README); the pick-card generator in
-`brand/make_social_posts/` typesets its own lockup to match.
+the site repo — see its README).
 
 Key facts safe to cite (verify current-season numbers before using):
 
@@ -351,7 +350,7 @@ or land one joke. Never defensive; skeptics get receipts and warmth.
 The home platform; everything in §2–3 applies as-is.
 
 - **Posts:** 1–4 short paragraphs or a hook + list. Media most of the time
-  (card PNGs from `brand/make_social_posts/`, dashboard/alert screenshots,
+  (card PNGs, dashboard/alert screenshots,
   ticket collages). 2–5 hashtags.
 - **Replies:** drop most hashtags, keep the voice. Reply to big hoops accounts
   with genuinely additive stats or jokes — that's discovery.
@@ -499,7 +498,7 @@ Voice corpus this guide distilled (July 2026): the blog
 and ROI recaps), site pages (index/FAQ/apps/data/subscribe), ~455 @slam_dunk_bets
 tweets (Feb–Jul 2026 deep pull plus a 2024–25 sample), ~200 @jimtheflash tweets
 + replies (2024–25 sample plus Mar–Jul 2026 including replies), and the full
-@kmjstats timeline. Card/creative tooling lives in `brand/make_social_posts/`.
+@kmjstats timeline. Ad and mailer creative tooling lives under `brand/`.
 
 When updating: refresh the §1 checkpoint numbers each season, add new prop
 markets and books as they launch, re-sync `brand/brand_images/` when the site

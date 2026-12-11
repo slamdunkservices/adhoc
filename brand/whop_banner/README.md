@@ -32,4 +32,4 @@ copy should carry the age and 1-800-GAMBLER sentence (style guide §5).
 |---|---|
 | `banner.html` | The template; CSS pixels, 1200 × 630 |
 | `build_banner.py` | JSON → HTML → PNG. Inlines `../brand_images/logo-horizontal-dark.svg` so the embedded Barlow Condensed applies to it |
-| `../make_social_posts/fonts.css` | Barlow Condensed, base64-embedded; shared with the pick cards |
+| `../make_social_posts/fonts.css` | Barlow Condensed, base64-embedded; shared by every brand builder |

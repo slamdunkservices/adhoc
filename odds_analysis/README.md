@@ -8,8 +8,7 @@ The archive is ~145k CSV files and ~26M rows spread across six leagues, so the
 tools don't read it directly. `ingest.py` folds it into a parquet lake once,
 then keeps up with the scraper incrementally. Everything else reads the lake.
 
-No pip installs — pandas and pyarrow are already on the system Python, same
-spirit as `../brand/make_social_posts`.
+No pip installs — pandas and pyarrow are already on the system Python.
 
 ## Start here
 
@@ -54,23 +53,6 @@ python3 book_holds.py wnba --since 30d
 
 Each script's `--help` is its full option list. Run one with no arguments to
 see the same thing.
-
-## Making a card from a shopped price
-
-`line_shop.py --card` writes a `build_card.py` config per outcome into
-`out/cards/`, with the prices already in it — every book's number, best first,
-and `"best": true` on the longest one.
-
-It deliberately leaves four fields blank, because they aren't the market's to
-fill: `photo`, `team`, `jersey`, and `proj` (your model's price — the card
-compares it against the board, so it has to be yours). Fill them in and render:
-
-```bash
-python3 ../brand/make_social_posts/build_card.py out/cards/<slug>.json
-```
-
-`build_card.py` names exactly which fields are still missing if you try it
-early, so there's no guessing.
 
 ## Common options
 

@@ -5,7 +5,7 @@ Shop the board: who has the longest price, and is it worth taking.
 Usage:
     python3 line_shop.py wnba --market "first basket" --date today
     python3 line_shop.py mlb --market "home run 1+" --top 20
-    python3 line_shop.py wnba --market "first basket" --player "Caitlin Clark" --card
+    python3 line_shop.py wnba --market "first basket" --player "Caitlin Clark"
 
 For every outcome it lists each book's current price, flags the longest one,
 and prices the market's own consensus with the vig stripped out. `edge_pp` is
@@ -20,7 +20,6 @@ Options:
     --top N         keep the N best edges (default 40)
     --min-books N   ignore outcomes priced by fewer than N books (default 2)
     --stale-min N   drop quotes older than N minutes (default 90)
-    --card          also write build_card.py configs to out/cards/
     --books-only    drop the exchanges (novig, kalshi) from the board
     --all-books     include books that have stopped reporting
 
@@ -110,44 +109,6 @@ def shop(league, dates=None, markets=None, player=None, team=None,
     return best.sort_values("edge_pp", ascending=False), priced
 
 
-def card_for(row, board, league):
-    """A build_card.py config for one outcome, with the prices filled in.
-
-    The market numbers are all it knows, so `proj` — the model's own price —
-    is left blank along with the photo and the team/jersey copy. build_card
-    names exactly what's missing when you try to render it.
-    """
-    rows = board[board["outcome_key"] == row["outcome_key"]]
-    market = row["market"]
-    tag_sub, pick_text, chip = oddslib.MARKET_CARD.get(
-        market, (str(market).upper(), str(market).upper(), ""))
-
-    who = row["player"] or row["side"]
-    date = row["event_date"]
-    slug = "%s-%s-%s" % (oddslib.slugify(who), oddslib.slugify(market), date)
-
-    note = "Shopped %d books · longest price on the board" % row["n_books"]
-    if row.get("event_name"):
-        note += " · %s" % row["event_name"]
-
-    return {
-        "template": "fullbleed",
-        "slug": slug,
-        "photo": "",
-        "league": str(league).upper(),
-        "tag_sub": tag_sub,
-        "name": str(who).upper(),
-        "team": "",
-        "jersey": "",
-        "pick_label": "THE PICK",
-        "chip": chip,
-        "pick_text": pick_text,
-        "note": note,
-        "proj": "",
-        "books": oddslib.books_json(rows),
-    }
-
-
 def main():
     argv = sys.argv[1:]
     args = [a for a in argv if not a.startswith("-")]
@@ -214,18 +175,6 @@ def main():
               "board": board[["event_date", "event_name", "market", "side",
                               "player", "book", "american", "line", "ts",
                               "outcome_key"]]}
-
-    if "--card" in argv:
-        made = [oddslib.write_card(card_for(r, board, league))
-                for _, r in show.iterrows()]
-        body += ["", "## Cards", "",
-                 "Wrote %d card config(s) to out/cards/. Each needs a photo, "
-                 "team, jersey, and your model's `proj` before it renders:"
-                 % len(made), "",
-                 "```bash",
-                 "python3 ../brand/make_social_posts/build_card.py %s"
-                 % os.path.relpath(made[0], oddslib.ROOT),
-                 "```"]
 
     oddslib.write_outputs(frames, body, stem)
 

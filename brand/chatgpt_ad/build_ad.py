@@ -7,7 +7,7 @@ Outputs in out/ (gitignored):
   <slug>-favicon-128.png  advertiser favicon from ../brand_images/favicon-128.svg
   <slug>-copy.md          title/copy variants with character counts and limit checks
 
-Same approach as ../make_social_posts: HTML/CSS template, headless Chrome.
+Same approach as ../eddm_mailer: HTML/CSS template, headless Chrome.
 """
 import html, json, os, subprocess, sys
 
